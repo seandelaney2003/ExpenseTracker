@@ -176,15 +176,27 @@ How it counts:
 
 ## 9. The Future Projects tab
 
-A "someday/maybe" list for things you're thinking about — a renovation, a trip, anything you don't want to forget but aren't ready to fold into your weekly budget yet. It's intentionally separate from the rest of the app: nothing here affects your actual budget, accounts, or weekly totals — it's just a place to plan and estimate.
+A list for things you're thinking about or working on — a renovation, a trip, anything you don't want to forget. While a project is Someday/Maybe or Planning it stays here and doesn't touch your money. Once it's **In Progress**, it becomes an expense on its date (see *Projects on your calendar* below).
 
 - Tap **+ Add project** to create one.
 - **Double-click** the title (or tap the pencil icon) to rename it, same as category and account names.
 - **Type** — pick from **Home Improvement**, **Vacation**, **Vehicle**, **Rental Property**, or **Other**, or just type your own — anything you type is remembered and offered as a suggestion on every other project too. Made one by accident? Click **Manage types** above the list and hit the **×** on it. If any projects are using it you'll be asked first, and their Type is cleared.
 - **Status** — a dropdown: **Someday/Maybe**, **Planning**, **In Progress**, or **Complete**. Marking a project Complete gives its title a strikethrough so finished projects stay visible but clearly out of the way.
 - **Est.** and **Actual** — optional whole-dollar price fields, so you can compare what you guessed a project would cost against what it actually ran.
-- **Date** — an optional estimated date for the project.
+- **Date** — an optional estimated date for the project. An In Progress or Complete project without a date isn't counted anywhere, so its Date field is outlined in amber until you fill it in.
 - Use the **×** button to remove one you no longer want to track.
+
+**Projects on your calendar.** Set a project to **In Progress** and give it a date, and it's counted as an expense:
+
+- It appears on that exact day in the **Monthly** calendar, and under **Projects** in the **Weekly** tab and the Monthly spreadsheet.
+- It's included in that week's and month's totals, **Expenses Unpaid** on Home, and your **forecast**.
+- The amount is the **Actual** price if you've entered one, otherwise the **Est.** price.
+- **In Progress** means not paid yet. **Complete** means paid: it moves to **Expenses Paid** and counts in the Actual columns.
+- Move it back to Someday/Maybe or Planning, or delete it, and it comes off the calendar.
+- Like everything else in the app, it belongs to the week ending on the Friday on or after its date. So a project dated Tuesday the 30th can count in next month's totals.
+- To change it, edit it here. In Weekly and Monthly it's shown read-only.
+- **Summary** leaves projects out, because it shows a typical month.
+- **Watch for double counting.** If you also have a Budget line for the same spending (for example "Home projects"), both will count.
 
 Widen the window and each project collapses onto a single line, turning the list into a table you can scan a column at a time. In a narrow window the fields wrap underneath the title instead.
 

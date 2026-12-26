@@ -175,6 +175,10 @@ main{ max-width:1100px; margin:0 auto; padding:14px 24px 28px; }
 .cat-row input[type=checkbox]{
   width:20px; height:20px; accent-color:var(--accent); cursor:pointer;
 }
+/* A project on the calendar: read-only, edited in the Projects tab. */
+.cat-row-project .num{font-size:.83rem; text-align:right; padding-right:7px;}
+.cat-row-project input[type=checkbox]{cursor:default;}
+.bc-date:required:invalid{border-color:var(--warn); box-shadow:0 0 0 1px var(--warn);}
 .col-hdr{
   display:grid; grid-template-columns: 22px 1fr 78px 78px; gap:8px;
   font-size:.65rem; text-transform:uppercase; letter-spacing:.4px; color:var(--text-faint); padding-bottom:4px;
@@ -748,7 +752,7 @@ table.mgrid tr.row-balance td{color:var(--accent);}
   <section id="view-projects" class="view">
     <div class="section-title">Future Projects</div>
     <div class="card">
-      <div class="faint" style="font-size:.72rem; margin-bottom:8px;">A someday/maybe list — ideas and projects you're thinking about, not tied to a budget or dollar amount.</div>
+      <div class="faint" style="font-size:.72rem; margin-bottom:8px;">Ideas and projects you're thinking about. Set one to In Progress with a date and it shows up as an expense in Weekly, Monthly and your forecast. Complete counts it as paid.</div>
       <div id="projects-toolbar"></div>
       <div id="projects-list"></div>
       <button class="add-btn" onclick="addFutureProject()">+ Add project</button>
@@ -1307,6 +1311,21 @@ function findLatestSnapshotWithin(monthKey){
 /* =========================================================================
    CALCULATIONS
    ========================================================================= */
+// A Future Project that's In Progress or Complete and has a date counts as an
+// expense in the week (Saturday–Friday) containing that date. In Progress is
+// still owed; Complete is paid. Its amount is the Actual price if entered,
+// otherwise the Est. price.
+function projectOnCalendar(p){
+  return (p.status==='inprogress' || p.status==='complete') && !!p.estimatedDate;
+}
+function projectAmount(p){
+  const v = (p.actualPrice!==null && p.actualPrice!==undefined && p.actualPrice!=='') ? p.actualPrice : p.estimatedPrice;
+  return Number(v)||0;
+}
+function projectsForWeek(weekKey){
+  return (state.futureProjects||[]).filter(p => projectOnCalendar(p) && toKey(nearestFriday(parseKey(p.estimatedDate)))===weekKey);
+}
+
 function weekTotals(key){
   const w = ensureWeek(key);
   let estIncome=0, actIncome=0, estExpense=0, actExpense=0;
@@ -1321,6 +1340,11 @@ function weekTotals(key){
     const est = effectiveEstimate('expense', c.id, e, key);
     estExpense += est;
     if(e.checked) actExpense += (e.actual!==null && e.actual!=='') ? Number(e.actual)||0 : est;
+  }
+  for(const p of projectsForWeek(key)){
+    const amt = projectAmount(p);
+    estExpense += amt;
+    if(p.status==='complete') actExpense += amt;
   }
   return {
     estIncome, actIncome, estExpense, actExpense,
@@ -1362,6 +1386,10 @@ function monthExpensePaidStatus(monthKey){
       } else {
         unpaid += est;
       }
+    }
+    for(const p of projectsForWeek(k)){
+      if(p.status==='complete') paid += projectAmount(p);
+      else unpaid += projectAmount(p);
     }
   }
   return { unpaid, paid };
@@ -1578,7 +1606,7 @@ function renderWeekly(){
   const w = ensureWeek(currentWeekKey);
 
   document.getElementById('week-income').innerHTML = renderCatRows('income', currentWeekKey);
-  document.getElementById('week-expense').innerHTML = renderCatRows('expense', currentWeekKey);
+  document.getElementById('week-expense').innerHTML = renderCatRows('expense', currentWeekKey) + projectWeekRowsHTML(currentWeekKey);
 
   const t = weekTotals(currentWeekKey);
   document.getElementById('wk-inc-est').textContent = money(t.estIncome);
@@ -1630,6 +1658,24 @@ function weeklyCatRowHtml(kind, c, weekKey){
       </div>
       <span class="dollar-field"><input type="number" step="1" inputmode="numeric" value="${e.actual!==null?e.actual:''}" placeholder="${est}" onchange="onFieldChange('${weekKey}','${kind}','${c.id}','actual', this.value)"></span>
     </div>`;
+}
+
+// Projects due this week, shown read-only under the expenses. The tick shows
+// Complete (paid); changes are made in the Projects tab.
+function projectWeekRowsHTML(weekKey){
+  const list = projectsForWeek(weekKey);
+  if(!list.length) return '';
+  return `<div class="wk-group-header">Projects</div>` + list.map(p => {
+    const amt = money(projectAmount(p));
+    const done = p.status==='complete';
+    return `
+    <div class="cat-row cat-row-project" title="${done?'Complete — counted as paid':'In Progress — not paid yet'}. Change it in the Projects tab.">
+      <input type="checkbox" ${done?'checked':''} disabled aria-label="${done?'Complete':'In Progress'}">
+      <div class="cname">${escapeHTML(p.title)}<span class="due-badge">${formatDateShort(parseKey(p.estimatedDate))}</span></div>
+      <span class="num">${amt}</span>
+      <span class="num">${done?amt:''}</span>
+    </div>`;
+  }).join('') + `<button class="linkbtn" onclick="showTab('projects')">Edit in Projects &rarr;</button>`;
 }
 
 function onCheckChange(weekKey, kind, id, checked){
@@ -1781,6 +1827,25 @@ function renderMonthly(){
     }
   }
 
+  const monthProjects = (state.futureProjects||[]).filter(p => keys.some(k => projectsForWeek(k).includes(p)));
+  if(monthProjects.length){
+    html += `<tr class="grp-sub"><td colspan="${keys.length+2}">Projects</td></tr>`;
+    for(const p of monthProjects){
+      const done = p.status==='complete';
+      html += `<tr><td>${escapeHTML(p.title)} <span class="due-badge-inline">(${formatDateShort(parseKey(p.estimatedDate))})</span></td>`;
+      let rowTotal = 0;
+      for(const k of keys){
+        const cls = ['gcell', ...colClasses(k)];
+        if(!projectsForWeek(k).includes(p)){ html += `<td class="${cls.join(' ')}" data-week="${k}"></td>`; continue; }
+        const amt = projectAmount(p);
+        rowTotal += amt;
+        if(done) cls.push('g-checked-exp'); else if(amt!==0) cls.push('is-unpaid');
+        html += `<td class="${cls.join(' ')}" data-week="${k}" title="${done?'Complete — counted as paid':'In Progress — not paid yet'}. Change it in the Projects tab.">${money(amt)}</td>`;
+      }
+      html += `<td class="total-col">${money(rowTotal)}</td></tr>`;
+    }
+  }
+
   html += `<tr class="row-total"><td>Net Total</td>`;
   let monthNetRunning = 0;
   for(const k of keys){
@@ -1810,7 +1875,7 @@ function weekHasUnpaidExpense(weekKey){
   return state.categories.expense.some(c => {
     const e = w.expense[c.id];
     return !e.checked && effectiveEstimate('expense', c.id, e, weekKey) !== 0;
-  });
+  }) || projectsForWeek(weekKey).some(p => p.status!=='complete' && projectAmount(p) !== 0);
 }
 
 // Recurring income/expense categories with a Due day set on that specific
@@ -1826,6 +1891,10 @@ function dueItemsForDay(year, month, day){
         items.push({ kind, name:c.name, amount:Number(c.estimate)||0 });
       }
     }
+  }
+  const dayKey = toKey(new Date(year, month, day));
+  for(const p of (state.futureProjects||[])){
+    if(projectOnCalendar(p) && p.estimatedDate===dayKey) items.push({ kind:'expense', name:p.title, amount:projectAmount(p) });
   }
   return items;
 }
@@ -1846,7 +1915,7 @@ function renderCalendarStrip(year, month){
     // Tooltip always shows every item plus the added-up total — the "hover
     // to see it all added up" view. The cell itself never sums anything for
     // a plain day; only the Friday total is a real sum.
-    const dueTitle = dueItems.map(i => `${i.name} ${money(i.kind==='income'?i.amount:-i.amount)}`).join(', ')
+    const dueTitle = dueItems.map(i => `${escapeHTML(i.name)} ${money(i.kind==='income'?i.amount:-i.amount)}`).join(', ')
       + (hasDue ? ` — Total ${money(dueNet)}` : '');
     if(date.getDay()===5){
       const t = weekTotals(key);
@@ -2112,7 +2181,7 @@ function renderProjects(){
         </select>
         <span class="proj-field proj-field-money"><span class="proj-field-label">Est.</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projest:${p.id}" value="${p.estimatedPrice!==null&&p.estimatedPrice!==undefined?p.estimatedPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectEstimatedPrice('${p.id}', this.value)"></span></span>
         <span class="proj-field proj-field-money"><span class="proj-field-label">Actual</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projact:${p.id}" value="${p.actualPrice!==null&&p.actualPrice!==undefined?p.actualPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectActualPrice('${p.id}', this.value)"></span></span>
-        <input type="date" class="bc-date" data-field-key="projdate:${p.id}" value="${p.estimatedDate||''}" onchange="setFutureProjectDate('${p.id}', this.value)" title="Estimated date" ${isLastRow ? `onkeydown="handleProjectLastFieldTab(event,'${p.id}')"` : ''}>
+        <input type="date" class="bc-date" data-field-key="projdate:${p.id}" value="${p.estimatedDate||''}" onchange="setFutureProjectDate('${p.id}', this.value)" ${(p.status==='inprogress'||p.status==='complete') ? `required title="Add a date to put this project on your calendar"` : `title="Estimated date"`} ${isLastRow ? `onkeydown="handleProjectLastFieldTab(event,'${p.id}')"` : ''}>
       </div>
     </div>
   `;
@@ -2149,6 +2218,7 @@ function setFutureProjectStatus(id, status){
   if(!p) return;
   p.status = PROJECT_STATUSES.some(s=>s.id===status) ? status : 'someday';
   saveState();
+  if(p.status==='inprogress' && !p.estimatedDate) showToast('Add a date to put this project on your calendar');
   deferRenderAll();
 }
 function setFutureProjectEstimatedPrice(id, val){
@@ -2760,6 +2830,9 @@ function renderSummary(){
   }
   if(s.changing.length){
     html += `<div class="card sum-sub"><b>Not included:</b> ${s.changing.map(escapeHTML).join(', ')}. "Rec" is off for these in Budget, so they have no regular amount to summarize.</div>`;
+  }
+  if((state.futureProjects||[]).some(projectOnCalendar)){
+    html += `<div class="card sum-sub"><b>Projects aren't included here.</b> This page shows a typical month. Projects that are In Progress or Complete count in Weekly, Monthly and your forecast instead.</div>`;
   }
   document.getElementById('summary-body').innerHTML = html;
 }
