@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1512">
+<title>Expense Tracker User Guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top"><span class="logomark" aria-hidden="true">$</span> Expense Tracker <span class="sub">· User Guide</span></a>
+    <div class="bar-actions">
+      <button class="btn btn-ghost btn-listen" id="listen-btn" type="button" aria-pressed="false" title="Read this guide aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Listen</span></button>
+      <a class="btn btn-ghost btn-lang" href="guia.html" lang="es" title="Ver esta guía en español"><span class="lang-long">Español</span><span class="lang-short">ES</span></a>
+      <a class="btn btn-primary" href="index.html"><span class="lang-long">Back to the app</span><span class="lang-short">App</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <nav class="toc" aria-label="Guide contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#what">1. What it is</a></li>
+      <li><a href="#benefits">2. Benefits</a></li>
+      <li><a href="#how">3. How it works</a></li>
+      <li><a href="#install">4. Installing and updating</a></li>
+      <li><a href="#setup">5. Setting it up</a></li>
+      <li><a href="#routine">6. Your weekly routine</a></li>
+      <li><a href="#tabs">7. Every tab explained</a>
+        <ol>
+          <li><a href="#tab-home">Home</a></li>
+          <li><a href="#tab-weekly">Weekly</a></li>
+          <li><a href="#tab-monthly">Monthly</a></li>
+          <li><a href="#tab-budget">Budget</a></li>
+          <li><a href="#tab-summary">Summary</a></li>
+          <li><a href="#tab-projects">Projects</a></li>
+        </ol>
+      </li>
+      <li><a href="#backup">8. Backups and new computers</a></li>
+      <li><a href="#faq">9. Questions and fixes</a></li>
+      <li><a href="#glossary">10. Words used in the app</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">User Guide</span>
+    <h1>How to use Expense Tracker</h1>
+    <p class="lede">Set up your paychecks and bills once, tick them off as they happen, and always know what you'll have left at the end of the month.</p>
+    <p class="listen-hint" data-noread>Prefer to listen? Click <b>Listen</b> at the top. The guide reads itself aloud and highlights each word as it goes. Scroll to any section first to start there.</p>
+
+    <!-- ===================== QUICK START ===================== -->
+    <section class="quick" id="quick-start" aria-labelledby="qs-title">
+      <div class="quick-head">
+        <h2 id="qs-title">Quick start</h2>
+        <span class="time">About 15 minutes, once</span>
+      </div>
+      <ol>
+        <li><b class="step">Enter what's in your accounts today</b><span>Open <span class="tab">Budget</span>. Under <b>Accounts</b>, type each balance. For credit cards, type what you owe. No minus sign needed.</span></li>
+        <li><b class="step">Add your paychecks</b><span>In <span class="tab">Budget</span> &rarr; <b>Income Categories</b>, type each paycheck's amount and choose how often it comes, for example <b>Biweekly</b> plus the date of a recent payday.</span></li>
+        <li><b class="step">Add your bills</b><span>In <span class="tab">Budget</span> &rarr; <b>Expense Categories</b>, rename or delete the starter bills to match yours. For each one, set the amount and how often it's due.</span></li>
+        <li><b class="step">Tick things off as they happen</b><span>When you get paid or pay a bill, open <span class="tab">Weekly</span> and tick its box. If the amount was different, type the real number under <b>Actual</b>.</span></li>
+        <li><b class="step">Check where you stand</b><span>Open <span class="tab">Home</span>. <b>After Bills Paid</b> is what you'll have left once everything due this month has come in and gone out.</span></li>
+      </ol>
+      <p class="tip"><b>Protect your data:</b> once a month, click <span class="tab">Budget</span> &rarr; <b>Export backup</b>. Everything is stored only on this computer.</p>
+      <div class="quick-links">
+        <a class="btn btn-primary" href="index.html">Open the app and start</a>
+        <a class="btn btn-ghost" href="#setup">Detailed setup steps</a>
+        <a class="btn btn-ghost" href="#how">See the workflow</a>
+      </div>
+    </section>
+
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#install">Installing and updating</a></li>
+        <li><a href="#setup">Setting it up</a></li>
+        <li><a href="#routine">Your weekly routine</a></li>
+        <li><a href="#tabs">Every tab explained</a></li>
+        <li><a href="#backup">Backups and new computers</a></li>
+        <li><a href="#faq">Questions and fixes</a></li>
+        <li><a href="#glossary">Words used in the app</a></li>
+      </ol>
+    </details>
+
+    <!-- ===================== 1. WHAT ===================== -->
+    <section id="what">
+      <h2><span class="sec-num">1</span>What Expense Tracker is</h2>
+      <p>Expense Tracker is a budgeting app built around how money really moves: paychecks and bills arrive on a schedule, and most people think in weeks. Every week in the app ends on a <b>Friday</b>, and the weeks add up into months and a forecast of the months ahead.</p>
+      <p>You don't link a bank account. You type in your own numbers, and they stay on your computer. Once your regular paychecks and bills are set up, the app fills in every future week for you. Your job is just to tick things off as they happen and update your balances now and then.</p>
+      <p>The app has six tabs along the bottom of the window:</p>
+      <figure>
+        <div class="shot"><img src="guide-images/tab-bar.webp" width="1040" height="57" alt="The app's bottom bar with six tabs: Home, Weekly, Monthly, Budget, Summary and Projects."></div>
+        <figcaption>The six tabs. Click one to switch screens.</figcaption>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tab</th><th>What it's for</th></tr></thead>
+        <tbody>
+          <tr><td>Home</td><td>Your balances today, what's left this month, this week's numbers and a 6-month forecast.</td></tr>
+          <tr><td>Weekly</td><td>One week at a time as a checklist. This is where you'll spend most of your time.</td></tr>
+          <tr><td>Monthly</td><td>A calendar of the month and a spreadsheet of every week side by side.</td></tr>
+          <tr><td>Budget</td><td>Where you set everything up: accounts, paychecks, bills, schedules and backups.</td></tr>
+          <tr><td>Summary</td><td>Charts of your typical month: where the money goes and how much is left over.</td></tr>
+          <tr><td>Projects</td><td>Bigger plans like a new roof or a vacation. Ones that are under way become expenses on their date.</td></tr>
+        </tbody>
+      </table></div>
+      <p>At the top right of every screen you'll see your <b>Total</b>, an <b>ES</b> button that switches the app to Spanish (it shows <b>EN</b> to switch back), a <b>Guide</b> button that opens this page, and a <b>?</b> button that opens the welcome page.</p>
+      <figure>
+        <div class="shot" style="max-width:380px"><img src="guide-images/top-bar.webp" width="253" height="46" alt="The top bar of the app showing the Total, the ES language button, the Guide button and the question-mark button."></div>
+      </figure>
+    </section>
+
+    <!-- ===================== 2. BENEFITS ===================== -->
+    <section id="benefits">
+      <h2><span class="sec-num">2</span>Benefits</h2>
+      <p>Why people use Expense Tracker instead of a spreadsheet or a bank app:</p>
+      <div class="benefits">
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h4>Know what's left before the month ends</h4>
+          <p>Home adds up what you have now, what's still coming in and what's still due, so you see the end-of-month number before you get there.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h4>Built around paydays</h4>
+          <p>Weeks end on Friday, and paychecks can be weekly, every other week or monthly, which matches how most people actually get paid.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <h4>Set it up once, then just tick boxes</h4>
+          <p>Regular bills fill themselves into every future week. Keeping it up to date takes a minute or two a week.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h4>History that stays put</h4>
+          <p>When you tick something off, its amount is locked in. Raising a bill next month never rewrites what you really paid last month.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <h4>Handles bills that aren't monthly</h4>
+          <p>Quarterly water, twice-a-year insurance or a yearly fee only count in the months they're really due, so your forecast doesn't lie.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
+          <h4>See where your money goes</h4>
+          <p>The Summary tab turns your budget into charts: biggest expenses, spending by group, and how much you save.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <h4>Plan the big stuff</h4>
+          <p>Keep a list of projects and big purchases. Once one is under way, it shows up on your calendar and in your forecast on its date.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+          <h4>Private and offline</h4>
+          <p>No account, no bank login and no internet needed. Your numbers never leave your computer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. HOW IT WORKS ===================== -->
+    <section id="how">
+      <h2><span class="sec-num">3</span>How it works</h2>
+      <p>There are three stages. You do the first one once, the second one every week, and the app does the third for you.</p>
+
+      <div class="flow" role="img" aria-label="Workflow: set up once in Budget, then each week tick things off and update balances, then the app updates Home, Monthly, the forecast and Summary. The weekly step repeats.">
+        <div class="stage">
+          <div class="stage-label">Once</div>
+          <h4>Set it up</h4>
+          <div class="where">in <span class="tab">Budget</span></div>
+          <div class="node"><span class="n">1</span>Enter your account balances</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">2</span>Add paychecks and bills, with amounts</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">3</span>Choose how often each one repeats</div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="stage loop">
+          <div class="stage-label">Every week</div>
+          <h4>Keep it current</h4>
+          <div class="where">in <span class="tab">Weekly</span> or <span class="tab">Monthly</span></div>
+          <div class="node"><span class="n">4</span>Got paid or paid a bill? Tick its box</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">5</span>Different amount? Type it under Actual</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">6</span>Update your balances when you check your bank</div>
+          <span class="loop-badge">&#8635; Repeat each week</span>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="stage">
+          <div class="stage-label">Automatic</div>
+          <h4>The app does the math</h4>
+          <div class="where">see the results</div>
+          <div class="out">
+            <div class="node"><div><b>Home</b><span>What's left this month</span></div></div>
+            <div class="node"><div><b>Monthly</b><span>Calendar and every week</span></div></div>
+            <div class="node"><div><b>Forecast</b><span>Balance 6 months ahead</span></div></div>
+            <div class="node"><div><b>Summary</b><span>Charts of a typical month</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="side-input"><span class="tab">Projects</span> <span>A project set to <b>In Progress</b> with a date joins your expenses on that date, and flows into Home, Monthly and the forecast too.</span></div>
+
+      <h3>Every week ends on a Friday</h3>
+      <p>A week in the app runs from <b>Saturday to Friday</b>. Everything that happens during the week counts in the week that ends on the following Friday. Months are made of the weeks whose Friday falls in that month.</p>
+      <div class="week" aria-hidden="true">
+        <div class="day"><small>&nbsp;</small><b>6</b>Sat</div>
+        <div class="day"><small>&nbsp;</small><b>7</b>Sun</div>
+        <div class="day"><small>&nbsp;</small><b>8</b>Mon</div>
+        <div class="day"><small>Electric due</small><b>9</b>Tue</div>
+        <div class="day"><small>&nbsp;</small><b>10</b>Wed</div>
+        <div class="day"><small>&nbsp;</small><b>11</b>Thu</div>
+        <div class="day fri"><small>Week ends</small><b>12</b>Fri</div>
+      </div>
+      <p class="week-caption">Example: an electric bill due Tuesday the 9th is counted in the week ending Friday the 12th. A bill due on the 30th or 31st can count in the next month if that week's Friday falls in the next month.</p>
+
+      <h3>Plan and Actual</h3>
+      <p>Every paycheck and bill has two numbers each week:</p>
+      <ul>
+        <li><b>Plan</b> is what you expect. It comes from the amount you set in Budget.</li>
+        <li><b>Actual</b> is what really happened. It's filled in when you tick the box, and you can type over it if the real amount was different.</li>
+      </ul>
+      <p>Ticking a box means "this happened." The amount is locked in at that moment, so changing the Plan later doesn't change weeks you've already ticked.</p>
+
+      <h3>Debts subtract automatically</h3>
+      <p>Accounts marked <b>Debt</b> (credit cards, loans) always count as money you owe. Type the amount you owe as a plain number, like <b>450</b>, and the app shows it as <b class="neg" style="color:var(--neg)">-$450</b> and subtracts it from your total.</p>
+    </section>
+
+    <!-- ===================== 4. INSTALL ===================== -->
+    <section id="install">
+      <h2><span class="sec-num">4</span>Installing and updating</h2>
+      <p>If you're reading this inside the app, it's already installed and you can skip to <a href="#setup">Setting it up</a>. Come back here when you install it on another computer or update to a new version.</p>
+      <h3>Installing</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Computer</th><th>File to use</th><th>How to install</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td>The file ending in <b>_x64-setup.exe</b></td><td>Double-click it and follow the steps.</td></tr>
+          <tr><td>Mac</td><td>The file ending in <b>.dmg</b></td><td>Open it and drag <b>Expense Tracker</b> into <b>Applications</b>. Works on Macs with Apple chips (M1 and newer).</td></tr>
+          <tr><td>Linux</td><td>The file ending in <b>.AppImage</b> or <b>.deb</b></td><td>Make the AppImage executable and run it, or install the .deb with your software installer.</td></tr>
+        </tbody>
+      </table></div>
+      <h4>A warning the first time is normal</h4>
+      <ul>
+        <li><b>Windows</b> may say "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li><b>Mac</b> may say the app can't be checked. Right-click (or Control-click) the app in Applications, choose <b>Open</b>, then <b>Open</b> again. You only need to do this once.</li>
+        <li>Your web browser may warn about the download. Choose <b>Keep</b>.</li>
+      </ul>
+      <p>The first time it opens you'll see a welcome page. Click <b>Open the Tracker</b>. After that it opens straight to the app.</p>
+      <h3>Updating to a new version</h3>
+      <ol class="steps">
+        <li>In the app, click <span class="tab">Budget</span> &rarr; <b>Export backup</b>, then close the app.</li>
+        <li>Download and run the new installer. Install it <b>over</b> your current version.</li>
+        <li>On Windows, if it asks about the older version, choose <b>Do not uninstall</b>.</li>
+        <li>Open the app. Your data will still be there.</li>
+      </ol>
+      <div class="callout warn"><p>If you ever see a <b>"Delete the application data"</b> checkbox, leave it unticked. Ticking it erases your budget.</p></div>
+    </section>
+
+    <!-- ===================== 5. SETUP ===================== -->
+    <section id="setup">
+      <h2><span class="sec-num">5</span>Setting it up, step by step</h2>
+      <p>Everything in this section happens on the <span class="tab">Budget</span> tab. The app comes with a starter list of common accounts, paychecks and bills. You'll change it to match your own.</p>
+
+      <h3>Step 1: Your accounts and balances</h3>
+      <figure>
+        <div class="shot"><img src="guide-images/budget-accounts.webp" width="1012" height="391" alt="The Accounts list in Budget, with a Debt checkbox and a balance box for each account." loading="lazy"></div>
+        <figcaption>Accounts in Budget. Ticked <b>Debt</b> boxes show the credit cards.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><b>Rename</b> an account: double-click its name (or click the pencil), type, then press <kbd>Enter</kbd>.</li>
+        <li><b>Add</b> one: click <b>+ Add account</b>. <b>Remove</b> one you don't have: click the red <b>×</b>.</li>
+        <li>Tick <b>Debt</b> for credit cards, loans and anything else you owe.</li>
+        <li>Type today's balance in each box. For debts, type what you owe without a minus sign.</li>
+      </ol>
+      <p>These balances are the same ones shown on Home and in Weekly. Change one anywhere and it changes everywhere.</p>
+
+      <h3>Step 2: Your paychecks</h3>
+      <figure>
+        <div class="shot"><img src="guide-images/budget-income.webp" width="978" height="189" alt="Income Categories in Budget: Paycheck 1 set to Biweekly with a date, Paycheck 2 set to Monthly on the 3rd Friday." loading="lazy"></div>
+        <figcaption>Paycheck 1 comes every other Friday. Paycheck 2 comes on the 3rd Friday of each month.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Make sure <b>Rec</b> (short for recurring) is ticked for regular paychecks.</li>
+        <li>Type the amount you take home, in whole dollars.</li>
+        <li>Choose how often it comes (see the table below).
+          <ul>
+            <li><b>Biweekly</b>: pick the date of any recent payday, so the app knows which Fridays are paydays.</li>
+            <li><b>Monthly</b>: pick which Friday of the month it lands on.</li>
+          </ul>
+        </li>
+        <li>Rename or delete the starter paychecks you don't need, and click <b>+ Add income category</b> for more.</li>
+      </ol>
+
+      <h3>Step 3: Your bills and spending</h3>
+      <figure>
+        <div class="shot"><img src="guide-images/budget-expenses.webp" width="978" height="490" alt="Expense Categories in Budget, grouped under Housing, Utilities and Transportation, each with an amount, due day, schedule and group." loading="lazy"></div>
+        <figcaption>Each bill has an amount, an optional due day, a schedule and a group.</figcaption>
+      </figure>
+      <p>Each row has these controls, from left to right:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Name &#9998;</td><td>Double-click or click the pencil to rename.</td></tr>
+          <tr><td>Rec</td><td>Ticked: the same amount repeats on a schedule. Unticked: the amount changes every time (see below).</td></tr>
+          <tr><td>$ amount</td><td>The usual amount, in whole dollars.</td></tr>
+          <tr><td>Day</td><td>Optional. The day of the month it's really due (1 to 31). It shows as a reminder and on that day of the Monthly calendar.</td></tr>
+          <tr><td>Schedule</td><td>How often it happens: Weekly, Biweekly, Monthly, Quarterly, Bi-annually or Yearly.</td></tr>
+          <tr><td>Which Friday</td><td>For monthly and less frequent bills: the 1st, 2nd, 3rd, 4th or last Friday of the month it's counted in.</td></tr>
+          <tr><td>Starting month</td><td>For Quarterly, Bi-annually and Yearly: a month it's due. The app repeats it every 3, 6 or 12 months from there.</td></tr>
+          <tr><td>Group</td><td>Housing, Utilities, Transportation, Food, Insurance, Subscriptions, Childcare, Savings, Personal or Other. Keeps long lists tidy and powers the Summary charts.</td></tr>
+          <tr><td>×</td><td>Deletes the bill. See the warning below first.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>How the schedules work</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Schedule</th><th>When it counts</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td>Weekly</td><td>Every Friday</td><td>Groceries, gas, spending money</td></tr>
+          <tr><td>Biweekly</td><td>Every other Friday, counted from the date you pick</td><td>Most paychecks</td></tr>
+          <tr><td>Monthly</td><td>The Friday you pick, once a month</td><td>Rent or mortgage, phone, internet</td></tr>
+          <tr><td>Quarterly</td><td>Every 3 months, from the starting month</td><td>Water, trash, some taxes</td></tr>
+          <tr><td>Bi-annually</td><td>Every 6 months, from the starting month</td><td>Car insurance</td></tr>
+          <tr><td>Yearly</td><td>Once a year, in the starting month</td><td>Memberships, registrations</td></tr>
+        </tbody>
+      </table></div>
+      <p>In weeks when a bill isn't scheduled, it plans for <b>$0</b>. You'll see a faded 0 in those weeks.</p>
+
+      <h4>Bills that change every time (Rec unticked)</h4>
+      <p>Untick <b>Rec</b> for anything with no regular amount. The amount box in Budget then applies only to the current week, and Budget shows which week, for example "wk of Mar 19". For other weeks, type the amount straight into <span class="tab">Weekly</span> or <span class="tab">Monthly</span>.</p>
+
+      <div class="callout warn"><p><b>Stopped paying a bill?</b> Set its amount to <b>0</b> instead of deleting it. Deleting a bill also removes it from past weeks, so old totals would change.</p></div>
+
+      <h3>Step 4: Check the month looks right</h3>
+      <p>Open <span class="tab">Monthly</span>. Every week should already be filled in with your planned amounts. Skim the calendar and spreadsheet to check each paycheck and bill lands in the week you expect. If one is in the wrong week, go back to Budget and change its <b>Which Friday</b> or <b>Starting month</b>.</p>
+
+      <h3>Step 5: Make your first backup</h3>
+      <p>Click <span class="tab">Budget</span> &rarr; <b>Export backup</b>. Keep the file somewhere safe, like a USB drive or cloud folder. See <a href="#backup">Backups and new computers</a>.</p>
+      <div class="callout tip"><p>That's the setup done. From here on, keeping it up to date takes a minute or two a week.</p></div>
+    </section>
+
+    <!-- ===================== 6. ROUTINE ===================== -->
+    <section id="routine">
+      <h2><span class="sec-num">6</span>Your weekly routine</h2>
+      <p>Do this whenever money moves, or once a week. Friday is a good habit.</p>
+      <ol class="steps">
+        <li>Open <span class="tab">Weekly</span>. It opens on the current week. Use the <b>&lsaquo;</b> and <b>&rsaquo;</b> arrows to go back or forward.</li>
+        <li>Tick each paycheck you received and each bill you paid. Paid everything this week? Tick the box at the top of the list, next to <b>Category</b>, to tick every item scheduled that week in one go. Click it again to untick them.</li>
+        <li>If an amount was different from the plan, type the real number under <b>Actual</b>.</li>
+        <li>Paying something extra just this once? Type a new number under <b>Plan</b> for that week only. A green box with a <b>&#8630;</b> badge appears. Click &#8630; to go back to the usual amount.</li>
+        <li>When you check your bank, type your balances in the <b>Account Balance Snapshot</b> at the bottom of Weekly, or click <b>Update Balances</b> on Home.</li>
+        <li>Glance at <span class="tab">Home</span> to see what's left this month.</li>
+      </ol>
+      <figure>
+        <div class="shot"><img src="guide-images/weekly-expenses.webp" width="1012" height="580" alt="The Weekly tab's Expenses list. Electric and Gas for Home are ticked, Internet is not, and Gas for Home has a green box because its amount was changed for this week." loading="lazy"></div>
+        <figcaption>Electric and Gas for Home are ticked off. Internet is still unpaid. Gas for Home was changed to $130 for this week only (green box).</figcaption>
+      </figure>
+      <div class="callout tip"><p>Missed a few weeks? No problem. Go back with the &lsaquo; arrow, or use the <span class="tab">Monthly</span> spreadsheet to tick off a whole month at once.</p></div>
+    </section>
+
+    <!-- ===================== 7. TABS ===================== -->
+    <section id="tabs">
+      <h2><span class="sec-num">7</span>Every tab explained</h2>
+
+      <!-- HOME -->
+      <h3 id="tab-home">Home</h3>
+      <p>Your dashboard. Open it whenever you want to know where you stand.</p>
+      <figure>
+        <div class="shot">
+          <img src="guide-images/home.webp" width="1012" height="853" alt="The Home tab: account balances, the total, the Update Balances button and the This Month card." loading="lazy">
+          <span class="pin" style="left:31%; top:5.5%">1</span>
+          <span class="pin" style="left:60%; top:38.6%">2</span>
+          <span class="pin" style="left:60%; top:51%">3</span>
+          <span class="pin" style="left:12.5%; top:61%">4</span>
+          <span class="pin" style="left:17%; top:85.4%">5</span>
+        </div>
+      </figure>
+      <ol class="pins-key">
+        <li><b>What You Have Today</b>: each account's real balance right now. Debts show in red.</li>
+        <li><b>Total</b>: every account added together, with debts subtracted.</li>
+        <li><b>Update Balances</b>: opens a box where you can type all your balances at once.</li>
+        <li><b>This Month</b>: today's balance, income still to collect, bills still unpaid, and bills already paid.</li>
+        <li><b>After Bills Paid</b>: what you'll have left once everything still due this month has come in and gone out. This is the number most people check.</li>
+      </ol>
+      <figure>
+        <div class="shot narrow"><img src="guide-images/balances-popup.webp" width="480" height="623" alt="The Update Balances box, with a field for each account and Cancel and Save buttons." loading="lazy"></div>
+        <figcaption><b>Update Balances</b>: type every balance, then click <b>Save</b>. For debts, type what you owe.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="guide-images/home-week-forecast.webp" width="1012" height="654" alt="The This Week card and the Projected Balances list on Home." loading="lazy"></div>
+        <figcaption>Further down Home: this week's planned and actual net, and your projected balance for the next six months.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Estimated net</b> is this week's planned income minus planned bills. <b>Actual net</b> only counts what you've ticked off.</li>
+        <li><b>Projected Balances</b> start from this month and add each month's planned income minus planned bills, following each bill's own schedule.</li>
+      </ul>
+
+      <!-- WEEKLY -->
+      <h3 id="tab-weekly">Weekly</h3>
+      <p>One week at a time, from Saturday to Friday, laid out as a checklist.</p>
+      <figure>
+        <div class="shot"><img src="guide-images/weekly-income.webp" width="1012" height="380" alt="The top of the Weekly tab: week arrows, the week's dates, Jump to current week and the Income list." loading="lazy"></div>
+        <figcaption>Use the arrows to change week. <b>Jump to current week</b> brings you back to today.</figcaption>
+      </figure>
+      <ul>
+        <li>Each row has a <b>tick box</b>, the <b>name</b> (with its due day or schedule underneath), the <b>Plan</b> and the <b>Actual</b>.</li>
+        <li>The <b>tick box at the top</b> of the Income and Expenses lists ticks everything scheduled that week at once. It shows a tick when all of them are done and a dash when only some are. Items not scheduled that week (a faded $0) are skipped.</li>
+        <li>A <b>faded $0</b> means the item isn't scheduled this week.</li>
+        <li>The faint number inside an empty Actual box is the plan. It becomes the Actual when you tick the box.</li>
+        <li>Projects that are under way appear under a <b>Projects</b> heading. They're read-only here. Change them in the Projects tab.</li>
+        <li><b>Estimated / Actual</b> under each list adds everything up. <b>Week Net</b> is income minus expenses.</li>
+      </ul>
+      <figure>
+        <div class="shot"><img src="guide-images/weekly-snapshot.webp" width="1012" height="428" alt="The Account Balance Snapshot at the bottom of the Weekly tab, with a balance box for each account." loading="lazy"></div>
+        <figcaption>The Account Balance Snapshot: your real balances as of that Friday.</figcaption>
+      </figure>
+
+      <!-- MONTHLY -->
+      <h3 id="tab-monthly">Monthly</h3>
+      <p>The whole month at once, as a calendar and as a spreadsheet.</p>
+      <figure>
+        <div class="shot">
+          <img src="guide-images/monthly-calendar.webp" width="1012" height="781" alt="The Monthly calendar. Plain days show individual bills, Fridays show the week's total marked with a sigma sign, today is outlined, and some Fridays have coloured dots." loading="lazy">
+          <span class="pin" style="left:28.2%; top:7.5%">1</span>
+          <span class="pin" style="left:82.5%; top:25.1%">2</span>
+          <span class="pin" style="left:68.8%; top:39.2%">3</span>
+          <span class="pin" style="left:55.3%; top:42.9%">4</span>
+          <span class="pin" style="left:86.5%; top:60.9%">5</span>
+          <span class="pin" style="left:96.4%; top:10.5%">6</span>
+        </div>
+      </figure>
+      <ol class="pins-key">
+        <li><b>A plain day</b> shows each bill due that day on its own (from its <b>Day</b> in Budget). Point at the day to see names and a total.</li>
+        <li><b>Fridays</b> show the whole week's total, marked with <b>&Sigma;</b>. Green means more came in than went out. Red means the opposite.</li>
+        <li>A <b>green dot</b> means something is also due on that exact Friday.</li>
+        <li><b>Today</b> is outlined in green.</li>
+        <li>An <b>amber dot and outline</b> means that week still has an unpaid bill.</li>
+        <li>Click <b>&#9432;</b> for a built-in explanation. Click a Friday, or a day with something due, to jump to that week in the spreadsheet.</li>
+      </ol>
+      <figure>
+        <div class="shot"><img src="guide-images/monthly-grid.webp" width="1012" height="660" alt="The Monthly spreadsheet: every category down the side, the month's Fridays across the top, with ticked, unpaid and changed cells." loading="lazy"></div>
+        <figcaption>The spreadsheet: one column per Friday, with a total on the right.</figcaption>
+      </figure>
+      <ul>
+        <li>Tick boxes and Plan amounts work like Weekly, so you can update a whole month from here. To type a different <b>Actual</b> amount, use Weekly.</li>
+        <li><b>Amber</b> cells are bills still to pay. <b>Tinted</b> cells have been ticked off. A <b>green box with &#8630;</b> was changed for that week only.</li>
+        <li>The outlined column is the week you selected on the calendar.</li>
+        <li>At the bottom, <b>Net Total</b> is each week's income minus expenses, and <b>Running Balance</b> shows how your balance moves through the month.</li>
+        <li>The card above the spreadsheet shows the month's <b>Starting balance</b>, <b>Estimated ending balance</b>, latest <b>Actual balance</b>, and the <b>Variance</b>: green means you're ahead of plan, red means behind.</li>
+      </ul>
+
+      <!-- BUDGET -->
+      <h3 id="tab-budget">Budget</h3>
+      <p>Where everything is set up. Step-by-step instructions are in <a href="#setup">Setting it up</a>. Budget has four parts:</p>
+      <ul>
+        <li><b>Accounts</b>: names, Debt boxes and the current week's balances.</li>
+        <li><b>Income Categories</b> and <b>Expense Categories</b>: every paycheck and bill, with its amount and schedule.</li>
+        <li><b>Data</b>: backups and starting over.</li>
+      </ul>
+      <figure>
+        <div class="shot"><img src="guide-images/budget-backup.webp" width="978" height="110" alt="The Data section of Budget with Export backup, Import backup and Reset all data buttons." loading="lazy"></div>
+        <figcaption>The Data section at the bottom of Budget.</figcaption>
+      </figure>
+      <p>Changing a bill's amount in Budget changes every week you <b>haven't</b> ticked off yet, including past ones. Weeks you've ticked keep the amount they had.</p>
+
+      <!-- SUMMARY -->
+      <h3 id="tab-summary">Summary</h3>
+      <p>A picture of your typical month, made from what you set up in Budget. There's nothing to fill in.</p>
+      <figure>
+        <div class="shot"><img src="guide-images/summary.webp" width="1012" height="920" alt="The Summary tab: money left over each month, income, spending and savings, a ring chart of spending by group, a bar chart of the biggest expenses and a full breakdown table." loading="lazy"></div>
+        <figcaption>Summary: what's left over each month, a ring chart of spending by group, and your biggest bills.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Your average month</b>: income, spending, savings and what's left over, with yearly totals.</li>
+        <li><b>What you spend money on</b>: point at a slice of the ring to see its amount.</li>
+        <li><b>Biggest expenses</b>: your six largest bills.</li>
+        <li><b>Full breakdown</b>: every group per month, per year and as a share of your pay. Click a group to see its bills.</li>
+      </ul>
+      <div class="callout tip"><p><b>Why Summary doesn't match Home.</b> Summary shows an <b>average</b> month: a $1,200 yearly bill counts as $100 a month. Home and Monthly show what's really due this month. Summary also leaves out bills with Rec unticked, and projects.</p></div>
+
+      <!-- PROJECTS -->
+      <h3 id="tab-projects">Projects</h3>
+      <p>A list of bigger plans: a new roof, a vacation, a car. Each one has a type, a status, an estimated price, an actual price and a date.</p>
+      <figure>
+        <div class="shot"><img src="guide-images/projects.webp" width="1012" height="424" alt="The Projects tab listing five projects with their type, status, estimated and actual prices and dates." loading="lazy"></div>
+        <figcaption>Drag the &#10303; handle to put projects in priority order.</figcaption>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Status</th><th>What happens to your money</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill off">Someday/Maybe</span></td><td>Nothing. It's just on your list.</td></tr>
+          <tr><td><span class="pill off">Planning</span></td><td>Nothing yet.</td></tr>
+          <tr><td><span class="pill due">In Progress</span></td><td>Counted as an <b>unpaid</b> expense on its date, in Weekly, Monthly, Home and your forecast.</td></tr>
+          <tr><td><span class="pill paid">Complete</span></td><td>Counted as <b>paid</b> on its date. Its title gets a line through it.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>The amount used is the <b>Actual</b> price if you've entered one, otherwise the <b>Est.</b> price.</li>
+        <li>An In Progress or Complete project needs a <b>date</b>. Until it has one, its date box is outlined in amber and it isn't counted.</li>
+        <li><b>Type</b>: pick one or type your own. Made one by mistake? Click <b>Manage types</b> and delete it.</li>
+        <li><b>Sort</b>, <b>filter by status</b> and <b>search</b> using the controls above the list.</li>
+        <li>Press <kbd>Tab</kbd> from the last project's date box to add a new project straight away (when no filter or search is on).</li>
+      </ul>
+      <div class="callout warn"><p><b>Watch for double counting.</b> If you also have a Budget bill for the same spending (for example "Home projects"), both will count.</p></div>
+    </section>
+
+    <!-- ===================== 8. BACKUP ===================== -->
+    <section id="backup">
+      <h2><span class="sec-num">8</span>Backups and new computers</h2>
+      <p>Your data is stored only on this computer, inside the app. Nothing is sent to the internet, so there's no automatic copy anywhere else. Backups are your safety net.</p>
+      <h3>Make a backup</h3>
+      <ol class="steps">
+        <li>Click <span class="tab">Budget</span> &rarr; <b>Export backup</b>.</li>
+        <li>A file called <b>expense-tracker-backup-</b><i>date</i><b>.json</b> is saved to your Downloads folder.</li>
+        <li>Copy it somewhere safe. Once a month is a good habit, and always before installing an update.</li>
+      </ol>
+      <p>A backup includes everything: accounts and balances, every paycheck and bill, every week's ticks and amounts, and all your projects and project types.</p>
+      <h3>Move to a new computer</h3>
+      <ol class="steps">
+        <li>On the old computer, export a backup.</li>
+        <li>Install Expense Tracker on the new computer and open it.</li>
+        <li>Click <span class="tab">Budget</span> &rarr; <b>Import backup</b> and choose the file.</li>
+      </ol>
+      <div class="callout warn"><p><b>Importing replaces everything.</b> Whatever is in the app now is swapped for what's in the file. It doesn't merge the two.</p></div>
+      <p>Each computer keeps its own separate copy, and the copies don't sync. The same goes for the desktop app and the web-browser version on one computer: they each have their own data. If you use more than one, choose one as your main copy.</p>
+      <h3>Start over</h3>
+      <p><span class="tab">Budget</span> &rarr; <b>Reset all data</b> erases everything on this computer. Export a backup first if there's any chance you'll want it back.</p>
+    </section>
+
+    <!-- ===================== 9. FAQ ===================== -->
+    <section id="faq">
+      <h2><span class="sec-num">9</span>Questions and fixes</h2>
+
+      <details class="faq"><summary>A bill shows $0 this week. Is something wrong?</summary>
+        <div class="a">No. It just isn't scheduled this week. A monthly bill only counts in the one week you chose (for example the 1st Friday). To check, look at its schedule and <b>Which Friday</b> in Budget.</div></details>
+
+      <details class="faq"><summary>A bill is in the wrong week.</summary>
+        <div class="a">In <span class="tab">Budget</span>, change its <b>Which Friday</b> (and, for Quarterly, Bi-annually or Yearly, its <b>Starting month</b>). For a paycheck every other Friday, change the date next to <b>Biweekly</b> to a real payday.</div></details>
+
+      <details class="faq"><summary>Something dated near the end of the month counts in next month.</summary>
+        <div class="a">Every week belongs to the month its Friday falls in. If the 30th is a Tuesday, that week ends on Friday the 2nd of the next month, so it counts there.</div></details>
+
+      <details class="faq"><summary>I changed a bill in Budget, but last month didn't change.</summary>
+        <div class="a">That's on purpose. Weeks you've ticked off keep the amount they had, so your history stays accurate. Weeks you haven't ticked yet use the new amount.</div></details>
+
+      <details class="faq"><summary>How do I pay a different amount just once?</summary>
+        <div class="a">In <span class="tab">Weekly</span> or <span class="tab">Monthly</span>, type the new number in that week's <b>Plan</b> box. Only that week changes, and it gets a green box with &#8630;. Click &#8630; to go back to the usual amount.</div></details>
+
+      <details class="faq"><summary>Why doesn't Summary match Home?</summary>
+        <div class="a">Summary shows an average month. Home shows what's really due this month. A yearly bill counts in full in the month it's due on Home, but as one-twelfth on Summary.</div></details>
+
+      <details class="faq"><summary>My credit card shows as a positive number.</summary>
+        <div class="a">Make sure the <b>Debt</b> box is ticked for that account in <span class="tab">Budget</span>. Then type what you owe as a plain number and the app makes it negative.</div></details>
+
+      <details class="faq"><summary>A project isn't showing on the calendar.</summary>
+        <div class="a">Check it's set to <b>In Progress</b> or <b>Complete</b>, and that it has a date. Someday/Maybe and Planning projects never count.</div></details>
+
+      <details class="faq"><summary>I don't pay a bill anymore. Should I delete it?</summary>
+        <div class="a">Set its amount to <b>0</b> instead. Deleting a bill also removes it from past weeks, which changes old totals.</div></details>
+
+      <details class="faq"><summary>Is my data uploaded anywhere?</summary>
+        <div class="a">No. Everything stays on your computer, and the app works without an internet connection. That's also why backups matter: see <a href="#backup">Backups</a>.</div></details>
+
+      <details class="faq"><summary>Can I use it on two computers?</summary>
+        <div class="a">Yes, but they don't sync. Move your data with Export backup and Import backup. Remember that importing replaces what's on the other computer.</div></details>
+
+      <details class="faq"><summary>Listen doesn't make a sound, or the button is greyed out.</summary>
+        <div class="a">Check your volume first. Listen plays a recorded voice that comes with the app, so it works without the internet. You can also pick one of your computer's own voices from the <b>Voice</b> menu in the player at the bottom. If one of those is silent, switch back to the first voice in the list. To add more computer voices on <b>Windows</b>, open Settings &rarr; Time &amp; language &rarr; Speech &rarr; Add voices. On a <b>Mac</b>, open System Settings &rarr; Accessibility &rarr; Spoken Content.</div></details>
+
+      <details class="faq"><summary>Windows or my Mac warned me when installing.</summary>
+        <div class="a">That's expected for small independent apps. See <a href="#install">Installing</a> for the exact buttons to click.</div></details>
+    </section>
+
+    <!-- ===================== 10. GLOSSARY ===================== -->
+    <section id="glossary">
+      <h2><span class="sec-num">10</span>Words used in the app</h2>
+      <dl class="glossary">
+        <dt>Plan</dt><dd>What you expect a paycheck or bill to be that week.</dd>
+        <dt>Actual</dt><dd>What really happened. Filled in when you tick the box.</dd>
+        <dt>Tick / check off</dt><dd>Marks an item as happened, and locks in its amount.</dd>
+        <dt>Rec</dt><dd>Short for recurring: the same amount repeats on a schedule.</dd>
+        <dt>Day (due day)</dt><dd>The day of the month a bill is really due. A reminder that also shows on the calendar.</dd>
+        <dt>Which Friday</dt><dd>The Friday of the month a monthly bill is counted in.</dd>
+        <dt>Group</dt><dd>A heading like Housing or Food that bills are sorted under.</dd>
+        <dt>Debt</dt><dd>An account you owe money on. Always subtracted from your total.</dd>
+        <dt>&#8630; (changed week)</dt><dd>That week's amount was changed from the usual one. Click it to undo.</dd>
+        <dt>&Sigma; (on a Friday)</dt><dd>The whole week's total, added up.</dd>
+        <dt>Estimated net</dt><dd>Planned income minus planned bills.</dd>
+        <dt>After Bills Paid</dt><dd>What you'll have left once everything due this month has come in and gone out.</dd>
+        <dt>Variance</dt><dd>How far your real balance is from the plan. Green is ahead, red is behind.</dd>
+      </dl>
+
+      <footer>
+        <span>Your data stays on your computer. Nothing is uploaded, ever.</span>
+        <span><a href="#top">Back to top</a> &nbsp;·&nbsp; <a href="index.html">Back to the app</a></span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<div class="player" id="player" role="region" aria-label="Read aloud controls" hidden>
+  <div class="player-top">
+    <div class="player-now" aria-live="polite"><span class="player-dot" aria-hidden="true"></span><span id="player-where">Ready</span></div>
+    <div class="player-controls">
+      <button class="pl-btn" id="pl-prev" type="button" title="Previous paragraph" aria-label="Previous paragraph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="pl-btn pl-main" id="pl-play" type="button" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="pl-play-icon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button class="pl-btn" id="pl-next" type="button" title="Next paragraph" aria-label="Next paragraph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="pl-btn" id="pl-stop" type="button" title="Stop reading" aria-label="Stop reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="player-settings">
+    <label>Speed <select id="pl-rate">
+      <option value="0.8">Slow</option>
+      <option value="1" selected>Normal</option>
+      <option value="1.25">Faster</option>
+      <option value="1.5">Fast</option>
+    </select></label>
+    <label>Voice <select id="pl-voice"></select></label>
+    <span class="hint">Tip: click any paragraph to read from there.</span>
+  </div>
+  <div class="player-msg" id="player-msg" role="status" hidden></div>
+</div>
+
+<script src="guide-audio/manifest.js"></script>
+<script src="guide-reader.js"></script>
+
+</body>
+</html>

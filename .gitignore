@@ -28,3 +28,8 @@ _combined.js
 
 # Downloaded release installers (large binaries)
 V4/
+
+# Voice recording tools for the guide (Python environment + 340 MB voice model) — local only
+tools/voice/.venv/
+tools/voice/models/
+tools/voice/samples/

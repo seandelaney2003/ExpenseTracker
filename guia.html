@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1512">
+<title>Guía del usuario de Expense Tracker</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top"><span class="logomark" aria-hidden="true">$</span> Expense Tracker <span class="sub">· Guía del usuario</span></a>
+    <div class="bar-actions">
+      <button class="btn btn-ghost btn-listen" id="listen-btn" type="button" aria-pressed="false" title="Escuchar esta guía en voz alta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Escuchar</span></button>
+      <a class="btn btn-ghost btn-lang" href="guide.html" lang="en" title="Read this guide in English"><span class="lang-long">English</span><span class="lang-short">EN</span></a>
+      <a class="btn btn-primary" href="index.html"><span class="lang-long">Volver a la app</span><span class="lang-short">App</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <nav class="toc" aria-label="Contenido de la guía">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#quick-start">Inicio rápido</a></li>
+      <li><a href="#what">1. Qué es</a></li>
+      <li><a href="#benefits">2. Beneficios</a></li>
+      <li><a href="#how">3. Cómo funciona</a></li>
+      <li><a href="#install">4. Instalar y actualizar</a></li>
+      <li><a href="#setup">5. Configurarla</a></li>
+      <li><a href="#routine">6. Tu rutina semanal</a></li>
+      <li><a href="#tabs">7. Cada pestaña, explicada</a>
+        <ol>
+          <li><a href="#tab-home">Inicio</a></li>
+          <li><a href="#tab-weekly">Semanal</a></li>
+          <li><a href="#tab-monthly">Mensual</a></li>
+          <li><a href="#tab-budget">Presupuesto</a></li>
+          <li><a href="#tab-summary">Resumen</a></li>
+          <li><a href="#tab-projects">Proyectos</a></li>
+        </ol>
+      </li>
+      <li><a href="#backup">8. Copias de seguridad y computadoras nuevas</a></li>
+      <li><a href="#faq">9. Preguntas y soluciones</a></li>
+      <li><a href="#glossary">10. Palabras que usa la app</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">Guía del usuario</span>
+    <h1>Cómo usar Expense Tracker</h1>
+    <p class="lede">Configura tus sueldos y tus cuentas por pagar una sola vez, márcalos a medida que pasan y sabrás siempre cuánto te quedará a fin de mes.</p>
+    <p class="listen-hint" data-noread>¿Prefieres escuchar? Haz clic en <b>Escuchar</b> arriba. La guía se lee sola en voz alta y resalta cada palabra. Si quieres empezar en una sección, desplázate hasta ella primero.</p>
+
+    <!-- ===================== INICIO RÁPIDO ===================== -->
+    <section class="quick" id="quick-start" aria-labelledby="qs-title">
+      <div class="quick-head">
+        <h2 id="qs-title">Inicio rápido</h2>
+        <span class="time">Unos 15 minutos, una sola vez</span>
+      </div>
+      <ol>
+        <li><b class="step">Anota lo que tienes hoy en tus cuentas</b><span>Abre <span class="tab">Presupuesto</span>. En <b>Cuentas</b>, escribe cada saldo. En las tarjetas de crédito, escribe lo que debes. No hace falta el signo menos.</span></li>
+        <li><b class="step">Agrega tus sueldos</b><span>En <span class="tab">Presupuesto</span> &rarr; <b>Categorías de ingresos</b>, escribe el monto de cada sueldo y elige cada cuánto llega, por ejemplo <b>Cada 2 semanas</b> y la fecha de un pago reciente.</span></li>
+        <li><b class="step">Agrega tus cuentas por pagar</b><span>En <span class="tab">Presupuesto</span> &rarr; <b>Categorías de gastos</b>, cámbiale el nombre a los gastos de ejemplo o elimínalos para que coincidan con los tuyos. En cada uno, pon el monto y cada cuánto vence.</span></li>
+        <li><b class="step">Marca lo que va pasando</b><span>Cuando te paguen o pagues una cuenta, abre <span class="tab">Semanal</span> y marca su casilla. Si el monto fue diferente, escribe el número real en <b>Real</b>.</span></li>
+        <li><b class="step">Revisa cómo vas</b><span>Abre <span class="tab">Inicio</span>. <b>Después de pagar todo</b> es lo que te quedará cuando entre y salga todo lo de este mes.</span></li>
+      </ol>
+      <p class="tip"><b>Protege tus datos:</b> una vez al mes, haz clic en <span class="tab">Presupuesto</span> &rarr; <b>Exportar copia de seguridad</b>. Todo se guarda solo en esta computadora.</p>
+      <div class="quick-links">
+        <a class="btn btn-primary" href="index.html">Abrir la app y empezar</a>
+        <a class="btn btn-ghost" href="#setup">Pasos detallados</a>
+        <a class="btn btn-ghost" href="#how">Ver el flujo de trabajo</a>
+      </div>
+    </section>
+
+    <details class="toc-mobile">
+      <summary>Contenido</summary>
+      <ol>
+        <li><a href="#what">Qué es</a></li>
+        <li><a href="#benefits">Beneficios</a></li>
+        <li><a href="#how">Cómo funciona</a></li>
+        <li><a href="#install">Instalar y actualizar</a></li>
+        <li><a href="#setup">Configurarla</a></li>
+        <li><a href="#routine">Tu rutina semanal</a></li>
+        <li><a href="#tabs">Cada pestaña, explicada</a></li>
+        <li><a href="#backup">Copias de seguridad y computadoras nuevas</a></li>
+        <li><a href="#faq">Preguntas y soluciones</a></li>
+        <li><a href="#glossary">Palabras que usa la app</a></li>
+      </ol>
+    </details>
+
+    <!-- ===================== 1. QUÉ ES ===================== -->
+    <section id="what">
+      <h2><span class="sec-num">1</span>Qué es Expense Tracker</h2>
+      <p>Expense Tracker es una app de presupuesto pensada para cómo se mueve el dinero de verdad: los sueldos y las cuentas llegan en fechas fijas, y casi todos pensamos en semanas. En la app, cada semana termina un <b>viernes</b>, y las semanas se suman en meses y en una proyección de los meses que vienen.</p>
+      <p>No conectas ninguna cuenta bancaria. Tú escribes tus números y se quedan en tu computadora. Cuando tus sueldos y cuentas fijas ya están configurados, la app llena sola todas las semanas futuras. Lo único que te toca es marcar lo que va pasando y actualizar tus saldos de vez en cuando.</p>
+      <p>La app tiene seis pestañas en la parte de abajo de la ventana:</p>
+      <figure>
+        <div class="shot"><img src="guide-images-es/tab-bar.webp" width="1040" height="57" alt="La barra inferior de la app con seis pestañas: Inicio, Semanal, Mensual, Presupuesto, Resumen y Proyectos."></div>
+        <figcaption>Las seis pestañas. Haz clic en una para cambiar de pantalla.</figcaption>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pestaña</th><th>Para qué sirve</th></tr></thead>
+        <tbody>
+          <tr><td>Inicio</td><td>Tus saldos de hoy, lo que te queda este mes, los números de esta semana y una proyección de 6 meses.</td></tr>
+          <tr><td>Semanal</td><td>Una semana a la vez, como una lista para marcar. Aquí pasarás la mayor parte del tiempo.</td></tr>
+          <tr><td>Mensual</td><td>Un calendario del mes y una hoja de cálculo con todas las semanas lado a lado.</td></tr>
+          <tr><td>Presupuesto</td><td>Donde configuras todo: cuentas, sueldos, cuentas por pagar, calendarios y copias de seguridad.</td></tr>
+          <tr><td>Resumen</td><td>Gráficas de tu mes típico: a dónde va el dinero y cuánto te sobra.</td></tr>
+          <tr><td>Proyectos</td><td>Planes más grandes, como un techo nuevo o unas vacaciones. Los que están en curso se vuelven gastos en su fecha.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Arriba a la derecha de cada pantalla verás tu <b>Total</b>, un botón <b>EN</b> que cambia la app a inglés (muestra <b>ES</b> para volver al español), un botón <b>Guía</b> que abre esta página y un botón <b>?</b> que abre la página de bienvenida.</p>
+      <figure>
+        <div class="shot" style="max-width:380px"><img src="guide-images-es/top-bar.webp" width="249" height="46" alt="La barra superior de la app con el Total, el botón de idioma EN, el botón Guía y el botón del signo de interrogación."></div>
+      </figure>
+    </section>
+
+    <!-- ===================== 2. BENEFICIOS ===================== -->
+    <section id="benefits">
+      <h2><span class="sec-num">2</span>Beneficios</h2>
+      <p>Por qué la gente usa Expense Tracker en lugar de una hoja de cálculo o la app del banco:</p>
+      <div class="benefits">
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h4>Sabe cuánto te queda antes de que acabe el mes</h4>
+          <p>Inicio suma lo que tienes ahora, lo que todavía va a entrar y lo que todavía debes pagar, así ves el número de fin de mes antes de llegar.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h4>Pensada para los días de pago</h4>
+          <p>Las semanas terminan el viernes, y los sueldos pueden ser semanales, cada 2 semanas o mensuales, como le pagan a la mayoría de la gente.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <h4>Configúrala una vez y luego solo marca</h4>
+          <p>Las cuentas fijas se colocan solas en cada semana futura. Mantenerla al día toma uno o dos minutos por semana.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h4>Un historial que no cambia</h4>
+          <p>Cuando marcas algo, su monto queda fijado. Si una cuenta sube el mes que viene, eso nunca cambia lo que realmente pagaste el mes pasado.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <h4>Maneja cuentas que no son mensuales</h4>
+          <p>El agua trimestral, el seguro semestral o una cuota anual solo cuentan en los meses en que realmente vencen, así tu proyección no te engaña.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
+          <h4>Mira a dónde va tu dinero</h4>
+          <p>La pestaña Resumen convierte tu presupuesto en gráficas: tus gastos más grandes, el gasto por grupo y cuánto ahorras.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <h4>Planea lo grande</h4>
+          <p>Lleva una lista de proyectos y compras grandes. Cuando uno está en curso, aparece en tu calendario y en tu proyección en su fecha.</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+          <h4>Privada y sin conexión</h4>
+          <p>Sin cuenta de usuario, sin acceso a tu banco y sin internet. Tus números nunca salen de tu computadora.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. CÓMO FUNCIONA ===================== -->
+    <section id="how">
+      <h2><span class="sec-num">3</span>Cómo funciona</h2>
+      <p>Hay tres etapas. La primera la haces una vez, la segunda cada semana, y la tercera la hace la app por ti.</p>
+
+      <div class="flow" role="img" aria-label="Flujo de trabajo: configura una vez en Presupuesto; luego, cada semana, marca lo que pasa y actualiza tus saldos; después la app actualiza Inicio, Mensual, la proyección y Resumen. El paso semanal se repite.">
+        <div class="stage">
+          <div class="stage-label">Una vez</div>
+          <h4>Configúrala</h4>
+          <div class="where">en <span class="tab">Presupuesto</span></div>
+          <div class="node"><span class="n">1</span>Anota los saldos de tus cuentas</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">2</span>Agrega sueldos y cuentas por pagar, con sus montos</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">3</span>Elige cada cuánto se repite cada uno</div>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="stage loop">
+          <div class="stage-label">Cada semana</div>
+          <h4>Mantenla al día</h4>
+          <div class="where">en <span class="tab">Semanal</span> o <span class="tab">Mensual</span></div>
+          <div class="node"><span class="n">4</span>¿Te pagaron o pagaste algo? Marca su casilla</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">5</span>¿Otro monto? Escríbelo en Real</div>
+          <div class="down"></div>
+          <div class="node"><span class="n">6</span>Actualiza tus saldos cuando revises tu banco</div>
+          <span class="loop-badge">&#8635; Se repite cada semana</span>
+        </div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="stage">
+          <div class="stage-label">Automático</div>
+          <h4>La app hace las cuentas</h4>
+          <div class="where">mira los resultados</div>
+          <div class="out">
+            <div class="node"><div><b>Inicio</b><span>Lo que te queda este mes</span></div></div>
+            <div class="node"><div><b>Mensual</b><span>Calendario y cada semana</span></div></div>
+            <div class="node"><div><b>Proyección</b><span>Tu saldo en 6 meses</span></div></div>
+            <div class="node"><div><b>Resumen</b><span>Gráficas de un mes típico</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="side-input"><span class="tab">Proyectos</span> <span>Un proyecto <b>En curso</b> con fecha se suma a tus gastos en esa fecha y también aparece en Inicio, Mensual y la proyección.</span></div>
+
+      <h3>Cada semana termina un viernes</h3>
+      <p>En la app, una semana va de <b>sábado a viernes</b>. Todo lo que pasa durante la semana cuenta en la semana que termina el viernes siguiente. Los meses se forman con las semanas cuyo viernes cae en ese mes.</p>
+      <div class="week" aria-hidden="true">
+        <div class="day"><small>&nbsp;</small><b>6</b>Sáb</div>
+        <div class="day"><small>&nbsp;</small><b>7</b>Dom</div>
+        <div class="day"><small>&nbsp;</small><b>8</b>Lun</div>
+        <div class="day"><small>Vence la luz</small><b>9</b>Mar</div>
+        <div class="day"><small>&nbsp;</small><b>10</b>Mié</div>
+        <div class="day"><small>&nbsp;</small><b>11</b>Jue</div>
+        <div class="day fri"><small>Fin de semana</small><b>12</b>Vie</div>
+      </div>
+      <p class="week-caption">Ejemplo: una cuenta de luz que vence el martes 9 se cuenta en la semana que termina el viernes 12. Una cuenta que vence el 30 o el 31 puede contar en el mes siguiente, si el viernes de esa semana ya cae en el mes siguiente.</p>
+
+      <h3>Plan y Real</h3>
+      <p>Cada sueldo y cada cuenta tiene dos números cada semana:</p>
+      <ul>
+        <li><b>Plan</b> es lo que esperas. Sale del monto que pusiste en Presupuesto.</li>
+        <li><b>Real</b> es lo que realmente pasó. Se llena cuando marcas la casilla, y puedes escribir encima si el monto real fue diferente.</li>
+      </ul>
+      <p>Marcar una casilla significa "esto ya pasó". El monto queda fijado en ese momento, así que cambiar el Plan después no cambia las semanas que ya marcaste.</p>
+
+      <h3>Las deudas se restan solas</h3>
+      <p>Las cuentas marcadas como <b>Deuda</b> (tarjetas de crédito, préstamos) siempre cuentan como dinero que debes. Escribe lo que debes como un número normal, por ejemplo <b>450</b>, y la app lo muestra como <b class="neg" style="color:var(--neg)">-$450</b> y lo resta de tu total.</p>
+    </section>
+
+    <!-- ===================== 4. INSTALAR ===================== -->
+    <section id="install">
+      <h2><span class="sec-num">4</span>Instalar y actualizar</h2>
+      <p>Si estás leyendo esto dentro de la app, ya está instalada y puedes pasar a <a href="#setup">Configurarla</a>. Vuelve aquí cuando la instales en otra computadora o la actualices a una versión nueva.</p>
+      <h3>Instalar</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Computadora</th><th>Archivo que debes usar</th><th>Cómo instalarlo</th></tr></thead>
+        <tbody>
+          <tr><td>Windows</td><td>El archivo que termina en <b>_x64-setup.exe</b></td><td>Haz doble clic y sigue los pasos.</td></tr>
+          <tr><td>Mac</td><td>El archivo que termina en <b>.dmg</b></td><td>Ábrelo y arrastra <b>Expense Tracker</b> a <b>Aplicaciones</b>. Funciona en Mac con chip de Apple (M1 o más nuevo).</td></tr>
+          <tr><td>Linux</td><td>El archivo que termina en <b>.AppImage</b> o <b>.deb</b></td><td>Haz que el AppImage sea ejecutable y ábrelo, o instala el .deb con tu instalador de programas.</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Es normal ver un aviso la primera vez</h4>
+      <ul>
+        <li><b>Windows</b> puede decir "Windows protegió su PC". Haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</li>
+        <li>La <b>Mac</b> puede decir que no se puede comprobar la app. Haz clic derecho (o Control + clic) en la app dentro de Aplicaciones, elige <b>Abrir</b> y luego <b>Abrir</b> otra vez. Solo hay que hacerlo una vez.</li>
+        <li>Tu navegador puede avisarte sobre la descarga. Elige <b>Conservar</b>.</li>
+      </ul>
+      <p>La primera vez que se abre verás una página de bienvenida. Haz clic en <b>Abrir la app</b>. Después, se abrirá directamente en la app.</p>
+      <h3>Actualizar a una versión nueva</h3>
+      <ol class="steps">
+        <li>En la app, haz clic en <span class="tab">Presupuesto</span> &rarr; <b>Exportar copia de seguridad</b> y luego cierra la app.</li>
+        <li>Descarga y abre el instalador nuevo. Instálalo <b>encima</b> de tu versión actual.</li>
+        <li>En Windows, si pregunta qué hacer con la versión anterior, elige <b>Do not uninstall</b> (no desinstalar).</li>
+        <li>Abre la app. Tus datos seguirán ahí.</li>
+      </ol>
+      <div class="callout warn"><p>Si alguna vez ves una casilla <b>"Delete the application data"</b> (borrar los datos de la aplicación), déjala sin marcar. Si la marcas, se borra tu presupuesto.</p></div>
+    </section>
+
+    <!-- ===================== 5. CONFIGURARLA ===================== -->
+    <section id="setup">
+      <h2><span class="sec-num">5</span>Configurarla, paso a paso</h2>
+      <p>Todo lo de esta sección se hace en la pestaña <span class="tab">Presupuesto</span>. La app trae una lista inicial de cuentas, sueldos y gastos comunes. Tú la cambias para que coincida con los tuyos.</p>
+
+      <h3>Paso 1: Tus cuentas y saldos</h3>
+      <figure>
+        <div class="shot"><img src="guide-images-es/budget-accounts.webp" width="1012" height="391" alt="La lista de Cuentas en Presupuesto, con una casilla Deuda y un recuadro de saldo para cada cuenta." loading="lazy"></div>
+        <figcaption>Las cuentas en Presupuesto. Las casillas <b>Deuda</b> marcadas son las tarjetas de crédito.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><b>Cambiar el nombre</b> de una cuenta: haz doble clic en su nombre (o en el lápiz), escribe y presiona <kbd>Enter</kbd>.</li>
+        <li><b>Agregar</b> una: haz clic en <b>+ Agregar cuenta</b>. <b>Eliminar</b> una que no tienes: haz clic en la <b>×</b> roja.</li>
+        <li>Marca <b>Deuda</b> en las tarjetas de crédito, préstamos y todo lo que debas.</li>
+        <li>Escribe el saldo de hoy en cada recuadro. En las deudas, escribe lo que debes sin signo menos.</li>
+      </ol>
+      <p>Estos saldos son los mismos que se ven en Inicio y en Semanal. Si cambias uno en cualquier lugar, cambia en todas partes.</p>
+
+      <h3>Paso 2: Tus sueldos</h3>
+      <figure>
+        <div class="shot"><img src="guide-images-es/budget-income.webp" width="978" height="189" alt="Categorías de ingresos en Presupuesto: Sueldo 1 cada 2 semanas con una fecha, y Sueldo 2 mensual el tercer viernes." loading="lazy"></div>
+        <figcaption>El Sueldo 1 llega cada 2 viernes. El Sueldo 2 llega el tercer viernes de cada mes.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Asegúrate de que <b>Rec</b> (de recurrente) esté marcado en los sueldos fijos.</li>
+        <li>Escribe lo que recibes, en dólares enteros.</li>
+        <li>Elige cada cuánto llega (mira la tabla de abajo).
+          <ul>
+            <li><b>Cada 2 semanas</b>: elige la fecha de cualquier pago reciente, para que la app sepa qué viernes hay pago.</li>
+            <li><b>Mensual</b>: elige en qué viernes del mes cae.</li>
+          </ul>
+        </li>
+        <li>Cámbiale el nombre o elimina los sueldos de ejemplo que no necesites, y haz clic en <b>+ Agregar categoría de ingresos</b> para agregar más.</li>
+      </ol>
+
+      <h3>Paso 3: Tus cuentas por pagar y gastos</h3>
+      <figure>
+        <div class="shot"><img src="guide-images-es/budget-expenses.webp" width="978" height="490" alt="Categorías de gastos en Presupuesto, agrupadas en Vivienda, Servicios y Transporte, cada una con monto, día de pago, calendario y grupo." loading="lazy"></div>
+        <figcaption>Cada gasto tiene un monto, un día de pago opcional, un calendario y un grupo.</figcaption>
+      </figure>
+      <p>Cada fila tiene estos controles, de izquierda a derecha:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Control</th><th>Qué hace</th></tr></thead>
+        <tbody>
+          <tr><td>Nombre &#9998;</td><td>Haz doble clic o toca el lápiz para cambiar el nombre.</td></tr>
+          <tr><td>Rec</td><td>Marcado: el mismo monto se repite según un calendario. Sin marcar: el monto cambia cada vez (mira más abajo).</td></tr>
+          <tr><td>Monto en $</td><td>El monto de siempre, en dólares enteros.</td></tr>
+          <tr><td>Día</td><td>Opcional. El día del mes en que realmente vence (1 a 31). Aparece como recordatorio y en ese día del calendario Mensual.</td></tr>
+          <tr><td>Calendario</td><td>Cada cuánto pasa: Semanal, Cada 2 semanas, Mensual, Trimestral, Semestral o Anual.</td></tr>
+          <tr><td>Qué viernes</td><td>Para gastos mensuales y menos frecuentes: el 1.er, 2.º, 3.er, 4.º o último viernes del mes en que se cuenta.</td></tr>
+          <tr><td>Mes de inicio</td><td>Para Trimestral, Semestral y Anual: un mes en que vence. La app lo repite cada 3, 6 o 12 meses a partir de ahí.</td></tr>
+          <tr><td>Grupo</td><td>Vivienda, Servicios, Transporte, Comida, Seguros, Suscripciones, Cuidado infantil, Ahorro, Personal u Otros. Mantiene ordenadas las listas largas y alimenta las gráficas de Resumen.</td></tr>
+          <tr><td>×</td><td>Elimina el gasto. Antes, lee el aviso de abajo.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Cómo funcionan los calendarios</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Calendario</th><th>Cuándo cuenta</th><th>Sirve para</th></tr></thead>
+        <tbody>
+          <tr><td>Semanal</td><td>Todos los viernes</td><td>Supermercado, gasolina, gastos de la semana</td></tr>
+          <tr><td>Cada 2 semanas</td><td>Un viernes sí y uno no, a partir de la fecha que elijas</td><td>La mayoría de los sueldos</td></tr>
+          <tr><td>Mensual</td><td>El viernes que elijas, una vez al mes</td><td>Renta o hipoteca, celular, internet</td></tr>
+          <tr><td>Trimestral</td><td>Cada 3 meses, a partir del mes de inicio</td><td>Agua, basura, algunos impuestos</td></tr>
+          <tr><td>Semestral</td><td>Cada 6 meses, a partir del mes de inicio</td><td>Seguro del auto</td></tr>
+          <tr><td>Anual</td><td>Una vez al año, en el mes de inicio</td><td>Membresías, registros</td></tr>
+        </tbody>
+      </table></div>
+      <p>En las semanas en que un gasto no está programado, el plan es de <b>$0</b>. Verás un 0 atenuado en esas semanas.</p>
+
+      <h4>Gastos que cambian cada vez (Rec sin marcar)</h4>
+      <p>Desmarca <b>Rec</b> en todo lo que no tiene un monto fijo. Así, el recuadro del monto en Presupuesto solo vale para la semana actual, y Presupuesto te muestra cuál es, por ejemplo "sem. del 19 mar". Para las demás semanas, escribe el monto directamente en <span class="tab">Semanal</span> o <span class="tab">Mensual</span>.</p>
+
+      <div class="callout warn"><p><b>¿Dejaste de pagar algo?</b> Pon su monto en <b>0</b> en lugar de eliminarlo. Si lo eliminas, también desaparece de las semanas pasadas y cambian los totales anteriores.</p></div>
+
+      <h3>Paso 4: Revisa que el mes se vea bien</h3>
+      <p>Abre <span class="tab">Mensual</span>. Todas las semanas ya deberían tener tus montos previstos. Revisa el calendario y la hoja de cálculo para comprobar que cada sueldo y cada gasto caen en la semana que esperas. Si alguno está en la semana equivocada, vuelve a Presupuesto y cambia su <b>Qué viernes</b> o su <b>Mes de inicio</b>.</p>
+
+      <h3>Paso 5: Haz tu primera copia de seguridad</h3>
+      <p>Haz clic en <span class="tab">Presupuesto</span> &rarr; <b>Exportar copia de seguridad</b>. Guarda el archivo en un lugar seguro, como una memoria USB o una carpeta en la nube. Mira <a href="#backup">Copias de seguridad y computadoras nuevas</a>.</p>
+      <div class="callout tip"><p>Listo, ya está configurada. A partir de ahora, mantenerla al día toma uno o dos minutos por semana.</p></div>
+    </section>
+
+    <!-- ===================== 6. RUTINA ===================== -->
+    <section id="routine">
+      <h2><span class="sec-num">6</span>Tu rutina semanal</h2>
+      <p>Haz esto cada vez que se mueva dinero, o una vez por semana. El viernes es un buen hábito.</p>
+      <ol class="steps">
+        <li>Abre <span class="tab">Semanal</span>. Se abre en la semana actual. Usa las flechas <b>&lsaquo;</b> y <b>&rsaquo;</b> para ir atrás o adelante.</li>
+        <li>Marca cada sueldo que recibiste y cada cuenta que pagaste. ¿Pagaste todo esta semana? Marca la casilla de arriba de la lista, junto a <b>Categoría</b>, para marcar de una vez todo lo programado esa semana. Haz clic otra vez para desmarcarlo.</li>
+        <li>Si un monto fue diferente del plan, escribe el número real en <b>Real</b>.</li>
+        <li>¿Vas a pagar algo extra solo esta vez? Escribe un número nuevo en <b>Plan</b> solo para esa semana. Aparece un recuadro verde con la marca <b>&#8630;</b>. Haz clic en &#8630; para volver al monto de siempre.</li>
+        <li>Cuando revises tu banco, escribe tus saldos en <b>Saldos de tus cuentas</b>, abajo en Semanal, o haz clic en <b>Actualizar saldos</b> en Inicio.</li>
+        <li>Échale un vistazo a <span class="tab">Inicio</span> para ver cuánto te queda este mes.</li>
+      </ol>
+      <figure>
+        <div class="shot"><img src="guide-images-es/weekly-expenses.webp" width="1012" height="580" alt="La lista de Gastos de la pestaña Semanal. Electricidad y Gas del hogar están marcados, Internet no, y Gas del hogar tiene un recuadro verde porque su monto se cambió para esta semana." loading="lazy"></div>
+        <figcaption>Electricidad y Gas del hogar ya están marcados. Internet sigue sin pagar. Gas del hogar se cambió a $130 solo para esta semana (recuadro verde).</figcaption>
+      </figure>
+      <div class="callout tip"><p>¿Se te pasaron unas semanas? No pasa nada. Vuelve atrás con la flecha &lsaquo;, o usa la hoja de cálculo de <span class="tab">Mensual</span> para marcar un mes completo de una vez.</p></div>
+    </section>
+
+    <!-- ===================== 7. PESTAÑAS ===================== -->
+    <section id="tabs">
+      <h2><span class="sec-num">7</span>Cada pestaña, explicada</h2>
+
+      <!-- INICIO -->
+      <h3 id="tab-home">Inicio</h3>
+      <p>Tu tablero. Ábrelo cada vez que quieras saber cómo vas.</p>
+      <figure>
+        <div class="shot">
+          <img src="guide-images-es/home.webp" width="1012" height="853" alt="La pestaña Inicio: saldos de las cuentas, el total, el botón Actualizar saldos y la tarjeta Este mes." loading="lazy">
+          <span class="pin" style="left:33%; top:5.5%">1</span>
+          <span class="pin" style="left:60%; top:38.6%">2</span>
+          <span class="pin" style="left:60%; top:51%">3</span>
+          <span class="pin" style="left:12.5%; top:61%">4</span>
+          <span class="pin" style="left:22%; top:85.4%">5</span>
+        </div>
+      </figure>
+      <ol class="pins-key">
+        <li><b>Lo que tienes hoy</b>: el saldo real de cada cuenta en este momento. Las deudas se ven en rojo.</li>
+        <li><b>Total</b>: todas las cuentas sumadas, con las deudas restadas.</li>
+        <li><b>Actualizar saldos</b>: abre un recuadro donde puedes escribir todos tus saldos de una vez.</li>
+        <li><b>Este mes</b>: el saldo de hoy, los ingresos que faltan cobrar, los gastos sin pagar y los gastos ya pagados.</li>
+        <li><b>Después de pagar todo</b>: lo que te quedará cuando entre y salga todo lo pendiente de este mes. Es el número que más se revisa.</li>
+      </ol>
+      <figure>
+        <div class="shot narrow"><img src="guide-images-es/balances-popup.webp" width="480" height="623" alt="El recuadro Actualizar saldos, con un campo para cada cuenta y los botones Cancelar y Guardar." loading="lazy"></div>
+        <figcaption><b>Actualizar saldos</b>: escribe cada saldo y haz clic en <b>Guardar</b>. En las deudas, escribe lo que debes.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="guide-images-es/home-week-forecast.webp" width="1012" height="670" alt="La tarjeta Esta semana y la lista de Saldos proyectados en Inicio." loading="lazy"></div>
+        <figcaption>Más abajo en Inicio: el neto previsto y real de esta semana, y tu saldo proyectado para los próximos seis meses.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Neto estimado</b> son los ingresos previstos de esta semana menos los gastos previstos. <b>Neto real</b> solo cuenta lo que ya marcaste.</li>
+        <li><b>Saldos proyectados</b> empieza en este mes y suma los ingresos previstos menos los gastos previstos de cada mes, según el calendario de cada gasto.</li>
+      </ul>
+
+      <!-- SEMANAL -->
+      <h3 id="tab-weekly">Semanal</h3>
+      <p>Una semana a la vez, de sábado a viernes, como una lista para marcar.</p>
+      <figure>
+        <div class="shot"><img src="guide-images-es/weekly-income.webp" width="1012" height="380" alt="La parte de arriba de la pestaña Semanal: las flechas, las fechas de la semana, Ir a la semana actual y la lista de Ingresos." loading="lazy"></div>
+        <figcaption>Usa las flechas para cambiar de semana. <b>Ir a la semana actual</b> te regresa a hoy.</figcaption>
+      </figure>
+      <ul>
+        <li>Cada fila tiene una <b>casilla</b>, el <b>nombre</b> (con su día de pago o su calendario debajo), el <b>Plan</b> y el <b>Real</b>.</li>
+        <li>La <b>casilla de arriba</b> de las listas de Ingresos y Gastos marca de una vez todo lo programado esa semana. Muestra una palomita cuando todo está hecho y una raya cuando solo hay una parte. Lo que no está programado esa semana (un $0 atenuado) se salta.</li>
+        <li>Un <b>$0 atenuado</b> significa que esa partida no está programada esta semana.</li>
+        <li>El número tenue dentro de un recuadro Real vacío es el plan. Se vuelve el Real cuando marcas la casilla.</li>
+        <li>Los proyectos en curso aparecen bajo el título <b>Proyectos</b>. Aquí solo se pueden ver: se cambian en la pestaña Proyectos.</li>
+        <li><b>Estimado / Real</b>, debajo de cada lista, suma todo. <b>Neto de la semana</b> son los ingresos menos los gastos.</li>
+      </ul>
+      <figure>
+        <div class="shot"><img src="guide-images-es/weekly-snapshot.webp" width="1012" height="428" alt="Saldos de tus cuentas, abajo en la pestaña Semanal, con un recuadro de saldo para cada cuenta." loading="lazy"></div>
+        <figcaption>Saldos de tus cuentas: tus saldos reales a ese viernes.</figcaption>
+      </figure>
+
+      <!-- MENSUAL -->
+      <h3 id="tab-monthly">Mensual</h3>
+      <p>Todo el mes de una vez, como calendario y como hoja de cálculo.</p>
+      <figure>
+        <div class="shot">
+          <img src="guide-images-es/monthly-calendar.webp" width="1012" height="781" alt="El calendario Mensual. Los días normales muestran cada cuenta, los viernes muestran el total de la semana con el signo sigma, hoy está resaltado y algunos viernes tienen puntos de color." loading="lazy">
+          <span class="pin" style="left:28.2%; top:7.5%">1</span>
+          <span class="pin" style="left:82.5%; top:25.1%">2</span>
+          <span class="pin" style="left:68.8%; top:39.2%">3</span>
+          <span class="pin" style="left:55.3%; top:42.9%">4</span>
+          <span class="pin" style="left:86.5%; top:60.9%">5</span>
+          <span class="pin" style="left:96.4%; top:10.5%">6</span>
+        </div>
+      </figure>
+      <ol class="pins-key">
+        <li><b>Un día normal</b> muestra cada cuenta que vence ese día por separado (según su <b>Día</b> en Presupuesto). Pasa el cursor por el día para ver los nombres y el total.</li>
+        <li><b>Los viernes</b> muestran el total de toda la semana, marcado con <b>&Sigma;</b>. Verde significa que entró más de lo que salió; rojo, lo contrario.</li>
+        <li>Un <b>punto verde</b> significa que algo también vence ese mismo viernes.</li>
+        <li><b>Hoy</b> aparece con borde verde.</li>
+        <li>Un <b>punto y borde ámbar</b> significan que esa semana todavía tiene una cuenta sin pagar.</li>
+        <li>Haz clic en <b>&#9432;</b> para ver una explicación. Haz clic en un viernes, o en un día con algo que vence, para ir a esa semana en la hoja de cálculo.</li>
+      </ol>
+      <figure>
+        <div class="shot"><img src="guide-images-es/monthly-grid.webp" width="1012" height="660" alt="La hoja de cálculo Mensual: cada categoría hacia abajo y los viernes del mes hacia la derecha, con celdas marcadas, sin pagar y cambiadas." loading="lazy"></div>
+        <figcaption>La hoja de cálculo: una columna por cada viernes y un total a la derecha.</figcaption>
+      </figure>
+      <ul>
+        <li>Las casillas y los montos del Plan funcionan igual que en Semanal, así que desde aquí puedes actualizar un mes completo. Para escribir otro monto <b>Real</b>, usa Semanal.</li>
+        <li>Las celdas en <b>ámbar</b> son cuentas que faltan pagar. Las celdas <b>coloreadas</b> ya están marcadas. Un <b>recuadro verde con &#8630;</b> se cambió solo para esa semana.</li>
+        <li>La columna resaltada es la semana que elegiste en el calendario.</li>
+        <li>Abajo, <b>Total neto</b> son los ingresos menos los gastos de cada semana, y <b>Saldo acumulado</b> muestra cómo se mueve tu saldo durante el mes.</li>
+        <li>La tarjeta de arriba de la hoja de cálculo muestra el <b>Saldo inicial</b> del mes, el <b>Saldo final estimado</b>, el último <b>Saldo real</b> y la <b>Diferencia con lo previsto</b>: verde significa que vas mejor que el plan; rojo, que vas por debajo.</li>
+      </ul>
+
+      <!-- PRESUPUESTO -->
+      <h3 id="tab-budget">Presupuesto</h3>
+      <p>Donde se configura todo. Los pasos detallados están en <a href="#setup">Configurarla</a>. Presupuesto tiene cuatro partes:</p>
+      <ul>
+        <li><b>Cuentas</b>: nombres, casillas Deuda y los saldos de la semana actual.</li>
+        <li><b>Categorías de ingresos</b> y <b>Categorías de gastos</b>: cada sueldo y cada gasto, con su monto y su calendario.</li>
+        <li><b>Datos</b>: copias de seguridad y empezar de cero.</li>
+      </ul>
+      <figure>
+        <div class="shot"><img src="guide-images-es/budget-backup.webp" width="978" height="110" alt="La sección Datos de Presupuesto con los botones Exportar copia de seguridad, Importar copia de seguridad y Borrar todos los datos." loading="lazy"></div>
+        <figcaption>La sección Datos, al final de Presupuesto.</figcaption>
+      </figure>
+      <p>Cambiar el monto de un gasto en Presupuesto cambia todas las semanas que <b>no</b> has marcado, incluidas las pasadas. Las semanas que ya marcaste conservan el monto que tenían.</p>
+
+      <!-- RESUMEN -->
+      <h3 id="tab-summary">Resumen</h3>
+      <p>Una imagen de tu mes típico, hecha con lo que configuraste en Presupuesto. No hay nada que llenar.</p>
+      <figure>
+        <div class="shot"><img src="guide-images-es/summary.webp" width="1012" height="920" alt="La pestaña Resumen: lo que te sobra cada mes, ingresos, gastos y ahorro, una gráfica de anillo con el gasto por grupo, una gráfica de barras con los gastos más grandes y una tabla con el desglose completo." loading="lazy"></div>
+        <figcaption>Resumen: lo que te sobra cada mes, una gráfica de anillo con el gasto por grupo y tus gastos más grandes.</figcaption>
+      </figure>
+      <ul>
+        <li><b>Tu mes promedio</b>: ingresos, gastos, ahorro y lo que te sobra, con los totales del año.</li>
+        <li><b>En qué gastas tu dinero</b>: pasa el cursor por una parte del anillo para ver su monto.</li>
+        <li><b>Gastos más grandes</b>: tus seis gastos mayores.</li>
+        <li><b>Desglose completo</b>: cada grupo al mes, al año y como parte de tu sueldo. Haz clic en un grupo para ver sus gastos.</li>
+      </ul>
+      <div class="callout tip"><p><b>Por qué Resumen no coincide con Inicio.</b> Resumen muestra un mes <b>promedio</b>: un gasto anual de $1,200 cuenta como $100 al mes. Inicio y Mensual muestran lo que realmente vence este mes. Además, Resumen no incluye los gastos con Rec sin marcar ni los proyectos.</p></div>
+
+      <!-- PROYECTOS -->
+      <h3 id="tab-projects">Proyectos</h3>
+      <p>Una lista de planes más grandes: un techo nuevo, unas vacaciones, un auto. Cada uno tiene un tipo, un estado, un precio estimado, un precio real y una fecha.</p>
+      <figure>
+        <div class="shot"><img src="guide-images-es/projects.webp" width="1012" height="424" alt="La pestaña Proyectos con cinco proyectos, cada uno con su tipo, estado, precios estimado y real, y fecha." loading="lazy"></div>
+        <figcaption>Arrastra el asa &#10303; para ordenar los proyectos por prioridad.</figcaption>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Estado</th><th>Qué pasa con tu dinero</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill off">Algún día</span></td><td>Nada. Solo está en tu lista.</td></tr>
+          <tr><td><span class="pill off">Planificando</span></td><td>Nada todavía.</td></tr>
+          <tr><td><span class="pill due">En curso</span></td><td>Cuenta como gasto <b>sin pagar</b> en su fecha, en Semanal, Mensual, Inicio y tu proyección.</td></tr>
+          <tr><td><span class="pill paid">Terminado</span></td><td>Cuenta como <b>pagado</b> en su fecha. Su título aparece tachado.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>El monto que se usa es el precio <b>Real</b> si lo escribiste; si no, el precio <b>Est.</b> (estimado).</li>
+        <li>Un proyecto En curso o Terminado necesita una <b>fecha</b>. Mientras no la tenga, su recuadro de fecha tiene borde ámbar y no se cuenta.</li>
+        <li><b>Tipo</b>: elige uno o escribe el tuyo. ¿Creaste uno por error? Haz clic en <b>Administrar tipos</b> y elimínalo.</li>
+        <li><b>Ordena</b>, <b>filtra por estado</b> y <b>busca</b> con los controles de arriba de la lista.</li>
+        <li>Presiona <kbd>Tab</kbd> desde el recuadro de fecha del último proyecto para agregar uno nuevo enseguida (cuando no hay filtro ni búsqueda).</li>
+      </ul>
+      <div class="callout warn"><p><b>Cuidado con contar dos veces.</b> Si también tienes un gasto en Presupuesto para lo mismo (por ejemplo "Proyectos de la casa"), se cuentan los dos.</p></div>
+    </section>
+
+    <!-- ===================== 8. COPIAS DE SEGURIDAD ===================== -->
+    <section id="backup">
+      <h2><span class="sec-num">8</span>Copias de seguridad y computadoras nuevas</h2>
+      <p>Tus datos se guardan solo en esta computadora, dentro de la app. No se envía nada a internet, así que no hay ninguna copia automática en otro lugar. Las copias de seguridad son tu red de protección.</p>
+      <h3>Hacer una copia de seguridad</h3>
+      <ol class="steps">
+        <li>Haz clic en <span class="tab">Presupuesto</span> &rarr; <b>Exportar copia de seguridad</b>.</li>
+        <li>Se guarda un archivo llamado <b>expense-tracker-backup-</b><i>fecha</i><b>.json</b> en tu carpeta de Descargas.</li>
+        <li>Cópialo a un lugar seguro. Una vez al mes es un buen hábito, y siempre antes de instalar una actualización.</li>
+      </ol>
+      <p>Una copia de seguridad incluye todo: cuentas y saldos, cada sueldo y cada gasto, lo que marcaste y los montos de cada semana, y todos tus proyectos y tipos de proyecto.</p>
+      <h3>Pasar a una computadora nueva</h3>
+      <ol class="steps">
+        <li>En la computadora anterior, exporta una copia de seguridad.</li>
+        <li>Instala Expense Tracker en la computadora nueva y ábrela.</li>
+        <li>Haz clic en <span class="tab">Presupuesto</span> &rarr; <b>Importar copia de seguridad</b> y elige el archivo.</li>
+      </ol>
+      <div class="callout warn"><p><b>Importar reemplaza todo.</b> Lo que haya ahora en la app se cambia por lo que hay en el archivo. No se combinan.</p></div>
+      <p>Cada computadora tiene su propia copia por separado, y las copias no se sincronizan. Lo mismo pasa con la app de escritorio y la versión del navegador en una misma computadora: cada una tiene sus propios datos. Si usas más de una, elige una como tu copia principal.</p>
+      <h3>Empezar de cero</h3>
+      <p><span class="tab">Presupuesto</span> &rarr; <b>Borrar todos los datos</b> borra todo en esta computadora. Exporta primero una copia de seguridad si hay alguna posibilidad de que la quieras recuperar.</p>
+    </section>
+
+    <!-- ===================== 9. PREGUNTAS ===================== -->
+    <section id="faq">
+      <h2><span class="sec-num">9</span>Preguntas y soluciones</h2>
+
+      <details class="faq"><summary>Un gasto muestra $0 esta semana. ¿Pasa algo?</summary>
+        <div class="a">No. Simplemente no está programado esta semana. Un gasto mensual solo cuenta en la semana que elegiste (por ejemplo, el 1.er viernes). Para comprobarlo, revisa su calendario y su <b>Qué viernes</b> en Presupuesto.</div></details>
+
+      <details class="faq"><summary>Un gasto está en la semana equivocada.</summary>
+        <div class="a">En <span class="tab">Presupuesto</span>, cambia su <b>Qué viernes</b> (y, en Trimestral, Semestral o Anual, su <b>Mes de inicio</b>). Para un sueldo cada 2 viernes, cambia la fecha junto a <b>Cada 2 semanas</b> por la de un pago real.</div></details>
+
+      <details class="faq"><summary>Algo con fecha de fin de mes cuenta en el mes siguiente.</summary>
+        <div class="a">Cada semana pertenece al mes en que cae su viernes. Si el 30 es martes, esa semana termina el viernes 2 del mes siguiente, así que cuenta ahí.</div></details>
+
+      <details class="faq"><summary>Cambié un gasto en Presupuesto, pero el mes pasado no cambió.</summary>
+        <div class="a">Es a propósito. Las semanas que ya marcaste conservan el monto que tenían, para que tu historial sea exacto. Las semanas que todavía no marcaste usan el monto nuevo.</div></details>
+
+      <details class="faq"><summary>¿Cómo pago un monto diferente solo una vez?</summary>
+        <div class="a">En <span class="tab">Semanal</span> o <span class="tab">Mensual</span>, escribe el número nuevo en el recuadro <b>Plan</b> de esa semana. Solo cambia esa semana, y aparece un recuadro verde con &#8630;. Haz clic en &#8630; para volver al monto de siempre.</div></details>
+
+      <details class="faq"><summary>¿Por qué Resumen no coincide con Inicio?</summary>
+        <div class="a">Resumen muestra un mes promedio. Inicio muestra lo que realmente vence este mes. Un gasto anual cuenta completo en el mes en que vence en Inicio, pero como una doceava parte en Resumen.</div></details>
+
+      <details class="faq"><summary>Mi tarjeta de crédito aparece como número positivo.</summary>
+        <div class="a">Asegúrate de que la casilla <b>Deuda</b> esté marcada para esa cuenta en <span class="tab">Presupuesto</span>. Después escribe lo que debes como un número normal y la app lo vuelve negativo.</div></details>
+
+      <details class="faq"><summary>Un proyecto no aparece en el calendario.</summary>
+        <div class="a">Comprueba que esté en <b>En curso</b> o <b>Terminado</b> y que tenga fecha. Los proyectos en Algún día y Planificando nunca cuentan.</div></details>
+
+      <details class="faq"><summary>Ya no pago un gasto. ¿Lo elimino?</summary>
+        <div class="a">Mejor pon su monto en <b>0</b>. Si lo eliminas, también desaparece de las semanas pasadas y cambian los totales anteriores.</div></details>
+
+      <details class="faq"><summary>¿Mis datos se suben a algún lado?</summary>
+        <div class="a">No. Todo se queda en tu computadora y la app funciona sin internet. Por eso también son importantes las copias de seguridad: mira <a href="#backup">Copias de seguridad</a>.</div></details>
+
+      <details class="faq"><summary>¿Puedo usarla en dos computadoras?</summary>
+        <div class="a">Sí, pero no se sincronizan. Pasa tus datos con Exportar e Importar copia de seguridad. Recuerda que importar reemplaza lo que haya en la otra computadora.</div></details>
+
+      <details class="faq"><summary>¿Cómo cambio el idioma?</summary>
+        <div class="a">Haz clic en el botón <b>EN</b> (o <b>ES</b>) arriba a la derecha de la app. Cambia todos los textos al instante. Tus datos no cambian: los nombres que escribiste se quedan como están.</div></details>
+
+      <details class="faq"><summary>Escuchar no suena, o el botón está gris.</summary>
+        <div class="a">Primero revisa el volumen. Escuchar reproduce una voz grabada que viene con la app, así que funciona sin internet. También puedes elegir una de las voces de tu computadora en el menú <b>Voz</b> del reproductor de abajo. Si una de esas no suena, vuelve a la primera voz de la lista. Para agregar voces en <b>Windows</b>, abre Configuración &rarr; Hora e idioma &rarr; Voz &rarr; Agregar voces. En una <b>Mac</b>, abre Configuración del Sistema &rarr; Accesibilidad &rarr; Contenido leído.</div></details>
+
+      <details class="faq"><summary>Windows o mi Mac me avisaron al instalar.</summary>
+        <div class="a">Es normal en apps pequeñas e independientes. Mira <a href="#install">Instalar</a> para saber exactamente en qué botones hacer clic.</div></details>
+    </section>
+
+    <!-- ===================== 10. PALABRAS ===================== -->
+    <section id="glossary">
+      <h2><span class="sec-num">10</span>Palabras que usa la app</h2>
+      <dl class="glossary">
+        <dt>Plan</dt><dd>Lo que esperas que sea un sueldo o un gasto esa semana.</dd>
+        <dt>Real</dt><dd>Lo que realmente pasó. Se llena cuando marcas la casilla.</dd>
+        <dt>Marcar</dt><dd>Indica que algo ya pasó y fija su monto.</dd>
+        <dt>Rec</dt><dd>De recurrente: el mismo monto se repite según un calendario.</dd>
+        <dt>Día (día de pago)</dt><dd>El día del mes en que realmente vence un gasto. Un recordatorio que también aparece en el calendario.</dd>
+        <dt>Qué viernes</dt><dd>El viernes del mes en que se cuenta un gasto mensual.</dd>
+        <dt>Grupo</dt><dd>Un título como Vivienda o Comida para ordenar los gastos.</dd>
+        <dt>Deuda</dt><dd>Una cuenta en la que debes dinero. Siempre se resta de tu total.</dd>
+        <dt>&#8630; (semana cambiada)</dt><dd>El monto de esa semana se cambió respecto al de siempre. Haz clic para deshacerlo.</dd>
+        <dt>&Sigma; (en un viernes)</dt><dd>El total de toda la semana, sumado.</dd>
+        <dt>Neto estimado</dt><dd>Los ingresos previstos menos los gastos previstos.</dd>
+        <dt>Después de pagar todo</dt><dd>Lo que te quedará cuando entre y salga todo lo de este mes.</dd>
+        <dt>Diferencia</dt><dd>Cuánto se aleja tu saldo real del plan. Verde es por encima; rojo, por debajo.</dd>
+      </dl>
+
+      <footer>
+        <span>Tus datos se quedan en tu computadora. Nunca se sube nada.</span>
+        <span><a href="#top">Volver arriba</a> &nbsp;·&nbsp; <a href="index.html">Volver a la app</a></span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<div class="player" id="player" role="region" aria-label="Controles de lectura en voz alta" hidden>
+  <div class="player-top">
+    <div class="player-now" aria-live="polite"><span class="player-dot" aria-hidden="true"></span><span id="player-where">Listo</span></div>
+    <div class="player-controls">
+      <button class="pl-btn" id="pl-prev" type="button" title="Párrafo anterior" aria-label="Párrafo anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="pl-btn pl-main" id="pl-play" type="button" title="Pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="pl-play-icon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button class="pl-btn" id="pl-next" type="button" title="Párrafo siguiente" aria-label="Párrafo siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="pl-btn" id="pl-stop" type="button" title="Detener la lectura" aria-label="Detener la lectura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="player-settings">
+    <label>Velocidad <select id="pl-rate">
+      <option value="0.8">Lenta</option>
+      <option value="1" selected>Normal</option>
+      <option value="1.25">Más rápida</option>
+      <option value="1.5">Rápida</option>
+    </select></label>
+    <label>Voz <select id="pl-voice"></select></label>
+    <span class="hint">Consejo: haz clic en cualquier párrafo para leer desde ahí.</span>
+  </div>
+  <div class="player-msg" id="player-msg" role="status" hidden></div>
+</div>
+
+<script src="guia-audio/manifest.js"></script>
+<script src="guide-reader.js"></script>
+
+</body>
+</html>

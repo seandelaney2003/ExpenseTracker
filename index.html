@@ -79,6 +79,20 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;
   display:flex; align-items:center; justify-content:center; text-decoration:none;
 }
 .hdr-help-btn:active{color:var(--accent); border-color:var(--accent);}
+.hdr-lang-btn{
+  height:26px; min-width:30px; padding:0 8px; border-radius:999px; border:1px solid var(--border); flex:none;
+  background:var(--bg-sunken); color:var(--text-dim); font-size:.68rem; font-weight:800; letter-spacing:.5px; cursor:pointer; font-family:inherit;
+}
+.hdr-lang-btn:hover, .hdr-lang-btn:active{color:var(--text); border-color:var(--accent);}
+.hdr-guide-btn{
+  height:26px; padding:0 10px 0 8px; border-radius:999px; border:1px solid var(--border); flex:none;
+  background:var(--bg-sunken); color:var(--text-dim); font-size:.72rem; font-weight:700;
+  display:flex; align-items:center; gap:5px; text-decoration:none;
+}
+.hdr-guide-btn svg{width:14px; height:14px; color:var(--accent);}
+.hdr-guide-btn:hover, .hdr-guide-btn:active{color:var(--text); border-color:var(--accent);}
+@media (max-width:440px){ .hdr-guide-btn{width:26px; padding:0; justify-content:center;} .hdr-guide-btn span{display:none;} }
+@media (max-width:420px){ .appbar-right{gap:6px;} .appbar-title{gap:7px;} .appbar h1{font-size:.92rem; white-space:nowrap;} .hdr-lang-btn{min-width:28px; padding:0 6px;} }
 .appbar .balance-pill{
   display:flex; gap:8px; font-size:.72rem; color:var(--text-dim);
 }
@@ -184,6 +198,9 @@ main{ max-width:1100px; margin:0 auto; padding:14px 24px 28px; }
   font-size:.65rem; text-transform:uppercase; letter-spacing:.4px; color:var(--text-faint); padding-bottom:4px;
 }
 .col-hdr span:nth-child(3), .col-hdr span:nth-child(4){text-align:right;}
+.col-hdr{align-items:center;}
+.col-hdr .wk-all{width:20px; height:20px; margin:0 0 0 4px; accent-color:var(--accent); cursor:pointer; display:block;}
+.col-hdr .wk-all:disabled{cursor:default; opacity:.35;}
 
 .totals-row{
   display:flex; justify-content:space-between; padding-top:10px; margin-top:6px;
@@ -597,7 +614,9 @@ table.mgrid tr.row-balance td{color:var(--accent);}
   </div>
   <div class="appbar-right">
     <div class="balance-pill">Total <b id="hdr-total">$0</b></div>
-    <a class="hdr-help-btn" href="home.html" title="Back to home &amp; instructions" aria-label="Back to home and instructions">?</a>
+    <button type="button" class="hdr-lang-btn" id="hdr-lang-btn" onclick="setLanguage(LANG==='es'?'en':'es')" title="Ver en español" aria-label="Ver en español">ES</button>
+    <a class="hdr-guide-btn" href="guide.html" title="Read the User Guide" aria-label="Read the User Guide" data-i18n-title="hdr.guideTitle" data-i18n-aria="hdr.guideTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="hdr.guide">Guide</span></a>
+    <a class="hdr-help-btn" href="home.html" title="Back to home &amp; instructions" aria-label="Back to home and instructions" data-i18n-title="hdr.help" data-i18n-aria="hdr.help">?</a>
   </div>
 </header>
 
@@ -606,21 +625,21 @@ table.mgrid tr.row-balance td{color:var(--accent);}
   <!-- ===================== DASHBOARD ===================== -->
   <section id="view-dashboard" class="view">
     <div class="card">
-      <h3 style="margin-bottom:2px;">What You Have Today</h3>
-      <div class="faint" style="font-size:.72rem; margin-bottom:10px;">Your real balances, right now — not a projection.</div>
+      <h3 style="margin-bottom:2px;" data-i18n="dash.haveToday">What You Have Today</h3>
+      <div class="faint" style="font-size:.72rem; margin-bottom:10px;" data-i18n="dash.haveTodaySub">Your real balances, right now — not a projection.</div>
       <div class="bal-grid" id="dash-balances"></div>
-      <div class="faint" style="font-size:.7rem; margin-top:8px;">Total = every account added together. Credit cards and other debts always count as money owed and subtract automatically — just enter the amount, no minus sign needed.</div>
-      <button class="primary-btn" style="margin-top:12px" onclick="openBalanceModal()">Update Balances</button>
+      <div class="faint" style="font-size:.7rem; margin-top:8px;" data-i18n="dash.totalNote">Total = every account added together. Credit cards and other debts always count as money owed and subtract automatically — just enter the amount, no minus sign needed.</div>
+      <button class="primary-btn" style="margin-top:12px" onclick="openBalanceModal()" data-i18n="dash.updateBalances">Update Balances</button>
       <div class="faint" id="dash-updated" style="font-size:.7rem; text-align:center; margin-top:6px;"></div>
     </div>
 
-    <div class="section-title">This Month</div>
+    <div class="section-title" data-i18n="dash.thisMonth">This Month</div>
     <div class="card" id="dash-month-card"></div>
 
-    <div class="section-title">This Week</div>
+    <div class="section-title" data-i18n="dash.thisWeek">This Week</div>
     <div class="card" id="dash-week-card"></div>
 
-    <div class="section-title">Projected Balances</div>
+    <div class="section-title" data-i18n="dash.projectedTitle">Projected Balances</div>
     <div class="card">
       <div class="mini-list" id="dash-projection"></div>
     </div>
@@ -631,40 +650,40 @@ table.mgrid tr.row-balance td{color:var(--accent);}
     <div class="nav-strip">
       <button class="iconbtn" onclick="stepWeek(-1)">&#8249;</button>
       <div class="navlabel">
-        <div class="big" id="week-title">Week</div>
+        <div class="big" id="week-title" data-i18n="wk.week">Week</div>
         <div class="small" id="week-sub"></div>
       </div>
       <button class="iconbtn" onclick="stepWeek(1)">&#8250;</button>
     </div>
-    <button class="linkbtn" style="display:block; margin:-6px auto 10px;" onclick="jumpToCurrentWeek()">Jump to current week</button>
+    <button class="linkbtn" style="display:block; margin:-6px auto 10px;" onclick="jumpToCurrentWeek()" data-i18n="wk.jump">Jump to current week</button>
 
     <div class="card">
-      <h3 style="color:var(--income); margin-bottom:6px;">Income</h3>
-      <div class="col-hdr"><span></span><span>Category</span><span>Plan</span><span>Actual</span></div>
+      <h3 style="color:var(--income); margin-bottom:6px;" data-i18n="common.income">Income</h3>
+      <div class="col-hdr"><span><input type="checkbox" class="wk-all" id="wk-all-income" onchange="setWeekAllChecked('income', this.checked)" title="Tick all income scheduled this week" aria-label="Tick all income scheduled this week" data-i18n-title="wk.tickAllIncome" data-i18n-aria="wk.tickAllIncome"></span><span data-i18n="common.category">Category</span><span data-i18n="col.plan">Plan</span><span data-i18n="col.actual">Actual</span></div>
       <div id="week-income"></div>
-      <div class="totals-row"><span>Estimated / Actual</span><span class="num"><span id="wk-inc-est">$0</span> / <span id="wk-inc-act">$0</span></span></div>
+      <div class="totals-row"><span data-i18n="wk.estAct">Estimated / Actual</span><span class="num"><span id="wk-inc-est">$0</span> / <span id="wk-inc-act">$0</span></span></div>
     </div>
 
     <div class="card">
-      <h3 style="color:var(--expense); margin-bottom:6px;">Expenses</h3>
-      <div class="col-hdr"><span></span><span>Category</span><span>Plan</span><span>Actual</span></div>
+      <h3 style="color:var(--expense); margin-bottom:6px;" data-i18n="common.expenses">Expenses</h3>
+      <div class="col-hdr"><span><input type="checkbox" class="wk-all" id="wk-all-expense" onchange="setWeekAllChecked('expense', this.checked)" title="Tick all expenses scheduled this week" aria-label="Tick all expenses scheduled this week" data-i18n-title="wk.tickAllExpense" data-i18n-aria="wk.tickAllExpense"></span><span data-i18n="common.category">Category</span><span data-i18n="col.plan">Plan</span><span data-i18n="col.actual">Actual</span></div>
       <div id="week-expense"></div>
-      <div class="totals-row"><span>Estimated / Actual</span><span class="num"><span id="wk-exp-est">$0</span> / <span id="wk-exp-act">$0</span></span></div>
+      <div class="totals-row"><span data-i18n="wk.estAct">Estimated / Actual</span><span class="num"><span id="wk-exp-est">$0</span> / <span id="wk-exp-act">$0</span></span></div>
     </div>
 
     <div class="card">
-      <h3 style="margin-bottom:2px;">Week Net</h3>
+      <h3 style="margin-bottom:2px;" data-i18n="wk.net">Week Net</h3>
       <div class="row" style="margin-top:8px;">
-        <span class="muted">Estimated net</span><span class="num" id="wk-net-est">$0</span>
+        <span class="muted" data-i18n="wk.estNet">Estimated net</span><span class="num" id="wk-net-est">$0</span>
       </div>
       <div class="row" style="margin-top:6px;">
-        <span class="muted">Actual net (checked items)</span><span class="num" id="wk-net-act">$0</span>
+        <span class="muted" data-i18n="wk.actNetChecked">Actual net (checked items)</span><span class="num" id="wk-net-act">$0</span>
       </div>
     </div>
 
     <div class="card">
-      <h3 style="margin-bottom:8px;">Account Balance Snapshot</h3>
-      <div class="muted" style="font-size:.78rem; margin-bottom:6px;">What's actually in your accounts as of this Friday. Credit cards and other debts: just enter what you owe — it's automatically treated as negative.</div>
+      <h3 style="margin-bottom:8px;" data-i18n="wk.snapshot">Account Balance Snapshot</h3>
+      <div class="muted" style="font-size:.78rem; margin-bottom:6px;" data-i18n="wk.snapshotSub">What's actually in your accounts as of this Friday. Credit cards and other debts: just enter what you owe — it's automatically treated as negative.</div>
       <div id="wk-account-rows"></div>
     </div>
   </section>
@@ -674,34 +693,34 @@ table.mgrid tr.row-balance td{color:var(--accent);}
     <div class="nav-strip">
       <button class="iconbtn" onclick="stepMonth(-1)">&#8249;</button>
       <div class="navlabel">
-        <div class="big" id="month-title">Month</div>
+        <div class="big" id="month-title" data-i18n="mo.month">Month</div>
         <div class="small" id="month-sub"></div>
       </div>
       <button class="iconbtn" onclick="stepMonth(1)">&#8250;</button>
     </div>
-    <button class="linkbtn" style="display:block; margin:-6px auto 10px;" onclick="jumpToCurrentMonth()">Jump to current month</button>
+    <button class="linkbtn" style="display:block; margin:-6px auto 10px;" onclick="jumpToCurrentMonth()" data-i18n="mo.jump">Jump to current month</button>
 
     <div class="card" style="position:relative;">
-      <button class="cal-info-btn" onclick="toggleCalendarInfo()" aria-label="How this calendar works" title="How this calendar works">&#9432;</button>
-      <div class="cal-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <button class="cal-info-btn" onclick="toggleCalendarInfo()" aria-label="How this calendar works" title="How this calendar works" data-i18n-title="mo.calInfoTitle" data-i18n-aria="mo.calInfoTitle">&#9432;</button>
+      <div class="cal-weekdays" data-i18n="mo.weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
       <div class="cal-grid" id="mo-calendar"></div>
-      <div class="cal-hint">Tap &#9432; in the corner for how this calendar works.</div>
-      <div class="cal-info-panel" id="cal-info-panel">
+      <div class="cal-hint" data-i18n="mo.calHint">Tap &#9432; in the corner for how this calendar works.</div>
+      <div class="cal-info-panel" id="cal-info-panel" data-i18n="mo.calInfo">
         <b>How this calendar works:</b> any day shows each income/expense item with that Due day set in Budget, listed <i>separately</i> — nothing is added together on a plain day. Hover or tap a day to see the full list plus its total in a tooltip. <b>Fridays</b> are different: they show your whole week's income minus expenses <i>added up</i>, marked with <b>&Sigma;</b> so a real sum is never confused with the individual amounts on other days. A <span style="color:var(--accent); font-weight:600;">green dot</span> on a Friday means something is also specifically due that day. An <span style="color:var(--warn); font-weight:600;">amber dot</span> means that week has an unpaid expense. Tap any day to jump to its week in the spreadsheet below.
       </div>
     </div>
 
     <div class="card">
-      <div class="row"><span class="muted">Starting balance</span><span class="num" id="mo-start">$0</span></div>
-      <div class="row" style="margin-top:8px;"><span class="muted">Estimated ending balance</span><span class="num" id="mo-est-end">$0</span></div>
-      <div class="row" style="margin-top:8px;"><span class="muted">Actual balance (latest)</span><span class="num" id="mo-act-end">$0</span></div>
-      <div class="row" style="margin-top:10px;"><span class="muted">Variance vs. anticipated</span><span id="mo-variance"></span></div>
-      <div class="calc-note">Starting balance is locked in the first time you open this month — your latest balance snapshot from before the month began, or your current accounts total if there wasn't one yet. Estimated ending balance = starting balance + planned income − planned expenses for every week in the month. Actual balance (latest) is the most recent balance you've entered in this month (Weekly, Monthly, or Budget), or your live current total if you haven't entered one yet. Variance = actual − estimated: green means you're ahead of plan, red means behind.</div>
+      <div class="row"><span class="muted" data-i18n="mo.start">Starting balance</span><span class="num" id="mo-start">$0</span></div>
+      <div class="row" style="margin-top:8px;"><span class="muted" data-i18n="mo.estEnd">Estimated ending balance</span><span class="num" id="mo-est-end">$0</span></div>
+      <div class="row" style="margin-top:8px;"><span class="muted" data-i18n="mo.actEnd">Actual balance (latest)</span><span class="num" id="mo-act-end">$0</span></div>
+      <div class="row" style="margin-top:10px;"><span class="muted" data-i18n="mo.variance">Variance vs. anticipated</span><span id="mo-variance"></span></div>
+      <div class="calc-note" data-i18n="mo.calcNote">Starting balance is locked in the first time you open this month — your latest balance snapshot from before the month began, or your current accounts total if there wasn't one yet. Estimated ending balance = starting balance + planned income − planned expenses for every week in the month. Actual balance (latest) is the most recent balance you've entered in this month (Weekly, Monthly, or Budget), or your live current total if you haven't entered one yet. Variance = actual − estimated: green means you're ahead of plan, red means behind.</div>
     </div>
 
     <div class="card" id="mo-spreadsheet-card">
-      <h3 style="margin-bottom:2px;">Spreadsheet View</h3>
-      <div class="faint" style="font-size:.72rem; margin-bottom:8px;">Check items off as they clear. A green box or the &#8630; badge means this week's amount was changed from the recurring plan — tap &#8630; to go back to the plan. <span style="color:var(--warn); font-weight:600;">Amber</span> expense cells are unpaid — check them off once they're paid.</div>
+      <h3 style="margin-bottom:2px;" data-i18n="mo.sheet">Spreadsheet View</h3>
+      <div class="faint" style="font-size:.72rem; margin-bottom:8px;" data-i18n="mo.sheetSub">Check items off as they clear. A green box or the &#8630; badge means this week's amount was changed from the recurring plan — tap &#8630; to go back to the plan. <span style="color:var(--warn); font-weight:600;">Amber</span> expense cells are unpaid — check them off once they're paid.</div>
       <div class="grid-scroll">
         <table class="mgrid" id="mo-grid"></table>
       </div>
@@ -710,52 +729,52 @@ table.mgrid tr.row-balance td{color:var(--accent);}
 
   <!-- ===================== BUDGET ===================== -->
   <section id="view-budget" class="view">
-    <div class="section-title">Accounts</div>
+    <div class="section-title" data-i18n="bud.accounts">Accounts</div>
     <div class="card">
-      <div class="faint" style="font-size:.72rem; margin-bottom:8px;">These are the same balances shown on Home and in Weekly/Monthly — change one and it updates everywhere.</div>
+      <div class="faint" style="font-size:.72rem; margin-bottom:8px;" data-i18n="bud.accountsSub">These are the same balances shown on Home and in Weekly/Monthly — change one and it updates everywhere.</div>
       <div id="budget-accounts"></div>
     </div>
 
-    <div class="section-title">Income Categories</div>
+    <div class="section-title" data-i18n="bud.incomeCats">Income Categories</div>
     <div class="card">
       <div id="budget-income"></div>
-      <button class="add-btn" onclick="addCategory('income')">+ Add income category</button>
+      <button class="add-btn" onclick="addCategory('income')" data-i18n="bud.addIncome">+ Add income category</button>
     </div>
 
-    <div class="section-title">Expense Categories</div>
+    <div class="section-title" data-i18n="bud.expenseCats">Expense Categories</div>
     <div class="card">
       <div id="budget-expense"></div>
-      <button class="add-btn" onclick="addCategory('expense')">+ Add expense category</button>
+      <button class="add-btn" onclick="addCategory('expense')" data-i18n="bud.addExpense">+ Add expense category</button>
     </div>
-    <div class="faint" style="font-size:.75rem; padding:0 4px 10px;">
+    <div class="faint" style="font-size:.75rem; padding:0 4px 10px;" data-i18n="bud.help">
       <b>Recurring</b> categories: set the amount once here and it applies automatically — pick <b>Weekly</b>, <b>Biweekly</b>, or <b>Monthly</b> (which Friday of the month) below the toggle, and off-schedule weeks plan for $0 unless you type something in that one week. Edit a week's own box in Weekly or Monthly if you know just that week will differ. <b>Turn "Recurring" off</b> for things that change too often to plan (balancing accounts, etc.) — those have no default, so the box here sets just the current week's amount. For expenses, the small <b>Due day</b> box (1–31) is just a reference reminder — it shows up next to the name in Weekly and Monthly.
     </div>
 
-    <div class="section-title">Data</div>
+    <div class="section-title" data-i18n="bud.data">Data</div>
     <div class="card">
       <div class="btn-row">
-        <button class="ghost-btn" onclick="exportData()">Export backup</button>
-        <button class="ghost-btn" onclick="document.getElementById('import-file').click()">Import backup</button>
+        <button class="ghost-btn" onclick="exportData()" data-i18n="bud.export">Export backup</button>
+        <button class="ghost-btn" onclick="document.getElementById('import-file').click()" data-i18n="bud.import">Import backup</button>
       </div>
       <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importData(event)">
-      <button class="ghost-btn" style="margin-top:10px; width:100%; color:var(--neg);" onclick="resetAllData()">Reset all data</button>
+      <button class="ghost-btn" style="margin-top:10px; width:100%; color:var(--neg);" onclick="resetAllData()" data-i18n="bud.reset">Reset all data</button>
     </div>
   </section>
 
   <!-- ===================== SUMMARY ===================== -->
   <section id="view-summary" class="view">
-    <div class="section-title">Budget Summary</div>
+    <div class="section-title" data-i18n="sum.pageTitle">Budget Summary</div>
     <div id="summary-body"></div>
   </section>
 
   <!-- ===================== FUTURE PROJECTS ===================== -->
   <section id="view-projects" class="view">
-    <div class="section-title">Future Projects</div>
+    <div class="section-title" data-i18n="proj.pageTitle">Future Projects</div>
     <div class="card">
-      <div class="faint" style="font-size:.72rem; margin-bottom:8px;">Ideas and projects you're thinking about. Set one to In Progress with a date and it shows up as an expense in Weekly, Monthly and your forecast. Complete counts it as paid.</div>
+      <div class="faint" style="font-size:.72rem; margin-bottom:8px;" data-i18n="proj.pageSub">Ideas and projects you're thinking about. Set one to In Progress with a date and it shows up as an expense in Weekly, Monthly and your forecast. Complete counts it as paid.</div>
       <div id="projects-toolbar"></div>
       <div id="projects-list"></div>
-      <button class="add-btn" onclick="addFutureProject()">+ Add project</button>
+      <button class="add-btn" onclick="addFutureProject()" data-i18n="proj.add">+ Add project</button>
     </div>
   </section>
 
@@ -764,39 +783,39 @@ table.mgrid tr.row-balance td{color:var(--accent);}
 <nav class="tabbar">
   <button data-tab="dashboard" onclick="showTab('dashboard')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-    Home
+    <span data-i18n="tab.home">Home</span>
   </button>
   <button data-tab="weekly" onclick="showTab('weekly')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h3"/></svg>
-    Weekly
+    <span data-i18n="tab.weekly">Weekly</span>
   </button>
   <button data-tab="monthly" onclick="showTab('monthly')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 14h.01M12 14h.01M17 14h.01M7 18h.01M12 18h.01"/></svg>
-    Monthly
+    <span data-i18n="tab.monthly">Monthly</span>
   </button>
   <button data-tab="budget" onclick="showTab('budget')">
-    <span class="tab-badge" id="budget-start-badge">Start here</span>
+    <span class="tab-badge" id="budget-start-badge" data-i18n="tab.startHere">Start here</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-    Budget
+    <span data-i18n="tab.budget">Budget</span>
   </button>
   <button data-tab="summary" onclick="showTab('summary')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M16 3.9A9 9 0 0 1 20.1 8H16z"/></svg>
-    Summary
+    <span data-i18n="tab.summary">Summary</span>
   </button>
   <button data-tab="projects" onclick="showTab('projects')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.3L17.5 21 12 17.5 6.5 21 8 14.3 3 10l6.6-1.4z"/></svg>
-    Projects
+    <span data-i18n="tab.projects">Projects</span>
   </button>
 </nav>
 
 <div class="modal-overlay" id="balance-modal">
   <div class="modal">
-    <h3>Update Balances</h3>
+    <h3 data-i18n="dash.updateBalances">Update Balances</h3>
     <div id="modal-account-fields"></div>
-    <div class="faint" style="font-size:.72rem; margin:-4px 0 12px;">Credit cards and other debts: just enter what you owe — it's automatically treated as negative.</div>
+    <div class="faint" style="font-size:.72rem; margin:-4px 0 12px;" data-i18n="modal.debtNote">Credit cards and other debts: just enter what you owe — it's automatically treated as negative.</div>
     <div class="btn-row" style="margin-top:6px;">
-      <button class="ghost-btn" onclick="closeBalanceModal()">Cancel</button>
-      <button class="primary-btn" onclick="saveBalanceModal()">Save</button>
+      <button class="ghost-btn" onclick="closeBalanceModal()" data-i18n="common.cancel">Cancel</button>
+      <button class="primary-btn" onclick="saveBalanceModal()" data-i18n="common.save">Save</button>
     </div>
   </div>
 </div>
@@ -804,6 +823,267 @@ table.mgrid tr.row-balance td{color:var(--accent);}
 <div class="toast" id="toast"></div>
 
 <script>
+/* =========================================================================
+   LANGUAGE (English / Spanish)
+   MUST stay at the very top: freshState() (called by loadState() during
+   startup) reads LANG to name a brand-new setup's starter items.
+   - The page's HTML is written in English. Elements marked data-i18n /
+     data-i18n-title / data-i18n-aria get their Spanish text from STRINGS.es
+     when Spanish is chosen.
+   - Text built in code uses tr('key', {vars}), looked up in STRINGS[LANG]
+     (falling back to English).
+   - The choice is kept under its own key, not in the budget data, so it's
+     never part of a backup.
+   ========================================================================= */
+const LANG_KEY = 'expenseTracker.lang';
+function detectLang(){
+  try{ const saved = localStorage.getItem(LANG_KEY); if(saved==='en' || saved==='es') return saved; }catch(e){}
+  const nav = (typeof navigator!=='undefined' && navigator) ? ((navigator.languages && navigator.languages[0]) || navigator.language || '') : '';
+  return /^es\b/i.test(nav) ? 'es' : 'en';
+}
+const LANG = detectLang();
+const LOCALE = LANG==='es' ? 'es-419' : 'en-US';
+function setLanguage(lang){
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  location.reload();
+}
+
+const STRINGS = {
+  en: {
+    'lang.switch':'ES', 'lang.switchTitle':'Ver en español',
+    'dash.lastUpdated':'Last updated {when}', 'dash.notUpdated':'Not yet updated',
+    'dash.monthSub':"What you'll have left once everything still due this month comes in and goes out.",
+    'dash.startToday':'Starting balance (today)', 'dash.incomeLeft':'Income Left to Collect',
+    'dash.expUnpaid':'Expenses Unpaid', 'dash.expPaid':'Expenses Paid', 'dash.afterBills':'After Bills Paid',
+    'dash.monthNote':"Starting balance is your accounts total right now (today). Income Left to Collect is every income item this month you haven't checked off yet, at its planned amount. Expenses Unpaid is every expense this month you haven't checked off yet (Weekly/Monthly), at its planned amount. Expenses Paid is every expense you have checked off, at what you actually paid (shown for reference — it's already reflected in your starting balance). After Bills Paid = starting balance + income left to collect − expenses unpaid — what you'll be left with once everything still due this month comes in and goes out.",
+    'dash.weekEnding':'Week ending {date}', 'dash.estNet':'Estimated net', 'dash.actNet':'Actual net (checked)',
+    'dash.openWeek':'Open this week &rarr;',
+    'dash.weekNote':"Estimated net = planned income − planned expenses for this week, based on each category's schedule (weekly, biweekly, monthly, quarterly, bi-annual). Actual net only counts items you've checked off — unchecked items don't count yet.",
+    'dash.projected':'projected', 'dash.current':'current',
+    'dash.projNote':"Each month starts from the previous month's balance and adds that month's planned income minus planned expenses — following each category's own schedule, not just this week's plan.",
+    'common.total':'Total', 'common.income':'Income', 'common.expenses':'Expenses', 'common.projects':'Projects', 'common.category':'Category',
+    'common.rename':'Rename', 'common.dblRename':'Double-click to rename', 'common.noneYet':'None yet.',
+    'var.noData':'No data yet', 'var.onTarget':'On target', 'var.ahead':'{amt} ahead', 'var.behind':'{amt} behind',
+    'wk.weekOf':'Week of {from} – {to}', 'wk.noCats':'No categories yet — add some in Budget.',
+    'wk.due':'Due {day}', 'wk.resetPlan':'Reset to recurring plan',
+    'wk.projDone':'Complete — counted as paid. Change it in the Projects tab.',
+    'wk.projDue':'In Progress — not paid yet. Change it in the Projects tab.',
+    'wk.editInProjects':'Edit in Projects &rarr;',
+    'wk.ticked':'Ticked {n} {what}', 'wk.unticked':'Unticked {n} {what}',
+    'wk.incomeOne':'income item', 'wk.incomeMany':'income items', 'wk.expenseOne':'expense', 'wk.expenseMany':'expenses',
+    'grid.unpaid':'Unpaid — check it off once paid', 'grid.netTotal':'Net Total', 'grid.running':'Running Balance',
+    'cal.weekTotal':'Week total (added up): {amt}', 'cal.hasUnpaid':'Has an unpaid expense', 'cal.alsoDue':'Also due today: ',
+    'acct.remove':'Remove account', 'acct.debtTitle':'Debt account — balance is always kept negative (money owed)', 'acct.debt':'Debt',
+    'acct.add':'+ Add account',
+    'acct.weekNote':"Setting the balance for the week of {date}. Debt accounts (credit cards, etc.): just enter what you owe — it's automatically treated as negative.",
+    'acct.new':'New account', 'acct.keepOne':'Keep at least one account.',
+    'status.someday':'Someday/Maybe', 'status.planning':'Planning', 'status.inprogress':'In Progress', 'status.complete':'Complete',
+    'sort.priority':'Priority', 'sort.added':'Date added', 'sort.title':'Title', 'sort.status':'Status',
+    'sort.estimatedPrice':'Estimated price', 'sort.actualPrice':'Actual price', 'sort.estimatedDate':'Estimated date',
+    'proj.sortLabel':'Sort: {label}', 'proj.sortBy':'Sort by', 'proj.asc':'Ascending — click for descending', 'proj.desc':'Descending — click for ascending',
+    'proj.sortDir':'Toggle sort direction', 'proj.manageTypes':'Manage types',
+    'proj.noTypes':"No types yet — type one into any project's Type field to add it.", 'proj.removeType':'Remove type {name}',
+    'proj.filter':'Filter by status', 'proj.allStatuses':'All statuses', 'proj.search':'Search titles…',
+    'proj.dragAscOnly':'Drag to reorder only works sorted ascending by Priority.',
+    'proj.dragFiltered':'Drag to reorder and auto-add-on-Tab are off while a filter is active.',
+    'proj.noMatch':'No projects match your filter.', 'proj.drag':'Drag to reorder', 'proj.remove':'Remove project',
+    'proj.type':'Type', 'proj.status':'Status', 'proj.est':'Est.', 'proj.actual':'Actual',
+    'proj.needsDate':'Add a date to put this project on your calendar', 'proj.date':'Estimated date', 'proj.new':'New project',
+    'proj.typeInUseOne':'"{name}" is set on 1 project. Remove it and clear its Type?',
+    'proj.typeInUseMany':'"{name}" is set on {n} projects. Remove it and clear their Type?',
+    'bud.whichFri':'Which Friday', 'bud.startMonth':'Starting month', 'bud.anchor':'A week you know gets paid', 'bud.group':'Group',
+    'bud.recTitle':'Recurring — applies automatically every period', 'bud.rec':'Rec', 'bud.day':'Day', 'bud.wkOf':'wk of {date}',
+    'bud.newCat':'New category',
+    'fri.1':'1st Fri', 'fri.2':'2nd Fri', 'fri.3':'3rd Fri', 'fri.4':'4th Fri', 'fri.last':'Last Fri',
+    'freq.weekly':'Weekly', 'freq.biweekly':'Biweekly', 'freq.monthly':'Monthly', 'freq.quarterly':'Quarterly', 'freq.biannual':'Bi-annually', 'freq.yearly':'Yearly',
+    'freq.monthlyOn':'Monthly ({which} Fri)', 'freq.quarterlyOn':'Quarterly ({mon}, {which} Fri)', 'freq.biannualOn':'Bi-annually ({mon}, {which} Fri)', 'freq.yearlyOn':'Yearly ({mon}, {which} Fri)',
+    'freq.last':'last',
+    'toast.balances':'Balances updated', 'toast.exported':'Backup downloaded', 'toast.imported':'Backup imported', 'toast.reset':'All data reset',
+    'toast.recovered':'Recovered your data from backup',
+    'msg.badBackup':'That file does not look like a valid backup.',
+    'msg.resetConfirm':'This will erase all data on this device. Export a backup first if you want to keep it. Continue?',
+    'msg.corrupt':'Your saved data could not be read (it may have been corrupted). A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.',
+    'msg.incomplete':'Your saved data looked incomplete when the app opened. A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.',
+    'msg.openFailed':'Something went wrong while opening your saved data. A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.',
+    'sum.short':'Your budget plans to use {amt} more than comes in each month.',
+    'sum.verdict':'You spend {spend} of your income and save {save}.',
+    'sum.avgMonth':'Your average month',
+    'sum.avgSub':'Based on the recurring amounts in Budget. Weekly, biweekly and less frequent items are spread evenly across the year.',
+    'sum.shortEach':'Short each month', 'sum.leftEach':'Left over each month', 'sum.aYear':'{amt} a year',
+    'sum.income':'Income', 'sum.spending':'Spending', 'sum.savings':'Savings', 'sum.leftOver':'Left over',
+    'sum.moneyIn':'Money in', 'sum.whereGoes':'Where it goes', 'sum.byGroup':'Spending by group', 'sum.aMonth':'a month',
+    'sum.everythingElse':'Everything else', 'sum.full':'Full breakdown', 'sum.fullSub':"Click a group to see what's in it.",
+    'sum.group':'Group', 'sum.perMonth':'Per month', 'sum.perYear':'Per year', 'sum.ofPay':'Of pay', 'sum.ofPayTitle':'Share of income',
+    'sum.accounts':'Accounts', 'sum.accountsSub':'Your latest balances.', 'sum.have':'You have', 'sum.owe':'You owe',
+    'sum.empty':'Nothing to summarize yet', 'sum.emptySub':'Enter your paychecks and bills in Budget and your charts will appear here.',
+    'sum.goBudget':'Go to Budget', 'sum.spendOn':'What you spend money on', 'sum.spendOnSub':'Average per month. Savings is counted separately.',
+    'sum.biggest':'Biggest expenses', 'sum.perMonthSub':'Average per month.', 'sum.incomeFrom':'Where your income comes from',
+    'sum.noIncome':'No income entered yet.',
+    'proj.noneYet':'None yet.', 'sum.noIncomeYet':'No income is entered in Budget yet.', 'sum.ofSpending':'{pct} of spending',
+    'sum.notIncluded':'<b>Not included:</b> {names}. "Rec" is off for these in Budget, so they have no regular amount to summarize.',
+    'sum.noProjects':"<b>Projects aren't included here.</b> This page shows a typical month. Projects that are In Progress or Complete count in Weekly, Monthly and your forecast instead.",
+  },
+  es: {
+    'lang.switch':'EN', 'lang.switchTitle':'View in English',
+    /* ---- page text (data-i18n in the HTML) ---- */
+    'hdr.guide':'Guía', 'hdr.guideTitle':'Leer la guía del usuario', 'hdr.help':'Volver al inicio y a las instrucciones',
+    'dash.haveToday':'Lo que tienes hoy', 'dash.haveTodaySub':'Tus saldos reales, ahora mismo; no es una proyección.',
+    'dash.totalNote':'Total = todas tus cuentas sumadas. Las tarjetas de crédito y otras deudas siempre cuentan como dinero que debes y se restan solas: solo escribe el monto, sin signo menos.',
+    'dash.updateBalances':'Actualizar saldos', 'dash.thisMonth':'Este mes', 'dash.thisWeek':'Esta semana', 'dash.projectedTitle':'Saldos proyectados',
+    'wk.week':'Semana', 'wk.jump':'Ir a la semana actual',
+    'wk.tickAllIncome':'Marcar todos los ingresos programados esta semana', 'wk.tickAllExpense':'Marcar todos los gastos programados esta semana',
+    'col.plan':'Plan', 'col.actual':'Real', 'wk.estAct':'Estimado / Real', 'wk.net':'Neto de la semana', 'wk.estNet':'Neto estimado',
+    'wk.actNetChecked':'Neto real (partidas marcadas)', 'wk.snapshot':'Saldos de tus cuentas',
+    'wk.snapshotSub':'Lo que realmente hay en tus cuentas a este viernes. Tarjetas de crédito y otras deudas: solo escribe lo que debes; se toma como negativo automáticamente.',
+    'mo.month':'Mes', 'mo.jump':'Ir al mes actual', 'mo.calInfoTitle':'Cómo funciona este calendario',
+    'mo.weekdays':'<span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>',
+    'mo.calHint':'Toca &#9432; en la esquina para ver cómo funciona este calendario.',
+    'mo.calInfo':'<b>Cómo funciona este calendario:</b> cada día muestra los ingresos y gastos que tienen ese día de pago en Presupuesto, <i>por separado</i>; en un día normal no se suma nada. Pasa el cursor o toca un día para ver la lista completa y su total. Los <b>viernes</b> son diferentes: muestran los ingresos menos los gastos de toda la semana <i>sumados</i>, marcados con <b>&Sigma;</b> para que una suma real nunca se confunda con los montos individuales de otros días. Un <span style="color:var(--accent); font-weight:600;">punto verde</span> en un viernes significa que algo también vence ese mismo día. Un <span style="color:var(--warn); font-weight:600;">punto ámbar</span> significa que esa semana tiene un gasto sin pagar. Toca cualquier día para ir a su semana en la hoja de cálculo de abajo.',
+    'mo.start':'Saldo inicial', 'mo.estEnd':'Saldo final estimado', 'mo.actEnd':'Saldo real (más reciente)', 'mo.variance':'Diferencia con lo previsto',
+    'mo.calcNote':'El saldo inicial se fija la primera vez que abres este mes: es el último saldo que anotaste antes de que empezara el mes, o el total actual de tus cuentas si aún no había uno. Saldo final estimado = saldo inicial + ingresos previstos − gastos previstos de cada semana del mes. El saldo real (más reciente) es el último saldo que anotaste este mes (en Semanal, Mensual o Presupuesto), o tu total actual si todavía no anotaste uno. Diferencia = real − estimado: verde significa que vas mejor que lo previsto; rojo, que vas por debajo.',
+    'mo.sheet':'Vista de hoja de cálculo',
+    'mo.sheetSub':'Marca las partidas a medida que se pagan o cobran. Un recuadro verde o la marca &#8630; indica que el monto de esta semana se cambió respecto al plan recurrente; toca &#8630; para volver al plan. Las celdas de gastos en <span style="color:var(--warn); font-weight:600;">ámbar</span> están sin pagar: márcalas cuando las pagues.',
+    'bud.accounts':'Cuentas', 'bud.accountsSub':'Son los mismos saldos que ves en Inicio, Semanal y Mensual: si cambias uno, se actualiza en todas partes.',
+    'bud.incomeCats':'Categorías de ingresos', 'bud.addIncome':'+ Agregar categoría de ingresos',
+    'bud.expenseCats':'Categorías de gastos', 'bud.addExpense':'+ Agregar categoría de gastos',
+    'bud.help':'Categorías <b>recurrentes</b>: escribe el monto una vez aquí y se aplica automáticamente. Elige <b>Semanal</b>, <b>Cada 2 semanas</b> o <b>Mensual</b> (qué viernes del mes) junto al interruptor, y las semanas fuera del calendario planean $0, a menos que escribas algo en esa semana. Si sabes que solo una semana será diferente, cambia su casilla en Semanal o Mensual. <b>Desactiva "Rec"</b> para lo que cambia demasiado como para planearlo (ajustes de cuentas, etc.): esas partidas no tienen monto fijo, así que la casilla de aquí solo fija el monto de la semana actual. En los gastos, la casilla pequeña de <b>día de pago</b> (1 a 31) es solo un recordatorio: aparece junto al nombre en Semanal y Mensual.',
+    'bud.data':'Datos', 'bud.export':'Exportar copia de seguridad', 'bud.import':'Importar copia de seguridad', 'bud.reset':'Borrar todos los datos',
+    'sum.pageTitle':'Resumen del presupuesto', 'proj.pageTitle':'Proyectos futuros',
+    'proj.pageSub':'Ideas y proyectos que tienes en mente. Ponle a uno el estado En curso y una fecha, y aparecerá como gasto en Semanal, Mensual y tu proyección. Terminado lo cuenta como pagado.',
+    'proj.add':'+ Agregar proyecto',
+    'tab.home':'Inicio', 'tab.weekly':'Semanal', 'tab.monthly':'Mensual', 'tab.budget':'Presupuesto', 'tab.summary':'Resumen', 'tab.projects':'Proyectos',
+    'tab.startHere':'Empieza aquí',
+    'modal.debtNote':'Tarjetas de crédito y otras deudas: solo escribe lo que debes; se toma como negativo automáticamente.',
+    'common.cancel':'Cancelar', 'common.save':'Guardar',
+    /* ---- text built in code ---- */
+    'dash.lastUpdated':'Actualizado: {when}', 'dash.notUpdated':'Aún no actualizado',
+    'dash.monthSub':'Lo que te quedará cuando entre y salga todo lo pendiente de este mes.',
+    'dash.startToday':'Saldo inicial (hoy)', 'dash.incomeLeft':'Ingresos por cobrar',
+    'dash.expUnpaid':'Gastos sin pagar', 'dash.expPaid':'Gastos pagados', 'dash.afterBills':'Después de pagar todo',
+    'dash.monthNote':'Saldo inicial es el total de tus cuentas ahora mismo (hoy). Ingresos por cobrar son todos los ingresos de este mes que aún no marcaste, por su monto previsto. Gastos sin pagar son todos los gastos de este mes que aún no marcaste (en Semanal o Mensual), por su monto previsto. Gastos pagados son los gastos que ya marcaste, por lo que realmente pagaste (solo como referencia: ya está incluido en tu saldo inicial). Después de pagar todo = saldo inicial + ingresos por cobrar − gastos sin pagar: lo que te quedará cuando entre y salga todo lo pendiente de este mes.',
+    'dash.weekEnding':'Semana que termina el {date}', 'dash.estNet':'Neto estimado', 'dash.actNet':'Neto real (marcado)',
+    'dash.openWeek':'Abrir esta semana &rarr;',
+    'dash.weekNote':'Neto estimado = ingresos previstos − gastos previstos de esta semana, según el calendario de cada categoría (semanal, cada 2 semanas, mensual, trimestral, semestral). El neto real solo cuenta lo que ya marcaste; lo que no está marcado todavía no cuenta.',
+    'dash.projected':'proyectado', 'dash.current':'actual',
+    'dash.projNote':'Cada mes empieza con el saldo del mes anterior y le suma los ingresos previstos menos los gastos previstos de ese mes, siguiendo el calendario propio de cada categoría, no solo el plan de esta semana.',
+    'common.total':'Total', 'common.income':'Ingresos', 'common.expenses':'Gastos', 'common.projects':'Proyectos', 'common.category':'Categoría',
+    'common.rename':'Cambiar nombre', 'common.dblRename':'Doble clic para cambiar el nombre', 'common.noneYet':'Aún no hay ninguna.',
+    'var.noData':'Sin datos aún', 'var.onTarget':'Según lo previsto', 'var.ahead':'{amt} por encima', 'var.behind':'{amt} por debajo',
+    'wk.weekOf':'Semana del {from} al {to}', 'wk.noCats':'Aún no hay categorías: agrega algunas en Presupuesto.',
+    'wk.due':'Vence el {day}', 'wk.resetPlan':'Volver al plan recurrente',
+    'wk.projDone':'Terminado: se cuenta como pagado. Cámbialo en la pestaña Proyectos.',
+    'wk.projDue':'En curso: aún sin pagar. Cámbialo en la pestaña Proyectos.',
+    'wk.editInProjects':'Editar en Proyectos &rarr;',
+    'wk.ticked':'Marcados: {n} {what}', 'wk.unticked':'Desmarcados: {n} {what}',
+    'wk.incomeOne':'ingreso', 'wk.incomeMany':'ingresos', 'wk.expenseOne':'gasto', 'wk.expenseMany':'gastos',
+    'grid.unpaid':'Sin pagar: márcalo cuando lo pagues', 'grid.netTotal':'Total neto', 'grid.running':'Saldo acumulado',
+    'cal.weekTotal':'Total de la semana (sumado): {amt}', 'cal.hasUnpaid':'Tiene un gasto sin pagar', 'cal.alsoDue':'También vence hoy: ',
+    'acct.remove':'Eliminar cuenta', 'acct.debtTitle':'Cuenta de deuda: el saldo siempre se mantiene negativo (dinero que debes)', 'acct.debt':'Deuda',
+    'acct.add':'+ Agregar cuenta',
+    'acct.weekNote':'Estás anotando el saldo de la semana del {date}. Cuentas de deuda (tarjetas de crédito, etc.): solo escribe lo que debes; se toma como negativo automáticamente.',
+    'acct.new':'Nueva cuenta', 'acct.keepOne':'Debe quedar al menos una cuenta.',
+    'status.someday':'Algún día', 'status.planning':'Planificando', 'status.inprogress':'En curso', 'status.complete':'Terminado',
+    'sort.priority':'Prioridad', 'sort.added':'Fecha de creación', 'sort.title':'Título', 'sort.status':'Estado',
+    'sort.estimatedPrice':'Precio estimado', 'sort.actualPrice':'Precio real', 'sort.estimatedDate':'Fecha estimada',
+    'proj.sortLabel':'Ordenar: {label}', 'proj.sortBy':'Ordenar por', 'proj.asc':'Ascendente: haz clic para descendente', 'proj.desc':'Descendente: haz clic para ascendente',
+    'proj.sortDir':'Cambiar el orden', 'proj.manageTypes':'Administrar tipos',
+    'proj.noTypes':'Aún no hay tipos: escribe uno en el campo Tipo de cualquier proyecto para agregarlo.', 'proj.removeType':'Eliminar el tipo {name}',
+    'proj.filter':'Filtrar por estado', 'proj.allStatuses':'Todos los estados', 'proj.search':'Buscar títulos…',
+    'proj.dragAscOnly':'Arrastrar para reordenar solo funciona en orden ascendente por Prioridad.',
+    'proj.dragFiltered':'Arrastrar para reordenar y agregar con Tab están desactivados mientras haya un filtro.',
+    'proj.noMatch':'Ningún proyecto coincide con tu filtro.', 'proj.drag':'Arrastra para reordenar', 'proj.remove':'Eliminar proyecto',
+    'proj.type':'Tipo', 'proj.status':'Estado', 'proj.est':'Est.', 'proj.actual':'Real',
+    'proj.needsDate':'Agrega una fecha para que este proyecto aparezca en tu calendario', 'proj.date':'Fecha estimada', 'proj.new':'Nuevo proyecto',
+    'proj.typeInUseOne':'"{name}" está asignado a 1 proyecto. ¿Eliminarlo y borrar su Tipo?',
+    'proj.typeInUseMany':'"{name}" está asignado a {n} proyectos. ¿Eliminarlo y borrar su Tipo?',
+    'bud.whichFri':'Qué viernes', 'bud.startMonth':'Mes de inicio', 'bud.anchor':'Una semana en la que sabes que hay pago', 'bud.group':'Grupo',
+    'bud.recTitle':'Recurrente: se aplica automáticamente en cada período', 'bud.rec':'Rec', 'bud.day':'Día', 'bud.wkOf':'sem. del {date}',
+    'bud.newCat':'Nueva categoría',
+    'fri.1':'1.er vie', 'fri.2':'2.º vie', 'fri.3':'3.er vie', 'fri.4':'4.º vie', 'fri.last':'Último vie',
+    'freq.weekly':'Semanal', 'freq.biweekly':'Cada 2 semanas', 'freq.monthly':'Mensual', 'freq.quarterly':'Trimestral', 'freq.biannual':'Semestral', 'freq.yearly':'Anual',
+    'freq.monthlyOn':'Mensual ({which} vie)', 'freq.quarterlyOn':'Trimestral ({mon}, {which} vie)', 'freq.biannualOn':'Semestral ({mon}, {which} vie)', 'freq.yearlyOn':'Anual ({mon}, {which} vie)',
+    'freq.last':'último',
+    'toast.balances':'Saldos actualizados', 'toast.exported':'Copia de seguridad descargada', 'toast.imported':'Copia de seguridad importada', 'toast.reset':'Se borraron todos los datos',
+    'toast.recovered':'Recuperamos tus datos de la copia de seguridad',
+    'msg.badBackup':'Ese archivo no parece una copia de seguridad válida.',
+    'msg.resetConfirm':'Esto borrará todos los datos de este dispositivo. Si quieres conservarlos, exporta primero una copia de seguridad. ¿Continuar?',
+    'msg.corrupt':'No se pudieron leer tus datos guardados (puede que estén dañados). Guardamos una copia de respaldo: usa Presupuesto → Importar copia de seguridad para restaurarlos, o contacta a soporte. No se borró nada.',
+    'msg.incomplete':'Tus datos guardados parecían incompletos al abrir la app. Guardamos una copia de respaldo: usa Presupuesto → Importar copia de seguridad para restaurarlos, o contacta a soporte. No se borró nada.',
+    'msg.openFailed':'Algo salió mal al abrir tus datos guardados. Guardamos una copia de respaldo: usa Presupuesto → Importar copia de seguridad para restaurarlos, o contacta a soporte. No se borró nada.',
+    'sum.short':'Tu presupuesto prevé gastar {amt} más de lo que entra cada mes.',
+    'sum.verdict':'Gastas el {spend} de tus ingresos y ahorras el {save}.',
+    'sum.avgMonth':'Tu mes promedio',
+    'sum.avgSub':'Según los montos recurrentes de Presupuesto. Lo semanal, cada 2 semanas y lo menos frecuente se reparte por igual a lo largo del año.',
+    'sum.shortEach':'Te falta cada mes', 'sum.leftEach':'Te sobra cada mes', 'sum.aYear':'{amt} al año',
+    'sum.income':'Ingresos', 'sum.spending':'Gastos', 'sum.savings':'Ahorro', 'sum.leftOver':'Sobrante',
+    'sum.moneyIn':'Lo que entra', 'sum.whereGoes':'A dónde va', 'sum.byGroup':'Gastos por grupo', 'sum.aMonth':'al mes',
+    'sum.everythingElse':'Todo lo demás', 'sum.full':'Desglose completo', 'sum.fullSub':'Haz clic en un grupo para ver lo que incluye.',
+    'sum.group':'Grupo', 'sum.perMonth':'Al mes', 'sum.perYear':'Al año', 'sum.ofPay':'Del sueldo', 'sum.ofPayTitle':'Porcentaje de los ingresos',
+    'sum.accounts':'Cuentas', 'sum.accountsSub':'Tus saldos más recientes.', 'sum.have':'Tienes', 'sum.owe':'Debes',
+    'sum.empty':'Aún no hay nada que resumir', 'sum.emptySub':'Anota tus sueldos y tus cuentas por pagar en Presupuesto y aquí aparecerán tus gráficas.',
+    'sum.goBudget':'Ir a Presupuesto', 'sum.spendOn':'En qué gastas tu dinero', 'sum.spendOnSub':'Promedio mensual. El ahorro se cuenta aparte.',
+    'sum.biggest':'Gastos más grandes', 'sum.perMonthSub':'Promedio mensual.', 'sum.incomeFrom':'De dónde vienen tus ingresos',
+    'sum.noIncome':'Aún no anotaste ingresos.',
+    'proj.noneYet':'Aún no hay proyectos.', 'sum.noIncomeYet':'Aún no anotaste ingresos en Presupuesto.', 'sum.ofSpending':'{pct} de los gastos',
+    'sum.notIncluded':'<b>No incluido:</b> {names}. "Rec" está desactivado para estas partidas en Presupuesto, así que no tienen un monto fijo que resumir.',
+    'sum.noProjects':'<b>Los proyectos no se incluyen aquí.</b> Esta página muestra un mes típico. Los proyectos En curso o Terminados cuentan en Semanal, Mensual y tu proyección.',
+  },
+};
+function tr(key, vars){
+  let s = STRINGS[LANG][key];
+  if(s===undefined) s = STRINGS.en[key];
+  if(s===undefined) s = key;
+  if(vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k]!==undefined ? vars[k] : m));
+  return s;
+}
+
+// Names shown for things stored in English in the data (groups, starter
+// items). Stored values never change, so switching language is safe.
+const GROUP_LABELS_ES = { Housing:'Vivienda', Utilities:'Servicios', Transportation:'Transporte', Food:'Comida', Insurance:'Seguros',
+  Subscriptions:'Suscripciones', Childcare:'Cuidado infantil', Savings:'Ahorro', Personal:'Personal', Other:'Otros' };
+function groupLabel(g){ return LANG==='es' ? (GROUP_LABELS_ES[g] || g) : g; }
+// A brand-new setup in Spanish starts with Spanish names. Existing data keeps
+// whatever names the person typed.
+const STARTER_NAMES_ES = {
+  paycheck1:'Sueldo 1', paycheck2:'Sueldo 2', other_income:'Otros ingresos',
+  mortgage:'Hipoteca o renta', savings_transfer:'Ahorros', daycare:'Guardería', internet:'Internet', electric:'Electricidad',
+  water:'Agua', gas:'Gas del hogar', food:'Comida y supermercado', insurance:'Seguros', mobile:'Celular', streaming:'Streaming',
+  trash:'Basura', expenses_misc:'Dinero para gastos de la semana', oil:'Cambio de aceite', transportation:'Transporte', gas_vehicles:'Gasolina',
+};
+const STARTER_ACCOUNTS_ES = { checking:'Cuenta corriente', savings:'Ahorros', otherBank:'Otro banco', creditCard1:'Tarjeta de crédito 1', creditCard2:'Tarjeta de crédito 2', otherDebt:'Otra deuda' };
+const STARTER_PROJECT_TYPES_ES = ['Mejoras del hogar', 'Vacaciones', 'Vehículo', 'Propiedad en renta', 'Otro'];
+function localizeStarterState(s){
+  if(LANG!=='es') return s;
+  for(const kind of ['income','expense']) for(const c of s.categories[kind]) if(STARTER_NAMES_ES[c.id]) c.name = STARTER_NAMES_ES[c.id];
+  for(const a of s.accountDefs) if(STARTER_ACCOUNTS_ES[a.id]) a.name = STARTER_ACCOUNTS_ES[a.id];
+  s.projectTypes = STARTER_PROJECT_TYPES_ES.slice();
+  return s;
+}
+function monthName(i){
+  const n = new Date(2000, i, 1).toLocaleDateString(LOCALE, { month:'long' });
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+// "1st" in English; "1.º" / "1.er" in Spanish.
+function ordinalFor(n){
+  n = Number(n);
+  if(!n) return '';
+  if(LANG==='es') return n + ((n===1 || n===3) ? '.er' : '.º');
+  return ordinal(n);
+}
+// A day of the month for "Due ..." labels: "1st" / "día 1".
+function dueDayText(n){ return LANG==='es' ? ('día ' + n) : ordinal(n); }
+
+function applyStaticText(){
+  document.documentElement.lang = LANG;
+  const lb = document.getElementById('hdr-lang-btn');
+  if(lb){ lb.textContent = tr('lang.switch'); lb.title = tr('lang.switchTitle'); lb.setAttribute('aria-label', tr('lang.switchTitle')); }
+  if(LANG==='en') return;   // the page is already written in English
+  document.querySelectorAll('a[href="guide.html"]').forEach(a => a.setAttribute('href', 'guia.html'));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = tr(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', tr(el.dataset.i18nAria)); });
+}
+
 /* =========================================================================
    DATA MODEL
    ========================================================================= */
@@ -880,7 +1160,7 @@ function freshState(){
   const accountDefs = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
   const accounts = { updatedAt: null };
   for(const a of accountDefs) accounts[a.id] = 0;
-  return {
+  return localizeStarterState({
     version: 11,
     accounts,
     accountDefs,
@@ -889,7 +1169,7 @@ function freshState(){
     months: {},  // key: 'YYYY-MM' -> { start:{<accountId>:n, ...}, startCapturedAt }
     futureProjects: [],  // freeform "someday/maybe" list — { id, title, status, type, priority, estimatedPrice, actualPrice, estimatedDate }
     projectTypes: JSON.parse(JSON.stringify(DEFAULT_PROJECT_TYPES))
-  };
+  });
 }
 
 // MUST stay above `let state = loadState()`: loadState() -> ensureBaselineCategories()
@@ -937,10 +1217,10 @@ function loadState(){
     try{
       parsed = JSON.parse(raw);
     }catch(parseErr){
-      return recoverFromUnreadableState(raw, 'Your saved data could not be read (it may have been corrupted). A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.');
+      return recoverFromUnreadableState(raw, tr('msg.corrupt'));
     }
     if(!parsed.categories || !parsed.weeks || !parsed.months || !parsed.accounts){
-      return recoverFromUnreadableState(raw, 'Your saved data looked incomplete when the app opened. A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.');
+      return recoverFromUnreadableState(raw, tr('msg.incomplete'));
     }
     return ensureBaselineCategories(migrateState(parsed));
   }catch(e){
@@ -949,7 +1229,7 @@ function loadState(){
     // and say so, instead of quietly handing back a blank state that the
     // next save would then overwrite the real data with.
     console.error('Failed to load saved state.', e);
-    if(raw) return recoverFromUnreadableState(raw, 'Something went wrong while opening your saved data. A backup copy has been kept — use Budget → Import backup to restore, or contact support. Nothing has been erased.');
+    if(raw) return recoverFromUnreadableState(raw, tr('msg.openFailed'));
     return freshState();
   }
 }
@@ -1185,7 +1465,7 @@ function nearestFriday(date){
   return d;
 }
 
-const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTH_NAMES = LANG==='es' ? Array.from({ length:12 }, (_, i) => monthName(i)) : ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const money = (n) => {
   const v = Number(n)||0;
   const sign = v < 0 ? '-' : '';
@@ -1539,11 +1819,11 @@ function renderDashboard(){
   const total = currentAccountsTotal();
   document.getElementById('dash-balances').innerHTML = state.accountDefs.map(a => `
     <div class="bal-tile"><div class="lbl">${a.name}</div><div class="val num ${a.debt?'neg':''}">${money(Number(state.accounts[a.id])||0)}</div></div>
-  `).join('') + `<div class="bal-tile bal-tile-total"><div class="lbl">Total</div><div class="val num ${total<0?'neg':''}">${money(total)}</div></div>`;
+  `).join('') + `<div class="bal-tile bal-tile-total"><div class="lbl">${tr('common.total')}</div><div class="val num ${total<0?'neg':''}">${money(total)}</div></div>`;
   document.getElementById('hdr-total').textContent = money(total);
   document.getElementById('dash-updated').textContent = state.accounts.updatedAt
-    ? 'Last updated ' + new Date(state.accounts.updatedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
-    : 'Not yet updated';
+    ? tr('dash.lastUpdated', { when: new Date(state.accounts.updatedAt).toLocaleString(LOCALE,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) })
+    : tr('dash.notUpdated');
 
   // month card
   const mk = monthKeyOf(new Date());
@@ -1553,46 +1833,46 @@ function renderDashboard(){
   const estimatedEnd = acctTotal + incStatus.remaining - expStatus.unpaid;
   document.getElementById('dash-month-card').innerHTML = `
     <div class="row"><h3>${MONTH_NAMES[parseMonthKey(mk).month]}</h3></div>
-    <div class="faint" style="font-size:.72rem; margin-top:2px;">What you'll have left once everything still due this month comes in and goes out.</div>
-    <div class="row" style="margin-top:12px;"><span class="muted">Starting balance (today)</span><span class="num">${money(acctTotal)}</span></div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Income Left to Collect</span><span class="num pos">+${money(incStatus.remaining)}</span></div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Expenses Unpaid</span><span class="num neg">-${money(expStatus.unpaid)}</span></div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Expenses Paid</span><span class="num">${money(expStatus.paid)}</span></div>
-    <div class="row" style="margin-top:8px;"><span class="muted">After Bills Paid</span><span class="num ${estimatedEnd<0?'neg':''}">${money(estimatedEnd)}</span></div>
-    <div class="calc-note">Starting balance is your accounts total right now (today). Income Left to Collect is every income item this month you haven't checked off yet, at its planned amount. Expenses Unpaid is every expense this month you haven't checked off yet (Weekly/Monthly), at its planned amount. Expenses Paid is every expense you have checked off, at what you actually paid (shown for reference — it's already reflected in your starting balance). After Bills Paid = starting balance + income left to collect − expenses unpaid — what you'll be left with once everything still due this month comes in and goes out.</div>
+    <div class="faint" style="font-size:.72rem; margin-top:2px;">${tr('dash.monthSub')}</div>
+    <div class="row" style="margin-top:12px;"><span class="muted">${tr('dash.startToday')}</span><span class="num">${money(acctTotal)}</span></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">${tr('dash.incomeLeft')}</span><span class="num pos">+${money(incStatus.remaining)}</span></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">${tr('dash.expUnpaid')}</span><span class="num neg">-${money(expStatus.unpaid)}</span></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">${tr('dash.expPaid')}</span><span class="num">${money(expStatus.paid)}</span></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">${tr('dash.afterBills')}</span><span class="num ${estimatedEnd<0?'neg':''}">${money(estimatedEnd)}</span></div>
+    <div class="calc-note">${tr('dash.monthNote')}<!-- Income Left to Collect is every income item this month you haven't checked off yet, at its planned amount. Expenses Unpaid is every expense this month you haven't checked off yet (Weekly/Monthly), at its planned amount. Expenses Paid is every expense you have checked off, at what you actually paid (shown for reference — it's already reflected in your starting balance). After Bills Paid = starting balance + income left to collect − expenses unpaid — --></div>
   `;
 
   // week card
   const wk = currentWeekKeyForToday();
   const t = weekTotals(wk);
   document.getElementById('dash-week-card').innerHTML = `
-    <div class="row"><h3>Week ending ${formatDateShort(parseKey(wk))}</h3></div>
-    <div class="row" style="margin-top:10px;"><span class="muted">Estimated net</span><span class="num ${t.estNet>=0?'pos':'neg'}">${money(t.estNet)}</span></div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Actual net (checked)</span><span class="num ${t.actNet>=0?'pos':'neg'}">${money(t.actNet)}</span></div>
-    <button class="linkbtn" style="padding-left:0; margin-top:6px;" onclick="currentWeekKey='${wk}'; showTab('weekly');">Open this week &rarr;</button>
-    <div class="calc-note">Estimated net = planned income − planned expenses for this week, based on each category's schedule (weekly, biweekly, monthly, quarterly, bi-annual). Actual net only counts items you've checked off — unchecked items don't count yet.</div>
+    <div class="row"><h3>${tr('dash.weekEnding', { date: formatDateShort(parseKey(wk)) })}</h3></div>
+    <div class="row" style="margin-top:10px;"><span class="muted">${tr('dash.estNet')}</span><span class="num ${t.estNet>=0?'pos':'neg'}">${money(t.estNet)}</span></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">${tr('dash.actNet')}</span><span class="num ${t.actNet>=0?'pos':'neg'}">${money(t.actNet)}</span></div>
+    <button class="linkbtn" style="padding-left:0; margin-top:6px;" onclick="currentWeekKey='${wk}'; showTab('weekly');">${tr('dash.openWeek')}</button>
+    <div class="calc-note">${tr('dash.weekNote')}</div>
   `;
 
   // projections
   const proj = projectFutureMonths(6);
   document.getElementById('dash-projection').innerHTML = proj.map(p => `
     <div class="mini-item">
-      <div><div class="mtitle">${p.label}</div><div class="msub">${p.estimated ? 'projected' : 'current'}</div></div>
+      <div><div class="mtitle">${p.label}</div><div class="msub">${p.estimated ? tr('dash.projected') : tr('dash.current')}</div></div>
       <div class="num">${money(p.balance)}</div>
     </div>
-  `).join('') + `<div class="calc-note" style="margin-top:10px;">Each month starts from the previous month's balance and adds that month's planned income minus planned expenses — following each category's own schedule, not just this week's plan.</div>`;
+  `).join('') + `<div class="calc-note" style="margin-top:10px;">${tr('dash.projNote')}</div>`;
 }
 
 function currentWeekKeyForToday(){ return toKey(nearestFriday(new Date())); }
 
-function formatDateShort(d){ return d.toLocaleDateString(undefined,{month:'short', day:'numeric'}); }
+function formatDateShort(d){ return d.toLocaleDateString(LOCALE,{month:'short', day:'numeric'}); }
 
 function varianceBadgeHTML(variance){
-  if(variance===null) return `<span class="variance-badge neu">No data yet</span>`;
-  if(Math.abs(variance) < 0.005) return `<span class="variance-badge neu">On target</span>`;
+  if(variance===null) return `<span class="variance-badge neu">${tr('var.noData')}</span>`;
+  if(Math.abs(variance) < 0.005) return `<span class="variance-badge neu">${tr('var.onTarget')}</span>`;
   const cls = variance>0 ? 'pos':'neg';
   const label = variance>0 ? 'ahead' : 'behind';
-  return `<span class="variance-badge ${cls}">${money(Math.abs(variance))} ${label}</span>`;
+  return `<span class="variance-badge ${cls}">${tr(variance>0 ? 'var.ahead' : 'var.behind', { amt: money(Math.abs(variance)) })}</span>`;
 }
 
 /* =========================================================================
@@ -1600,13 +1880,15 @@ function varianceBadgeHTML(variance){
    ========================================================================= */
 function renderWeekly(){
   const d = parseKey(currentWeekKey);
-  document.getElementById('week-title').textContent = 'Week of ' + formatDateShort(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6)) + ' – ' + formatDateShort(d);
+  document.getElementById('week-title').textContent = tr('wk.weekOf', { from: formatDateShort(new Date(d.getFullYear(),d.getMonth(),d.getDate()-6)), to: formatDateShort(d) });
   document.getElementById('week-sub').textContent = MONTH_NAMES[d.getMonth()] + ' ' + d.getFullYear();
 
   const w = ensureWeek(currentWeekKey);
 
   document.getElementById('week-income').innerHTML = renderCatRows('income', currentWeekKey);
   document.getElementById('week-expense').innerHTML = renderCatRows('expense', currentWeekKey) + projectWeekRowsHTML(currentWeekKey);
+  updateWeekAllBox('income', currentWeekKey);
+  updateWeekAllBox('expense', currentWeekKey);
 
   const t = weekTotals(currentWeekKey);
   document.getElementById('wk-inc-est').textContent = money(t.estIncome);
@@ -1626,7 +1908,7 @@ function renderWeekly(){
 
 function renderCatRows(kind, weekKey){
   const cats = state.categories[kind];
-  if(cats.length===0) return `<div class="empty-hint">No categories yet — add some in Budget.</div>`;
+  if(cats.length===0) return `<div class="empty-hint">${tr('wk.noCats')}</div>`;
   if(kind!=='expense') return cats.map(c => weeklyCatRowHtml(kind, c, weekKey)).join('');
 
   const byGroup = {};
@@ -1635,7 +1917,7 @@ function renderCatRows(kind, weekKey){
     (byGroup[g] = byGroup[g] || []).push(c);
   }
   return EXPENSE_GROUPS.filter(g => byGroup[g]).map(g => `
-    <div class="wk-group-header">${g}</div>
+    <div class="wk-group-header">${groupLabel(g)}</div>
     ${byGroup[g].map(c => weeklyCatRowHtml(kind, c, weekKey)).join('')}
   `).join('');
 }
@@ -1646,14 +1928,14 @@ function weeklyCatRowHtml(kind, c, weekKey){
   const est = effectiveEstimate(kind, c.id, e, weekKey);
   const showBadge = c.recurring!==false && isOverridden(e);
   const offSchedule = c.recurring!==false && !isOverridden(e) && !categoryAppliesToWeek(c, weekKey);
-  const dueBadge = c.dueDay ? `<span class="due-badge">Due ${ordinal(c.dueDay)}</span>` : '';
+  const dueBadge = c.dueDay ? `<span class="due-badge">${tr('wk.due', { day: dueDayText(c.dueDay) })}</span>` : '';
   const freqBadge = (c.recurring!==false && (c.frequency||'monthly')!=='monthly') ? `<span class="due-badge">${frequencyLabel(c)}</span>` : '';
   return `
     <div class="cat-row">
       <input type="checkbox" ${e.checked?'checked':''} onchange="onCheckChange('${weekKey}','${kind}','${c.id}', this.checked)">
       <div class="cname">${escapeHTML(c.name)}${dueBadge}${freqBadge}</div>
       <div class="plan-wrap${showBadge?' is-override':''}${offSchedule?' is-off-schedule':''}">
-        ${showBadge ? `<button class="ov-reset" title="Reset to recurring plan" onclick="onFieldChange('${weekKey}','${kind}','${c.id}','override','')">&#8630;</button>` : ''}
+        ${showBadge ? `<button class="ov-reset" title="${tr('wk.resetPlan')}" onclick="onFieldChange('${weekKey}','${kind}','${c.id}','override','')">&#8630;</button>` : ''}
         <span class="dollar-field"><input type="number" step="1" inputmode="numeric" value="${est}" onclick="this.select()" onchange="onFieldChange('${weekKey}','${kind}','${c.id}','override', this.value)"></span>
       </div>
       <span class="dollar-field"><input type="number" step="1" inputmode="numeric" value="${e.actual!==null?e.actual:''}" placeholder="${est}" onchange="onFieldChange('${weekKey}','${kind}','${c.id}','actual', this.value)"></span>
@@ -1665,20 +1947,20 @@ function weeklyCatRowHtml(kind, c, weekKey){
 function projectWeekRowsHTML(weekKey){
   const list = projectsForWeek(weekKey);
   if(!list.length) return '';
-  return `<div class="wk-group-header">Projects</div>` + list.map(p => {
+  return `<div class="wk-group-header">${tr('common.projects')}</div>` + list.map(p => {
     const amt = money(projectAmount(p));
     const done = p.status==='complete';
     return `
-    <div class="cat-row cat-row-project" title="${done?'Complete — counted as paid':'In Progress — not paid yet'}. Change it in the Projects tab.">
-      <input type="checkbox" ${done?'checked':''} disabled aria-label="${done?'Complete':'In Progress'}">
+    <div class="cat-row cat-row-project" title="${tr(done ? 'wk.projDone' : 'wk.projDue')}">
+      <input type="checkbox" ${done?'checked':''} disabled aria-label="${tr(done ? 'status.complete' : 'status.inprogress')}">
       <div class="cname">${escapeHTML(p.title)}<span class="due-badge">${formatDateShort(parseKey(p.estimatedDate))}</span></div>
       <span class="num">${amt}</span>
       <span class="num">${done?amt:''}</span>
     </div>`;
-  }).join('') + `<button class="linkbtn" onclick="showTab('projects')">Edit in Projects &rarr;</button>`;
+  }).join('') + `<button class="linkbtn" onclick="showTab('projects')">${tr('wk.editInProjects')}</button>`;
 }
 
-function onCheckChange(weekKey, kind, id, checked){
+function setItemChecked(weekKey, kind, id, checked){
   const w = ensureWeek(weekKey);
   const e = w[kind][id];
   e.checked = checked;
@@ -1687,8 +1969,41 @@ function onCheckChange(weekKey, kind, id, checked){
   if(checked && (e.actual===null || e.actual==='')){
     e.actual = effectiveEstimate(kind, id, e, weekKey);
   }
+}
+function onCheckChange(weekKey, kind, id, checked){
+  setItemChecked(weekKey, kind, id, checked);
   saveState();
   deferRenderAll();
+}
+
+// "Tick all" in a Weekly list acts on everything with a plan this week.
+// Items not scheduled this week (a faded $0) are left alone, so they don't
+// get a $0 locked in. Projects aren't included: they're changed in Projects.
+function weekScheduledItems(weekKey, kind){
+  const w = ensureWeek(weekKey);
+  return state.categories[kind].filter(c => effectiveEstimate(kind, c.id, w[kind][c.id], weekKey) !== 0);
+}
+function setWeekAllChecked(kind, checked, weekKey){
+  weekKey = weekKey || currentWeekKey;
+  const items = weekScheduledItems(weekKey, kind);
+  if(!items.length) return;
+  for(const c of items) setItemChecked(weekKey, kind, c.id, checked);
+  saveState();
+  deferRenderAll();
+  const what = tr((kind==='income' ? 'wk.income' : 'wk.expense') + (items.length===1 ? 'One' : 'Many'));
+  showToast(tr(checked ? 'wk.ticked' : 'wk.unticked', { n: items.length, what }));
+}
+// The header box shows ticked when everything scheduled is ticked, a dash
+// when only some are, and is greyed out when nothing is scheduled.
+function updateWeekAllBox(kind, weekKey){
+  const box = document.getElementById('wk-all-' + kind);
+  if(!box) return;
+  const w = ensureWeek(weekKey);
+  const items = weekScheduledItems(weekKey, kind);
+  const done = items.filter(c => w[kind][c.id].checked).length;
+  box.disabled = items.length === 0;
+  box.checked = items.length > 0 && done === items.length;
+  box.indeterminate = done > 0 && done < items.length;
 }
 function onFieldChange(weekKey, kind, id, field, value){
   const w = ensureWeek(weekKey);
@@ -1762,9 +2077,9 @@ function renderMonthly(){
     return cls;
   };
 
-  let html = '<thead><tr><th>Category</th>';
+  let html = `<thead><tr><th>${tr('common.category')}</th>`;
   keys.forEach(k=> html += `<th class="${colClasses(k).join(' ')}" data-week="${k}">${formatDateShort(parseKey(k))}</th>`);
-  html += `<th class="total-col">Total</th></tr></thead><tbody>`;
+  html += `<th class="total-col">${tr('common.total')}</th></tr></thead><tbody>`;
 
   const catCell = (k, kind, c) => {
     const w = ensureWeek(k);
@@ -1778,8 +2093,8 @@ function renderMonthly(){
     if(offSchedule) cls.push('is-off-schedule');
     if(isUnpaid) cls.push('is-unpaid');
     if(e.checked) cls.push(kind==='income' ? 'g-checked-inc' : 'g-checked-exp');
-    return `<td class="${cls.join(' ')}" data-week="${k}" ${isUnpaid?'title="Unpaid — check it off once paid"':''}>
-      ${showBadge ? `<button class="ov-reset" title="Reset to recurring plan" onclick="event.stopPropagation(); onFieldChange('${k}','${kind}','${c.id}','override','')">&#8630;</button>` : ''}
+    return `<td class="${cls.join(' ')}" data-week="${k}" ${isUnpaid?`title="${tr('grid.unpaid')}"`:''}>
+      ${showBadge ? `<button class="ov-reset" title="${tr('wk.resetPlan')}" onclick="event.stopPropagation(); onFieldChange('${k}','${kind}','${c.id}','override','')">&#8630;</button>` : ''}
       <div class="gwrap">
         <input type="checkbox" ${e.checked?'checked':''} onchange="onCheckChange('${k}','${kind}','${c.id}', this.checked)">
         <span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" value="${est}" onclick="this.select()" onchange="onFieldChange('${k}','${kind}','${c.id}','override', this.value)"></span>
@@ -1787,9 +2102,9 @@ function renderMonthly(){
     </td>`;
   };
 
-  html += `<tr class="grp"><td colspan="${keys.length+2}">Income</td></tr>`;
+  html += `<tr class="grp"><td colspan="${keys.length+2}">${tr('common.income')}</td></tr>`;
   for(const c of state.categories.income){
-    const dueInline = c.dueDay ? ` <span class="due-badge-inline">(${ordinal(c.dueDay)})</span>` : '';
+    const dueInline = c.dueDay ? ` <span class="due-badge-inline">(${dueDayText(c.dueDay)})</span>` : '';
     const freqInline = (c.recurring!==false && (c.frequency||'monthly')!=='monthly') ? ` <span class="due-badge-inline">(${frequencyLabel(c)})</span>` : '';
     html += `<tr><td>${escapeHTML(c.name)}${dueInline}${freqInline}</td>`;
     let rowTotal = 0;
@@ -1803,16 +2118,16 @@ function renderMonthly(){
     html += `<td class="total-col">${money(rowTotal)}</td></tr>`;
   }
 
-  html += `<tr class="grp"><td colspan="${keys.length+2}">Expenses</td></tr>`;
+  html += `<tr class="grp"><td colspan="${keys.length+2}">${tr('common.expenses')}</td></tr>`;
   const expByGroup = {};
   for(const c of state.categories.expense){
     const g = expenseGroupOf(c);
     (expByGroup[g] = expByGroup[g] || []).push(c);
   }
   for(const g of EXPENSE_GROUPS.filter(g => expByGroup[g])){
-    html += `<tr class="grp-sub"><td colspan="${keys.length+2}">${g}</td></tr>`;
+    html += `<tr class="grp-sub"><td colspan="${keys.length+2}">${groupLabel(g)}</td></tr>`;
     for(const c of expByGroup[g]){
-      const dueInline = c.dueDay ? ` <span class="due-badge-inline">(${ordinal(c.dueDay)})</span>` : '';
+      const dueInline = c.dueDay ? ` <span class="due-badge-inline">(${dueDayText(c.dueDay)})</span>` : '';
       const freqInline = (c.recurring!==false && (c.frequency||'monthly')!=='monthly') ? ` <span class="due-badge-inline">(${frequencyLabel(c)})</span>` : '';
       html += `<tr><td>${escapeHTML(c.name)}${dueInline}${freqInline}</td>`;
       let rowTotal = 0;
@@ -1829,7 +2144,7 @@ function renderMonthly(){
 
   const monthProjects = (state.futureProjects||[]).filter(p => keys.some(k => projectsForWeek(k).includes(p)));
   if(monthProjects.length){
-    html += `<tr class="grp-sub"><td colspan="${keys.length+2}">Projects</td></tr>`;
+    html += `<tr class="grp-sub"><td colspan="${keys.length+2}">${tr('common.projects')}</td></tr>`;
     for(const p of monthProjects){
       const done = p.status==='complete';
       html += `<tr><td>${escapeHTML(p.title)} <span class="due-badge-inline">(${formatDateShort(parseKey(p.estimatedDate))})</span></td>`;
@@ -1840,13 +2155,13 @@ function renderMonthly(){
         const amt = projectAmount(p);
         rowTotal += amt;
         if(done) cls.push('g-checked-exp'); else if(amt!==0) cls.push('is-unpaid');
-        html += `<td class="${cls.join(' ')}" data-week="${k}" title="${done?'Complete — counted as paid':'In Progress — not paid yet'}. Change it in the Projects tab.">${money(amt)}</td>`;
+        html += `<td class="${cls.join(' ')}" data-week="${k}" title="${tr(done ? 'wk.projDone' : 'wk.projDue')}">${money(amt)}</td>`;
       }
       html += `<td class="total-col">${money(rowTotal)}</td></tr>`;
     }
   }
 
-  html += `<tr class="row-total"><td>Net Total</td>`;
+  html += `<tr class="row-total"><td>${tr('grid.netTotal')}</td>`;
   let monthNetRunning = 0;
   for(const k of keys){
     const t = weekTotals(k);
@@ -1855,7 +2170,7 @@ function renderMonthly(){
   }
   html += `<td class="total-col">${money(monthNetRunning)}</td></tr>`;
 
-  html += `<tr class="row-balance"><td>Running Balance</td>`;
+  html += `<tr class="row-balance"><td>${tr('grid.running')}</td>`;
   let running = s.startTotal;
   for(const k of keys){
     const t = weekTotals(k);
@@ -1916,7 +2231,7 @@ function renderCalendarStrip(year, month){
     // to see it all added up" view. The cell itself never sums anything for
     // a plain day; only the Friday total is a real sum.
     const dueTitle = dueItems.map(i => `${escapeHTML(i.name)} ${money(i.kind==='income'?i.amount:-i.amount)}`).join(', ')
-      + (hasDue ? ` — Total ${money(dueNet)}` : '');
+      + (hasDue ? ` — ${tr('common.total')} ${money(dueNet)}` : '');
     if(date.getDay()===5){
       const t = weekTotals(key);
       const unpaid = weekHasUnpaidExpense(key);
@@ -1925,9 +2240,9 @@ function renderCalendarStrip(year, month){
       if(key===focusedWeekKey) cls.push('cal-selected');
       if(unpaid) cls.push('has-unpaid');
       if(hasDue) cls.push('has-due-marker');
-      const titleParts = [`Week total (added up): ${money(t.estNet)}`];
-      if(unpaid) titleParts.push('Has an unpaid expense');
-      if(hasDue) titleParts.push('Also due today: '+dueTitle);
+      const titleParts = [tr('cal.weekTotal', { amt: money(t.estNet) })];
+      if(unpaid) titleParts.push(tr('cal.hasUnpaid'));
+      if(hasDue) titleParts.push(tr('cal.alsoDue')+dueTitle);
       html += `<div class="${cls.join(' ')}" onclick="focusWeek('${key}')" title="${titleParts.join(' — ')}">
         <div class="dnum">${d}</div>
         <div class="damt damt-total">&Sigma;${money(t.estNet)}</div>
@@ -1964,30 +2279,30 @@ function renderBudgetAccounts(){
     <div class="budget-cat">
       <div class="budget-cat-top">
         ${renderAccountTitleField(a.id, a.name)}
-        <button class="del-btn" tabindex="-1" onclick="removeAccount('${a.id}')" aria-label="Remove account">&times;</button>
+        <button class="del-btn" tabindex="-1" onclick="removeAccount('${a.id}')" aria-label="${tr('acct.remove')}">&times;</button>
       </div>
       <div class="budget-cat-controls">
-        <label class="bc-toggle" title="Debt account — balance is always kept negative (money owed)">
+        <label class="bc-toggle" title="${tr('acct.debtTitle')}">
           <input type="checkbox" data-field-key="debt:${a.id}" ${a.debt?'checked':''} onchange="toggleAccountDebt('${a.id}', this.checked)">
-          Debt
+          ${tr('acct.debt')}
         </label>
         <span class="dollar-field"><input type="number" step="1" inputmode="numeric" data-field-key="acct:${a.id}" value="${w[a.id]!==null?w[a.id]:''}" placeholder="—" onclick="this.select()" onchange="onGridBalance('${wk}','${a.id}', this.value)"></span>
       </div>
     </div>
-  `).join('') + `<button class="add-btn" onclick="addAccount()">+ Add account</button>
-    <div class="faint" style="font-size:.7rem; margin-top:10px;">Setting the balance for the week of ${formatDateShort(parseKey(wk))}. Debt accounts (credit cards, etc.): just enter what you owe — it's automatically treated as negative.</div>`;
+  `).join('') + `<button class="add-btn" onclick="addAccount()">${tr('acct.add')}</button>
+    <div class="faint" style="font-size:.7rem; margin-top:10px;">${tr('acct.weekNote', { date: formatDateShort(parseKey(wk)) })}</div>`;
   document.getElementById('budget-accounts').innerHTML = html;
 }
 
 function addAccount(){
   const id = 'acct_' + Date.now();
-  state.accountDefs.push({ id, name:'New account', debt:false });
+  state.accountDefs.push({ id, name:tr('acct.new'), debt:false });
   if(state.accounts[id]===undefined) state.accounts[id] = 0;
   saveState();
   renderBudget();
 }
 function removeAccount(id){
-  if(state.accountDefs.length <= 1){ showToast('Keep at least one account.'); return; }
+  if(state.accountDefs.length <= 1){ showToast(tr('acct.keepOne')); return; }
   state.accountDefs = state.accountDefs.filter(a=>a.id!==id);
   saveState();
   renderBudget();
@@ -2021,9 +2336,9 @@ function renderAccountTitleField(id, name){
   if(unlockedAccountTitles.has(id)){
     return `<input type="text" class="title-input" data-title-input="acct:${id}" data-field-key="accttitle:${id}" value="${escapeHTML(name)}" onblur="lockAccountTitle('${id}', this.value)" onkeydown="if(event.key==='Enter') this.blur()">`;
   }
-  return `<span class="title-locked" ondblclick="unlockAccountTitle('${id}')" title="Double-click to rename">
+  return `<span class="title-locked" ondblclick="unlockAccountTitle('${id}')" title="${tr('common.dblRename')}">
     <span class="title-locked-text">${escapeHTML(name)}</span>
-    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockAccountTitle('${id}')" aria-label="Rename">&#9998;</button>
+    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockAccountTitle('${id}')" aria-label="${tr('common.rename')}">&#9998;</button>
   </span>`;
 }
 function unlockAccountTitle(id){
@@ -2052,7 +2367,7 @@ const PROJECT_STATUSES = [
 ];
 function projectStatusLabel(id){
   const s = PROJECT_STATUSES.find(s=>s.id===id);
-  return s ? s.label : PROJECT_STATUSES[0].label;
+  return tr('status.' + (s ? s.id : PROJECT_STATUSES[0].id));
 }
 
 const PROJECT_SORT_FIELDS = [
@@ -2128,28 +2443,28 @@ function setProjectFilterSearch(value){ projectFilterSearch = value; deferRender
 function renderProjectToolbar(){
   const html = `
     <div class="project-toolbar-row">
-      <select class="bc-sel" onchange="setProjectSort(this.value)" title="Sort by">
-        ${PROJECT_SORT_FIELDS.map(f=>`<option value="${f.id}" ${projectSortField===f.id?'selected':''}>Sort: ${f.label}</option>`).join('')}
+      <select class="bc-sel" onchange="setProjectSort(this.value)" title="${tr('proj.sortBy')}">
+        ${PROJECT_SORT_FIELDS.map(f=>`<option value="${f.id}" ${projectSortField===f.id?'selected':''}>${tr('proj.sortLabel', { label: tr('sort.'+f.id) })}</option>`).join('')}
       </select>
-      <button type="button" class="sort-dir-btn" onclick="toggleProjectSortDir()" title="${projectSortDir==='asc'?'Ascending — click for descending':'Descending — click for ascending'}" aria-label="Toggle sort direction">${projectSortDir==='asc'?'&uarr;':'&darr;'}</button>
-      <button type="button" class="types-btn${projectTypesOpen?' open':''}" onclick="toggleProjectTypesPanel()" aria-expanded="${projectTypesOpen}">Manage types</button>
+      <button type="button" class="sort-dir-btn" onclick="toggleProjectSortDir()" title="${projectSortDir==='asc'?tr('proj.asc'):tr('proj.desc')}" aria-label="${tr('proj.sortDir')}">${projectSortDir==='asc'?'&uarr;':'&darr;'}</button>
+      <button type="button" class="types-btn${projectTypesOpen?' open':''}" onclick="toggleProjectTypesPanel()" aria-expanded="${projectTypesOpen}">${tr('proj.manageTypes')}</button>
     </div>
     ${projectTypesOpen ? `<div class="types-panel">
-      ${state.projectTypes.length===0 ? `<span class="faint" style="font-size:.72rem;">No types yet — type one into any project's Type field to add it.</span>` :
+      ${state.projectTypes.length===0 ? `<span class="faint" style="font-size:.72rem;">${tr('proj.noTypes')}</span>` :
         state.projectTypes.map(t=>{
           const used = state.futureProjects.filter(p=>p.type===t).length;
-          return `<span class="type-chip">${escapeHTML(t)}${used?`<span class="type-chip-count">${used}</span>`:''}<button type="button" class="type-chip-del" data-type="${escapeHTML(t)}" onclick="removeProjectType(this.dataset.type)" aria-label="Remove type ${escapeHTML(t)}">&times;</button></span>`;
+          return `<span class="type-chip">${escapeHTML(t)}${used?`<span class="type-chip-count">${used}</span>`:''}<button type="button" class="type-chip-del" data-type="${escapeHTML(t)}" onclick="removeProjectType(this.dataset.type)" aria-label="${tr('proj.removeType', { name: escapeHTML(t) })}">&times;</button></span>`;
         }).join('')}
     </div>` : ''}
     <div class="project-toolbar-row">
-      <select class="bc-sel" onchange="setProjectFilterStatus(this.value)" title="Filter by status">
-        <option value="all" ${projectFilterStatus==='all'?'selected':''}>All statuses</option>
-        ${PROJECT_STATUSES.map(s=>`<option value="${s.id}" ${projectFilterStatus===s.id?'selected':''}>${s.label}</option>`).join('')}
+      <select class="bc-sel" onchange="setProjectFilterStatus(this.value)" title="${tr('proj.filter')}">
+        <option value="all" ${projectFilterStatus==='all'?'selected':''}>${tr('proj.allStatuses')}</option>
+        ${PROJECT_STATUSES.map(s=>`<option value="${s.id}" ${projectFilterStatus===s.id?'selected':''}>${tr('status.'+s.id)}</option>`).join('')}
       </select>
-      <input type="text" class="project-search" data-field-key="projsearch" placeholder="Search titles…" value="${escapeHTML(projectFilterSearch)}" oninput="setProjectFilterSearch(this.value)">
+      <input type="text" class="project-search" data-field-key="projsearch" placeholder="${tr('proj.search')}" value="${escapeHTML(projectFilterSearch)}" oninput="setProjectFilterSearch(this.value)">
     </div>
-    ${projectSortField==='priority' && projectSortDir!=='asc' ? `<div class="faint" style="font-size:.68rem; margin-top:2px;">Drag to reorder only works sorted ascending by Priority.</div>` : ''}
-    ${(projectFilterStatus!=='all' || projectFilterSearch.trim()) ? `<div class="faint" style="font-size:.68rem; margin-top:2px;">Drag to reorder and auto-add-on-Tab are off while a filter is active.</div>` : ''}
+    ${projectSortField==='priority' && projectSortDir!=='asc' ? `<div class="faint" style="font-size:.68rem; margin-top:2px;">${tr('proj.dragAscOnly')}</div>` : ''}
+    ${(projectFilterStatus!=='all' || projectFilterSearch.trim()) ? `<div class="faint" style="font-size:.68rem; margin-top:2px;">${tr('proj.dragFiltered')}</div>` : ''}
     <datalist id="project-types-datalist">
       ${state.projectTypes.map(t=>`<option value="${escapeHTML(t)}"></option>`).join('')}
     </datalist>
@@ -2161,7 +2476,7 @@ function renderProjects(){
   renderProjectToolbar();
   const all = state.futureProjects;
   const list = sortProjects(filterProjects(all));
-  const emptyMsg = all.length===0 ? 'None yet.' : 'No projects match your filter.';
+  const emptyMsg = all.length===0 ? tr('proj.noneYet') : tr('proj.noMatch');
   const dragOn = projectDragEnabled();
   const showPriorityBadge = projectSortField==='priority';
   const html = (list.length===0 ? `<div class="empty-hint">${emptyMsg}</div>` : list.map((p,idx) => {
@@ -2169,19 +2484,19 @@ function renderProjects(){
     return `
     <div class="budget-cat" data-status="${p.status||'someday'}" data-project-id="${p.id}">
       <div class="budget-cat-top">
-        ${dragOn ? `<span class="drag-handle" tabindex="-1" onpointerdown="startProjectDrag(event,'${p.id}')" onpointermove="onProjectDragMove(event)" onpointerup="endProjectDrag(event)" onpointercancel="endProjectDrag(event)" title="Drag to reorder" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="8" cy="6" r="1.6"/><circle cx="8" cy="12" r="1.6"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="6" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="16" cy="18" r="1.6"/></svg></span>` : ''}
+        ${dragOn ? `<span class="drag-handle" tabindex="-1" onpointerdown="startProjectDrag(event,'${p.id}')" onpointermove="onProjectDragMove(event)" onpointerup="endProjectDrag(event)" onpointercancel="endProjectDrag(event)" title="${tr('proj.drag')}" aria-label="${tr('proj.drag')}"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="8" cy="6" r="1.6"/><circle cx="8" cy="12" r="1.6"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="6" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="16" cy="18" r="1.6"/></svg></span>` : ''}
         ${showPriorityBadge ? `<span class="priority-badge">#${idx+1}</span>` : ''}
         ${renderProjectTitleField(p.id, p.title)}
-        <button class="del-btn" tabindex="-1" onclick="removeFutureProject('${p.id}')" aria-label="Remove project">&times;</button>
+        <button class="del-btn" tabindex="-1" onclick="removeFutureProject('${p.id}')" aria-label="${tr('proj.remove')}">&times;</button>
       </div>
       <div class="budget-cat-controls">
-        <span class="proj-field proj-field-type"><span class="proj-field-label">Type</span><input type="text" class="project-type-input" list="project-types-datalist" data-field-key="projtype:${p.id}" value="${escapeHTML(p.type||'')}" placeholder="Type" onchange="setFutureProjectType('${p.id}', this.value)"></span>
-        <select class="bc-sel" data-field-key="projstatus:${p.id}" onchange="setFutureProjectStatus('${p.id}', this.value)" title="Status">
-          ${PROJECT_STATUSES.map(s=>`<option value="${s.id}" ${(p.status||'someday')===s.id?'selected':''}>${s.label}</option>`).join('')}
+        <span class="proj-field proj-field-type"><span class="proj-field-label">${tr('proj.type')}</span><input type="text" class="project-type-input" list="project-types-datalist" data-field-key="projtype:${p.id}" value="${escapeHTML(p.type||'')}" placeholder="${tr('proj.type')}" onchange="setFutureProjectType('${p.id}', this.value)"></span>
+        <select class="bc-sel" data-field-key="projstatus:${p.id}" onchange="setFutureProjectStatus('${p.id}', this.value)" title="${tr('proj.status')}">
+          ${PROJECT_STATUSES.map(s=>`<option value="${s.id}" ${(p.status||'someday')===s.id?'selected':''}>${tr('status.'+s.id)}</option>`).join('')}
         </select>
-        <span class="proj-field proj-field-money"><span class="proj-field-label">Est.</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projest:${p.id}" value="${p.estimatedPrice!==null&&p.estimatedPrice!==undefined?p.estimatedPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectEstimatedPrice('${p.id}', this.value)"></span></span>
-        <span class="proj-field proj-field-money"><span class="proj-field-label">Actual</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projact:${p.id}" value="${p.actualPrice!==null&&p.actualPrice!==undefined?p.actualPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectActualPrice('${p.id}', this.value)"></span></span>
-        <input type="date" class="bc-date" data-field-key="projdate:${p.id}" value="${p.estimatedDate||''}" onchange="setFutureProjectDate('${p.id}', this.value)" ${(p.status==='inprogress'||p.status==='complete') ? `required title="Add a date to put this project on your calendar"` : `title="Estimated date"`} ${isLastRow ? `onkeydown="handleProjectLastFieldTab(event,'${p.id}')"` : ''}>
+        <span class="proj-field proj-field-money"><span class="proj-field-label">${tr('proj.est')}</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projest:${p.id}" value="${p.estimatedPrice!==null&&p.estimatedPrice!==undefined?p.estimatedPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectEstimatedPrice('${p.id}', this.value)"></span></span>
+        <span class="proj-field proj-field-money"><span class="proj-field-label">${tr('proj.actual')}</span><span class="dollar-field tight"><input type="number" step="1" inputmode="numeric" data-field-key="projact:${p.id}" value="${p.actualPrice!==null&&p.actualPrice!==undefined?p.actualPrice:''}" placeholder="0" onclick="this.select()" onchange="setFutureProjectActualPrice('${p.id}', this.value)"></span></span>
+        <input type="date" class="bc-date" data-field-key="projdate:${p.id}" value="${p.estimatedDate||''}" onchange="setFutureProjectDate('${p.id}', this.value)" ${(p.status==='inprogress'||p.status==='complete') ? `required title="${tr('proj.needsDate')}"` : `title="${tr('proj.date')}"`} ${isLastRow ? `onkeydown="handleProjectLastFieldTab(event,'${p.id}')"` : ''}>
       </div>
     </div>
   `;
@@ -2199,7 +2514,7 @@ function addFutureProject(){
   const id = 'proj_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
   const order = state.futureProjects.reduce((max,p)=>Math.max(max, p.order||0), 0) + 1;
   const priority = state.futureProjects.reduce((max,p)=>Math.max(max, p.priority||0), -1) + 1;
-  state.futureProjects.push({ id, title:'New project', status:'someday', type:null, estimatedPrice:null, actualPrice:null, estimatedDate:null, order, priority });
+  state.futureProjects.push({ id, title:tr('proj.new'), status:'someday', type:null, estimatedPrice:null, actualPrice:null, estimatedDate:null, order, priority });
   saveState();
   renderProjects();
   unlockProjectTitle(id);
@@ -2218,7 +2533,7 @@ function setFutureProjectStatus(id, status){
   if(!p) return;
   p.status = PROJECT_STATUSES.some(s=>s.id===status) ? status : 'someday';
   saveState();
-  if(p.status==='inprogress' && !p.estimatedDate) showToast('Add a date to put this project on your calendar');
+  if(p.status==='inprogress' && !p.estimatedDate) showToast(tr('proj.needsDate'));
   deferRenderAll();
 }
 function setFutureProjectEstimatedPrice(id, val){
@@ -2253,7 +2568,7 @@ function toggleProjectTypesPanel(){ projectTypesOpen = !projectTypesOpen; deferR
 function removeProjectType(name){
   if(!state.projectTypes.includes(name)) return;
   const users = state.futureProjects.filter(p=>p.type===name);
-  if(users.length && !confirm(`"${name}" is set on ${users.length} project${users.length===1?'':'s'}. Remove it and clear their Type?`)) return;
+  if(users.length && !confirm(tr(users.length===1 ? 'proj.typeInUseOne' : 'proj.typeInUseMany', { name, n: users.length }))) return;
   state.projectTypes = state.projectTypes.filter(t=>t!==name);
   users.forEach(p=>{ p.type = null; });
   saveState();
@@ -2340,9 +2655,9 @@ function renderProjectTitleField(id, name){
   if(unlockedProjectTitles.has(id)){
     return `<input type="text" class="title-input" data-title-input="proj:${id}" data-field-key="projtitle:${id}" value="${escapeHTML(name)}" onblur="lockProjectTitle('${id}', this.value)" onkeydown="if(event.key==='Enter') this.blur()">`;
   }
-  return `<span class="title-locked" ondblclick="unlockProjectTitle('${id}')" title="Double-click to rename">
+  return `<span class="title-locked" ondblclick="unlockProjectTitle('${id}')" title="${tr('common.dblRename')}">
     <span class="title-locked-text">${escapeHTML(name)}</span>
-    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockProjectTitle('${id}')" aria-label="Rename">&#9998;</button>
+    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockProjectTitle('${id}')" aria-label="${tr('common.rename')}">&#9998;</button>
   </span>`;
 }
 function unlockProjectTitle(id){
@@ -2362,7 +2677,7 @@ function lockProjectTitle(id, value){
 
 function renderBudgetRows(kind){
   const cats = state.categories[kind];
-  if(cats.length===0) return `<div class="empty-hint">None yet.</div>`;
+  if(cats.length===0) return `<div class="empty-hint">${tr('common.noneYet')}</div>`;
   if(kind!=='expense') return cats.map(c => budgetCatRowHtml(kind, c)).join('');
 
   // Expenses are clustered under group headers, in EXPENSE_GROUPS order;
@@ -2373,7 +2688,7 @@ function renderBudgetRows(kind){
     (byGroup[g] = byGroup[g] || []).push(c);
   }
   return EXPENSE_GROUPS.filter(g => byGroup[g]).map(g => `
-    <div class="budget-group-header">${g}</div>
+    <div class="budget-group-header">${groupLabel(g)}</div>
     ${byGroup[g].map(c => budgetCatRowHtml(kind, c)).join('')}
   `).join('');
 }
@@ -2391,35 +2706,35 @@ function budgetCatRowHtml(kind, c){
     const val = (e.override!==null && e.override!==undefined) ? e.override : '';
     amountField = `
       <span class="dollar-field"><input type="number" step="1" inputmode="numeric" data-field-key="${amtKey}" value="${val}" placeholder="0" onclick="this.select()" onchange="onFieldChange('${wk}','${kind}','${c.id}','override', this.value)"></span>
-      <span class="bc-variable-note">wk of ${formatDateShort(parseKey(wk))}</span>
+      <span class="bc-variable-note">${tr('bud.wkOf', { date: formatDateShort(parseKey(wk)) })}</span>
     `;
   }
   const freq = c.frequency || 'monthly';
-  const monthlyWeekSelect = `<select class="bc-sel" data-field-key="mweek:${kind}:${c.id}" onchange="setMonthlyWeek('${kind}','${c.id}', this.value)" title="Which Friday">
-      <option value="1" ${c.monthlyWeek==1?'selected':''}>1st Fri</option>
-      <option value="2" ${c.monthlyWeek==2?'selected':''}>2nd Fri</option>
-      <option value="3" ${c.monthlyWeek==3?'selected':''}>3rd Fri</option>
-      <option value="4" ${c.monthlyWeek==4?'selected':''}>4th Fri</option>
-      <option value="last" ${c.monthlyWeek==='last'?'selected':''}>Last Fri</option>
+  const monthlyWeekSelect = `<select class="bc-sel" data-field-key="mweek:${kind}:${c.id}" onchange="setMonthlyWeek('${kind}','${c.id}', this.value)" title="${tr('bud.whichFri')}">
+      <option value="1" ${c.monthlyWeek==1?'selected':''}>${tr('fri.1')}</option>
+      <option value="2" ${c.monthlyWeek==2?'selected':''}>${tr('fri.2')}</option>
+      <option value="3" ${c.monthlyWeek==3?'selected':''}>${tr('fri.3')}</option>
+      <option value="4" ${c.monthlyWeek==4?'selected':''}>${tr('fri.4')}</option>
+      <option value="last" ${c.monthlyWeek==='last'?'selected':''}>${tr('fri.last')}</option>
     </select>`;
-  const anchorMonthSelect = `<select class="bc-sel" data-field-key="amonth:${kind}:${c.id}" onchange="setAnchorMonth('${kind}','${c.id}', this.value)" title="Starting month">
+  const anchorMonthSelect = `<select class="bc-sel" data-field-key="amonth:${kind}:${c.id}" onchange="setAnchorMonth('${kind}','${c.id}', this.value)" title="${tr('bud.startMonth')}">
       ${MONTH_NAMES.map((m,i)=>`<option value="${i}" ${(c.anchorMonth||0)==i?'selected':''}>${m.slice(0,3)}</option>`).join('')}
     </select>`;
   const freqControls = recurring ? `
       <select class="bc-sel" data-field-key="freq:${kind}:${c.id}" onchange="setFrequency('${kind}','${c.id}', this.value)">
-        <option value="weekly" ${freq==='weekly'?'selected':''}>Weekly</option>
-        <option value="biweekly" ${freq==='biweekly'?'selected':''}>Biweekly</option>
-        <option value="monthly" ${freq==='monthly'?'selected':''}>Monthly</option>
-        <option value="quarterly" ${freq==='quarterly'?'selected':''}>Quarterly</option>
-        <option value="biannual" ${freq==='biannual'?'selected':''}>Bi-annually</option>
-        <option value="yearly" ${freq==='yearly'?'selected':''}>Yearly</option>
+        <option value="weekly" ${freq==='weekly'?'selected':''}>${tr('freq.weekly')}</option>
+        <option value="biweekly" ${freq==='biweekly'?'selected':''}>${tr('freq.biweekly')}</option>
+        <option value="monthly" ${freq==='monthly'?'selected':''}>${tr('freq.monthly')}</option>
+        <option value="quarterly" ${freq==='quarterly'?'selected':''}>${tr('freq.quarterly')}</option>
+        <option value="biannual" ${freq==='biannual'?'selected':''}>${tr('freq.biannual')}</option>
+        <option value="yearly" ${freq==='yearly'?'selected':''}>${tr('freq.yearly')}</option>
       </select>
-      ${freq==='biweekly' ? `<input type="date" class="bc-date" data-field-key="banchor:${kind}:${c.id}" value="${c.biweeklyAnchor||''}" onchange="setBiweeklyAnchor('${kind}','${c.id}', this.value)" title="A week you know gets paid">` : ''}
+      ${freq==='biweekly' ? `<input type="date" class="bc-date" data-field-key="banchor:${kind}:${c.id}" value="${c.biweeklyAnchor||''}" onchange="setBiweeklyAnchor('${kind}','${c.id}', this.value)" title="${tr('bud.anchor')}">` : ''}
       ${freq==='monthly' ? monthlyWeekSelect : ''}
       ${(freq==='quarterly'||freq==='biannual'||freq==='yearly') ? anchorMonthSelect + monthlyWeekSelect : ''}
     ` : '';
-  const groupSelect = kind==='expense' ? `<select class="bc-sel" data-field-key="group:${kind}:${c.id}" onchange="setGroup('${kind}','${c.id}', this.value)" title="Group">
-      ${EXPENSE_GROUPS.map(g=>`<option value="${g}" ${expenseGroupOf(c)===g?'selected':''}>${g}</option>`).join('')}
+  const groupSelect = kind==='expense' ? `<select class="bc-sel" data-field-key="group:${kind}:${c.id}" onchange="setGroup('${kind}','${c.id}', this.value)" title="${tr('bud.group')}">
+      ${EXPENSE_GROUPS.map(g=>`<option value="${g}" ${expenseGroupOf(c)===g?'selected':''}>${groupLabel(g)}</option>`).join('')}
     </select>` : '';
   return `
     <div class="budget-cat">
@@ -2428,12 +2743,12 @@ function budgetCatRowHtml(kind, c){
         <button class="del-btn" tabindex="-1" onclick="removeCategory('${kind}','${c.id}')">&times;</button>
       </div>
       <div class="budget-cat-controls">
-        <label class="bc-toggle" title="Recurring — applies automatically every period">
+        <label class="bc-toggle" title="${tr('bud.recTitle')}">
           <input type="checkbox" data-field-key="rec:${kind}:${c.id}" ${recurring?'checked':''} onchange="toggleRecurring('${kind}','${c.id}', this.checked)">
-          Rec
+          ${tr('bud.rec')}
         </label>
         ${amountField}
-        <input type="number" class="bc-due" data-field-key="due:${kind}:${c.id}" min="1" max="31" step="1" inputmode="numeric" placeholder="Day" value="${c.dueDay||''}" onclick="this.select()" onchange="setDueDay('${kind}','${c.id}', this.value)">
+        <input type="number" class="bc-due" data-field-key="due:${kind}:${c.id}" min="1" max="31" step="1" inputmode="numeric" placeholder="${tr('bud.day')}" value="${c.dueDay||''}" onclick="this.select()" onchange="setDueDay('${kind}','${c.id}', this.value)">
         ${freqControls}
         ${groupSelect}
       </div>
@@ -2469,7 +2784,7 @@ function setAnchorMonth(kind, id, val){
 
 function addCategory(kind){
   const id = kind+'_'+Date.now();
-  const cat = { id, name:'New category', estimate:0, recurring:true, dueDay:null };
+  const cat = { id, name:tr('bud.newCat'), estimate:0, recurring:true, dueDay:null };
   if(kind==='expense') cat.group = 'Other';
   state.categories[kind].push(cat);
   saveState();
@@ -2493,9 +2808,9 @@ function renderTitleField(kind, id, name){
   if(unlockedTitles.has(tk)){
     return `<input type="text" class="title-input" data-title-input="${tk}" data-field-key="title:${tk}" value="${escapeHTML(name)}" onblur="lockTitle('${kind}','${id}', this.value)" onkeydown="if(event.key==='Enter') this.blur()">`;
   }
-  return `<span class="title-locked" ondblclick="unlockTitle('${kind}','${id}')" title="Double-click to rename">
+  return `<span class="title-locked" ondblclick="unlockTitle('${kind}','${id}')" title="${tr('common.dblRename')}">
     <span class="title-locked-text">${escapeHTML(name)}</span>
-    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockTitle('${kind}','${id}')" aria-label="Rename">&#9998;</button>
+    <button type="button" class="title-edit-btn" tabindex="-1" onclick="unlockTitle('${kind}','${id}')" aria-label="${tr('common.rename')}">&#9998;</button>
   </span>`;
 }
 function unlockTitle(kind, id){
@@ -2535,13 +2850,14 @@ function ordinal(n){
 }
 function frequencyLabel(c){
   const freq = c.frequency || 'monthly';
-  const whichFri = c.monthlyWeek==='last' ? 'last' : ordinal(c.monthlyWeek||1);
-  if(freq==='weekly') return 'Weekly';
-  if(freq==='biweekly') return 'Biweekly';
-  if(freq==='monthly') return `Monthly (${whichFri} Fri)`;
-  if(freq==='quarterly') return `Quarterly (${MONTH_NAMES[c.anchorMonth||0].slice(0,3)}, ${whichFri} Fri)`;
-  if(freq==='biannual') return `Bi-annually (${MONTH_NAMES[c.anchorMonth||0].slice(0,3)}, ${whichFri} Fri)`;
-  if(freq==='yearly') return `Yearly (${MONTH_NAMES[c.anchorMonth||0].slice(0,3)}, ${whichFri} Fri)`;
+  const which = c.monthlyWeek==='last' ? tr('freq.last') : ordinalFor(c.monthlyWeek||1);
+  const mon = MONTH_NAMES[c.anchorMonth||0].slice(0,3);
+  if(freq==='weekly') return tr('freq.weekly');
+  if(freq==='biweekly') return tr('freq.biweekly');
+  if(freq==='monthly') return tr('freq.monthlyOn', { which });
+  if(freq==='quarterly') return tr('freq.quarterlyOn', { mon, which });
+  if(freq==='biannual') return tr('freq.biannualOn', { mon, which });
+  if(freq==='yearly') return tr('freq.yearlyOn', { mon, which });
   return '';
 }
 function removeCategory(kind, id){
@@ -2579,7 +2895,7 @@ function saveBalanceModal(){
 
   saveState();
   closeBalanceModal();
-  showToast('Balances updated');
+  showToast(tr('toast.balances'));
   renderAll();
 }
 
@@ -2596,7 +2912,7 @@ function exportData(){
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast('Backup downloaded');
+  showToast(tr('toast.exported'));
 }
 function importData(evt){
   const file = evt.target.files[0];
@@ -2609,20 +2925,20 @@ function importData(evt){
       state = ensureBaselineCategories(migrateState(parsed));
       saveState();
       renderAll();
-      showToast('Backup imported');
+      showToast(tr('toast.imported'));
     }catch(e){
-      alert('That file does not look like a valid backup.');
+      alert(tr('msg.badBackup'));
     }
   };
   reader.readAsText(file);
   evt.target.value = '';
 }
 function resetAllData(){
-  if(!confirm('This will erase all data on this device. Export a backup first if you want to keep it. Continue?')) return;
+  if(!confirm(tr('msg.resetConfirm'))) return;
   state = freshState();
   saveState();
   renderAll();
-  showToast('All data reset');
+  showToast(tr('toast.reset'));
 }
 
 /* =========================================================================
@@ -2680,7 +2996,7 @@ function summarySlices(groups){
   if(positive.length<=6) return positive.map(g => ({ name:g.name, yearly:g.yearly }));
   const top = positive.filter(g => g.name!=='Other').slice(0,5);
   const rest = positive.filter(g => !top.includes(g)).reduce((sum,g) => sum + g.yearly, 0);
-  return [...top.map(g => ({ name:g.name, yearly:g.yearly })), { name:'Everything else', yearly:rest }];
+  return [...top.map(g => ({ name:g.name, yearly:g.yearly })), { name:tr('sum.everythingElse'), yearly:rest }];
 }
 
 function summaryColor(name){
@@ -2698,33 +3014,33 @@ function summaryWidth(part, largest){
 function summaryOverviewHTML(s){
   const m = s.monthly, y = s.yearly;
   const short = m.left<0;
-  const tile = (label, month, year) => `<div class="sum-tile"><div class="sum-label">${label}</div><div class="sum-value">${money(month)}</div><div class="sum-sub">${money(year)} a year</div></div>`;
+  const tile = (label, month, year) => `<div class="sum-tile"><div class="sum-label">${label}</div><div class="sum-value">${money(month)}</div><div class="sum-sub">${tr('sum.aYear', { amt: money(year) })}</div></div>`;
   const scale = Math.max(y.income, y.spending + y.savings);
-  const segment = (label, value, color) => value>0 ? `<span style="width:${summaryWidth(value,scale)}%; background:${color}" title="${label}: ${money(value/12)} a month"></span>` : '';
+  const segment = (label, value, color) => value>0 ? `<span style="width:${summaryWidth(value,scale)}%; background:${color}" title="${label}: ${money(value/12)} ${tr('sum.aMonth')}"></span>` : '';
   const key = (label, color) => `<span><i class="sum-dot" style="background:${color}"></i>${label}</span>`;
   let verdict;
-  if(!y.income) verdict = 'No income is entered in Budget yet.';
-  else if(short) verdict = `Your budget plans to use ${money(-m.left)} more than comes in each month.`;
-  else verdict = `You spend ${summaryPercent(y.spending,y.income)} of your income and save ${summaryPercent(y.savings,y.income)}.`;
+  if(!y.income) verdict = tr('sum.noIncomeYet');
+  else if(short) verdict = tr('sum.short', { amt: money(-m.left) });
+  else verdict = tr('sum.verdict', { spend: summaryPercent(y.spending,y.income), save: summaryPercent(y.savings,y.income) });
   return `<div class="card">
-    <h3>Your average month</h3>
-    <div class="sum-sub">Based on the recurring amounts in Budget. Weekly, biweekly and less frequent items are spread evenly across the year.</div>
+    <h3>${tr('sum.avgMonth')}</h3>
+    <div class="sum-sub">${tr('sum.avgSub')}</div>
     <div class="sum-top" style="margin-top:12px;">
       <div class="sum-tile sum-hero">
-        <div class="sum-label">${short?'Short each month':'Left over each month'}</div>
+        <div class="sum-label">${short?tr('sum.shortEach'):tr('sum.leftEach')}</div>
         <div class="sum-value ${short?'neg':'pos'}">${money(Math.abs(m.left))}</div>
         <div class="sum-sub">${verdict}</div>
       </div>
-      ${tile('Income',m.income,y.income)}
-      ${tile('Spending',m.spending,y.spending)}
-      ${tile('Savings',m.savings,y.savings)}
+      ${tile(tr('sum.income'),m.income,y.income)}
+      ${tile(tr('sum.spending'),m.spending,y.spending)}
+      ${tile(tr('sum.savings'),m.savings,y.savings)}
     </div>
     <div class="sum-flow">
-      <div class="sum-flow-row"><span>Money in</span><div class="sum-stack">${segment('Income',y.income,'var(--income)')}</div></div>
-      <div class="sum-flow-row"><span>Where it goes</span><div class="sum-stack">
-        ${segment('Spending',y.spending,'var(--s-spending)')}${segment('Savings',y.savings,'var(--g-savings)')}${segment('Left over',y.left,'var(--s-left)')}
+      <div class="sum-flow-row"><span>${tr('sum.moneyIn')}</span><div class="sum-stack">${segment(tr('sum.income'),y.income,'var(--income)')}</div></div>
+      <div class="sum-flow-row"><span>${tr('sum.whereGoes')}</span><div class="sum-stack">
+        ${segment(tr('sum.spending'),y.spending,'var(--s-spending)')}${segment(tr('sum.savings'),y.savings,'var(--g-savings)')}${segment(tr('sum.leftOver'),y.left,'var(--s-left)')}
       </div></div>
-      <div class="sum-legend">${key('Spending','var(--s-spending)')}${key('Savings','var(--g-savings)')}${y.left>0?key('Left over','var(--s-left)'):''}</div>
+      <div class="sum-legend">${key(tr('sum.spending'),'var(--s-spending)')}${key(tr('sum.savings'),'var(--g-savings)')}${y.left>0?key(tr('sum.leftOver'),'var(--s-left)'):''}</div>
     </div>
   </div>`;
 }
@@ -2735,19 +3051,19 @@ function summaryDonutHTML(slices){
   let offset = 0;
   const arcs = slices.map(x => {
     const length = x.yearly/total*around;
-    const detail = `${summaryPercent(x.yearly,total)} of spending`;
+    const detail = tr('sum.ofSpending', { pct: summaryPercent(x.yearly,total) });
     const amount = money(x.yearly/12);
-    const arc = `<circle class="sum-slice" cx="100" cy="100" r="${radius}" style="stroke:${summaryColor(x.name)}" stroke-dasharray="${Math.max(length-gap,.5)} ${around}" stroke-dashoffset="${-offset}" tabindex="0" role="img" aria-label="${x.name}: ${amount} a month, ${detail}" data-label="${x.name}" data-amount="${amount}" data-detail="${detail}" onpointerenter="showSummarySlice(this)" onpointerleave="resetSummarySlice(this)" onfocus="showSummarySlice(this)" onblur="resetSummarySlice(this)"></circle>`;
+    const arc = `<circle class="sum-slice" cx="100" cy="100" r="${radius}" style="stroke:${summaryColor(x.name)}" stroke-dasharray="${Math.max(length-gap,.5)} ${around}" stroke-dashoffset="${-offset}" tabindex="0" role="img" aria-label="${groupLabel(x.name)}: ${amount} ${tr('sum.aMonth')}, ${detail}" data-label="${groupLabel(x.name)}" data-amount="${amount}" data-detail="${detail}" onpointerenter="showSummarySlice(this)" onpointerleave="resetSummarySlice(this)" onfocus="showSummarySlice(this)" onblur="resetSummarySlice(this)"></circle>`;
     offset += length;
     return arc;
   }).join('');
   return `<div class="sum-donut-wrap">
     <div class="sum-donut" data-total="${money(total/12)}">
-      <svg viewBox="0 0 200 200" aria-label="Spending by group">${arcs}</svg>
-      <div class="sum-center"><span>Spending</span><b>${money(total/12)}</b><span>a month</span></div>
+      <svg viewBox="0 0 200 200" aria-label="${tr('sum.byGroup')}">${arcs}</svg>
+      <div class="sum-center"><span>${tr('sum.spending')}</span><b>${money(total/12)}</b><span>${tr('sum.aMonth')}</span></div>
     </div>
     <div class="sum-keys">${slices.map(x => `<div class="sum-line">
-      <i class="sum-dot" style="background:${summaryColor(x.name)}"></i><span class="sum-name">${x.name}</span>
+      <i class="sum-dot" style="background:${summaryColor(x.name)}"></i><span class="sum-name">${groupLabel(x.name)}</span>
       <span class="sum-amt">${money(x.yearly/12)}</span><span class="sum-amt sum-pct">${summaryPercent(x.yearly,total)}</span>
     </div>`).join('')}</div>
   </div>`;
@@ -2761,7 +3077,7 @@ function showSummarySlice(el){
 }
 function resetSummarySlice(el){
   const donut = el.closest('.sum-donut');
-  setSummaryCenter(donut, 'Spending', donut.dataset.total, 'a month');
+  setSummaryCenter(donut, tr('sum.spending'), donut.dataset.total, tr('sum.aMonth'));
 }
 
 function summaryBarsHTML(items, color){
@@ -2777,12 +3093,12 @@ function summaryBreakdownHTML(s){
   if(!groups.length) return '';
   const largest = Math.max(...groups.map(g => g.yearly));
   return `<div class="card">
-    <h3>Full breakdown</h3>
-    <div class="sum-sub">Click a group to see what's in it.</div>
-    <div class="sum-cols sum-head"><span>Group</span><span class="sum-track"></span><span class="sum-amt">Per month</span><span class="sum-amt">Per year</span><span class="sum-amt" title="Share of income">Of pay</span></div>
+    <h3>${tr('sum.full')}</h3>
+    <div class="sum-sub">${tr('sum.fullSub')}</div>
+    <div class="sum-cols sum-head"><span>${tr('sum.group')}</span><span class="sum-track"></span><span class="sum-amt">${tr('sum.perMonth')}</span><span class="sum-amt">${tr('sum.perYear')}</span><span class="sum-amt" title="${tr('sum.ofPayTitle')}">${tr('sum.ofPay')}</span></div>
     ${groups.map(g => `<details class="sum-group">
       <summary class="sum-cols">
-        <span class="sum-name">${g.name}</span>
+        <span class="sum-name">${groupLabel(g.name)}</span>
         <span class="sum-track"><span class="sum-fill" style="width:${summaryWidth(g.yearly,largest)}%; background:${summaryColor(g.name)}"></span></span>
         <span class="sum-amt">${money(g.yearly/12)}</span><span class="sum-amt">${money(g.yearly)}</span><span class="sum-amt">${s.yearly.income>0?summaryPercent(g.yearly,s.yearly.income):'-'}</span>
       </summary>
@@ -2799,12 +3115,12 @@ function summaryAccountsHTML(){
   const have = balances.reduce((sum,a) => sum + Math.max(0,a.value), 0);
   const owe = balances.reduce((sum,a) => sum + Math.max(0,-a.value), 0);
   return `<div class="card">
-    <h3>Accounts</h3>
-    <div class="sum-sub">Your latest balances.</div>
+    <h3>${tr('sum.accounts')}</h3>
+    <div class="sum-sub">${tr('sum.accountsSub')}</div>
     ${balances.filter(a => a.value!==0).map(a => `<div class="sum-line"><span class="sum-name">${escapeHTML(a.name)}</span><span class="sum-amt ${a.value<0?'neg':''}">${money(a.value)}</span></div>`).join('')}
-    <div class="sum-line sum-total"><span class="sum-name">You have</span><span class="sum-amt">${money(have)}</span></div>
-    <div class="sum-line"><span class="sum-name">You owe</span><span class="sum-amt">${money(owe)}</span></div>
-    <div class="sum-line sum-total"><span class="sum-name">Total</span><span class="sum-amt ${have-owe<0?'neg':''}">${money(have-owe)}</span></div>
+    <div class="sum-line sum-total"><span class="sum-name">${tr('sum.have')}</span><span class="sum-amt">${money(have)}</span></div>
+    <div class="sum-line"><span class="sum-name">${tr('sum.owe')}</span><span class="sum-amt">${money(owe)}</span></div>
+    <div class="sum-line sum-total"><span class="sum-name">${tr('common.total')}</span><span class="sum-amt ${have-owe<0?'neg':''}">${money(have-owe)}</span></div>
   </div>`;
 }
 
@@ -2813,26 +3129,26 @@ function renderSummary(){
   const slices = summarySlices(s.groups);
   let html;
   if(!s.income.length && !s.bills.length && !s.saving.length){
-    html = `<div class="card sum-empty"><h3>Nothing to summarize yet</h3>
-      <div class="sum-sub">Enter your paychecks and bills in Budget and your charts will appear here.</div>
-      <button class="primary-btn" onclick="showTab('budget')">Go to Budget</button></div>${summaryAccountsHTML()}`;
+    html = `<div class="card sum-empty"><h3>${tr('sum.empty')}</h3>
+      <div class="sum-sub">${tr('sum.emptySub')}</div>
+      <button class="primary-btn" onclick="showTab('budget')">${tr('sum.goBudget')}</button></div>${summaryAccountsHTML()}`;
   } else {
     html = `${summaryOverviewHTML(s)}
       ${slices.length ? `<div class="sum-grid">
-        <div class="card"><h3>What you spend money on</h3><div class="sum-sub">Average per month. Savings is counted separately.</div>${summaryDonutHTML(slices)}</div>
-        <div class="card"><h3>Biggest expenses</h3><div class="sum-sub">Average per month.</div>${summaryBarsHTML(s.bills.slice(0,6),'var(--s-spending)')}</div>
+        <div class="card"><h3>${tr('sum.spendOn')}</h3><div class="sum-sub">${tr('sum.spendOnSub')}</div>${summaryDonutHTML(slices)}</div>
+        <div class="card"><h3>${tr('sum.biggest')}</h3><div class="sum-sub">${tr('sum.perMonthSub')}</div>${summaryBarsHTML(s.bills.slice(0,6),'var(--s-spending)')}</div>
       </div>` : ''}
       ${summaryBreakdownHTML(s)}
       <div class="sum-grid">
-        <div class="card"><h3>Where your income comes from</h3><div class="sum-sub">Average per month.</div>${s.income.length ? summaryBarsHTML(s.income,'var(--income)') : '<div class="sum-line">No income entered yet.</div>'}</div>
+        <div class="card"><h3>${tr('sum.incomeFrom')}</h3><div class="sum-sub">${tr('sum.perMonthSub')}</div>${s.income.length ? summaryBarsHTML(s.income,'var(--income)') : `<div class="sum-line">${tr('sum.noIncome')}</div>`}</div>
         ${summaryAccountsHTML()}
       </div>`;
   }
   if(s.changing.length){
-    html += `<div class="card sum-sub"><b>Not included:</b> ${s.changing.map(escapeHTML).join(', ')}. "Rec" is off for these in Budget, so they have no regular amount to summarize.</div>`;
+    html += `<div class="card sum-sub">${tr('sum.notIncluded', { names: s.changing.map(escapeHTML).join(', ') })}</div>`;
   }
   if((state.futureProjects||[]).some(projectOnCalendar)){
-    html += `<div class="card sum-sub"><b>Projects aren't included here.</b> This page shows a typical month. Projects that are In Progress or Complete count in Weekly, Monthly and your forecast instead.</div>`;
+    html += `<div class="card sum-sub">${tr('sum.noProjects')}</div>`;
   }
   document.getElementById('summary-body').innerHTML = html;
 }
@@ -2894,6 +3210,7 @@ function deferRenderAll(){
 /* =========================================================================
    INIT
    ========================================================================= */
+applyStaticText();
 updateBudgetStartBadge();
 showTab('dashboard');
 
@@ -2917,7 +3234,7 @@ if(stateWasEmptyOnLoad){
           finish();
           saveState();
           renderAll();
-          showToast('Recovered your data from backup');
+          showToast(tr('toast.recovered'));
           return;
         }
         // Present but unusable: keep a copy before anything can overwrite it.

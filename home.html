@@ -246,7 +246,11 @@ footer{padding:32px 0 48px; text-align:center; color:var(--text-faint); font-siz
 <header class="site">
   <div class="wrap">
     <div class="brand"><span class="logomark" aria-hidden="true">$</span> Expense Tracker</div>
-    <a class="btn btn-primary" href="index.html">Open the Tracker →</a>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button type="button" class="btn btn-ghost" id="home-lang-btn" style="padding:8px 11px; cursor:pointer;" title="Ver en español">ES</button>
+      <a class="btn btn-ghost" href="guide.html">User Guide</a>
+      <a class="btn btn-primary" href="index.html">Open the Tracker →</a>
+    </div>
   </div>
 </header>
 
@@ -258,6 +262,7 @@ footer{padding:32px 0 48px; text-align:center; color:var(--text-faint); font-siz
       <p class="lede">A budget tracker built around how money actually moves: paychecks and bills land on a schedule, weeks end on Friday, and everything rolls up into a clear monthly picture. Set it up once. Then just check things off.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="index.html">Open the Tracker</a>
+        <a class="btn btn-ghost" href="guide.html">Read the User Guide</a>
         <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
       </div>
     </div>
@@ -443,6 +448,81 @@ footer{padding:32px 0 48px; text-align:center; color:var(--text-faint); font-siz
   <div class="wrap">Your data stays on your device — nothing is uploaded, ever.</div>
 </footer>
 
+<script>
+/* Spanish for the welcome page. Uses the same saved choice as the app
+   (expenseTracker.lang), or the computer's language the first time. Each
+   English text on the page is swapped for its Spanish version below. */
+(function(){
+  const KEY = 'expenseTracker.lang';
+  let lang = 'en';
+  try { const s = localStorage.getItem(KEY); if(s === 'en' || s === 'es') lang = s; else if(/^es\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '')) lang = 'es'; } catch(e){}
+  const btn = document.getElementById('home-lang-btn');
+  btn.textContent = lang === 'es' ? 'EN' : 'ES';
+  btn.title = lang === 'es' ? 'View in English' : 'Ver en español';
+  btn.addEventListener('click', () => { try { localStorage.setItem(KEY, lang === 'es' ? 'en' : 'es'); } catch(e){} location.reload(); });
+  if(lang !== 'es') return;
+  document.documentElement.lang = 'es';
+  document.title = 'Expense Tracker: tu dinero claro, cada viernes';
+  const ES = {
+    'Open the Tracker →':'Abrir la app →', 'User Guide':'Guía del usuario',
+    'Weekly budgeting, done right':'Presupuesto semanal, bien hecho',
+    'Know exactly where your money stands — every Friday.':'Sabe exactamente cómo va tu dinero, cada viernes.',
+    'A budget tracker built around how money actually moves: paychecks and bills land on a schedule, weeks end on Friday, and everything rolls up into a clear monthly picture. Set it up once. Then just check things off.':'Una app de presupuesto hecha para cómo se mueve el dinero de verdad: los sueldos y las cuentas llegan en fechas fijas, las semanas terminan el viernes y todo se suma en una vista mensual clara. Configúrala una vez. Después, solo marca lo que va pasando.',
+    'Open the Tracker':'Abrir la app', 'Read the User Guide':'Leer la guía del usuario', 'See how it works':'Ver cómo funciona',
+    'Checking':'Cuenta corriente', 'Savings':'Ahorros', 'Credit Card':'Tarjeta de crédito', 'Other Bank':'Otro banco', 'Total':'Total',
+    'This is what you have today — every account added together, debts subtracted automatically. No projections, no guessing.':'Esto es lo que tienes hoy: todas tus cuentas sumadas y las deudas restadas automáticamente. Sin proyecciones ni adivinanzas.',
+    'How it works':'Cómo funciona', 'Three steps. Set it up once, then spend a minute a week keeping it current.':'Tres pasos. Configúrala una vez y luego dedica un minuto a la semana a mantenerla al día.',
+    'Set up your categories, once':'Configura tus categorías, una sola vez',
+    'Add your paychecks and bills, set how often each repeats — weekly, biweekly, monthly, quarterly, bi‑annually, or yearly — and the app builds your whole forecast automatically.':'Agrega tus sueldos y tus cuentas por pagar, elige cada cuánto se repite cada uno (semanal, cada 2 semanas, mensual, trimestral, semestral o anual) y la app arma toda tu proyección automáticamente.',
+    'Check things off as they happen':'Marca lo que va pasando',
+    'Got paid? Paid a bill? Tap the checkbox. The amount locks in as what actually happened, right on the week it landed — your history never silently shifts later.':'¿Te pagaron? ¿Pagaste una cuenta? Marca la casilla. El monto queda fijado como lo que realmente pasó, en la semana en que pasó: tu historial nunca cambia sin que te des cuenta.',
+    'See your real forecast':'Mira tu proyección real',
+    "Your dashboard shows what you have today, what's left to collect and pay this month, and where your balance is projected to land — instantly, with no math.":'Tu pantalla de inicio muestra lo que tienes hoy, lo que falta cobrar y pagar este mes, y dónde terminará tu saldo, al instante y sin hacer cuentas.',
+    'See it in action':'Mírala en acción',
+    'No video required — this is the actual app, walking through a real week. Click a step, or just let it play.':'Sin video: esta es la app real recorriendo una semana de verdad. Haz clic en un paso o deja que avance sola.',
+    'Budget — set it up once':'Presupuesto: configúralo una vez',
+    'Add each paycheck and bill, set how often it repeats — weekly to yearly — with an optional due-day reminder. The app builds your whole forecast from this.':'Agrega cada sueldo y cada cuenta por pagar, elige cada cuánto se repite (de semanal a anual) y, si quieres, un recordatorio del día de pago. La app arma toda tu proyección con esto.',
+    'Weekly — check things off':'Semanal: marca lo que pasa',
+    "Your routine, one week at a time: check an item off as it happens, correct the amount if it's different, and update your real bank balance right here — it feeds Home and Monthly automatically.":'Tu rutina, semana por semana: marca cada partida cuando pasa, corrige el monto si fue diferente y actualiza aquí mismo el saldo real de tu banco; Inicio y Mensual se actualizan solos.',
+    'Monthly — calendar & spreadsheet':'Mensual: calendario y hoja de cálculo',
+    "Bills show on the day they're due; Fridays show the whole week's total. Tap any day to jump straight to that week in the spreadsheet below and check things off there too.":'Las cuentas aparecen el día en que vencen; los viernes muestran el total de toda la semana. Toca cualquier día para ir directo a esa semana en la hoja de cálculo de abajo y marcar ahí también.',
+    'Home — your real forecast':'Inicio: tu proyección real',
+    "What's left to collect, what's left to pay, and where your balance is projected to land this month and beyond — no math required.":'Lo que falta cobrar, lo que falta pagar y dónde terminará tu saldo este mes y los siguientes, sin hacer cuentas.',
+    'Budget — Expense Categories':'Presupuesto: categorías de gastos',
+    'Accounts (Checking, Savings, cards) live here too — add, rename, or remove them to match your real banks.':'Aquí también están las cuentas (corriente, ahorros, tarjetas): agrégalas, cámbiales el nombre o elimínalas para que coincidan con tus bancos reales.',
+    'Paycheck 1':'Sueldo 1', 'Biweekly':'Cada 2 semanas', 'Mortgage':'Hipoteca o renta', 'Monthly':'Mensual', 'Electric':'Electricidad', 'Streaming':'Streaming',
+    'Weekly — Fri 9/4':'Semanal: vie 4/9', 'One week at a time — this is the screen you\u2019ll actually live in most weeks.':'Semana por semana: esta es la pantalla que más vas a usar.',
+    "One week at a time — this is the screen you'll actually live in most weeks.":'Semana por semana: esta es la pantalla que más vas a usar.',
+    'Category':'Categoría', 'Plan':'Plan', 'Actual':'Real', 'Account Balance Snapshot':'Saldos de tus cuentas',
+    'Update your real balances here — the same numbers show up on Home and Monthly, no re-entering.':'Actualiza aquí tus saldos reales: los mismos números aparecen en Inicio y Mensual, sin volver a escribirlos.',
+    'Monthly calendar':'Calendario mensual',
+    "Amber means unpaid, the accent dot means something's due that day — glance once, know exactly what needs attention.":'Ámbar significa sin pagar; el punto de color indica que algo vence ese día. Con un vistazo sabes exactamente qué necesita atención.',
+    'Home — This Month':'Inicio: este mes',
+    "Home also shows Projected Balances for the months ahead, built from each bill's own schedule.":'Inicio también muestra los saldos proyectados de los próximos meses, según el calendario de cada cuenta.',
+    'Starting balance (today)':'Saldo inicial (hoy)', 'Income left to collect':'Ingresos por cobrar', 'Expenses unpaid':'Gastos sin pagar', 'Expenses paid':'Gastos pagados', 'After bills paid':'Después de pagar todo',
+    'Built for how budgets actually work':'Hecha para cómo funcionan los presupuestos de verdad',
+    'Not a generic ledger — a system shaped around weekly pay and real bills.':'No es un libro de cuentas genérico: es un sistema pensado para sueldos semanales y cuentas reales.',
+    'Friday-ending weeks':'Semanas que terminan el viernes', 'Every week closes on a Friday, matching how most paychecks and bills actually land.':'Cada semana cierra un viernes, como llegan la mayoría de los sueldos y las cuentas.',
+    'Flexible recurrence':'Repetición flexible', 'Weekly, biweekly, monthly, quarterly, bi-annual, or yearly — each category keeps its own schedule.':'Semanal, cada 2 semanas, mensual, trimestral, semestral o anual: cada categoría tiene su propio calendario.',
+    'Check it off, lock it in':'Márcalo y queda fijado', 'Marking something done freezes the real amount, so later plan changes never rewrite your history.':'Al marcar algo, el monto real queda fijado, así que los cambios posteriores al plan nunca reescriben tu historial.',
+    'Real account tracking':'Seguimiento real de tus cuentas', 'Checking, Savings, Other Bank, and credit cards — debts always subtract automatically, no minus sign needed.':'Cuenta corriente, ahorros, otros bancos y tarjetas de crédito: las deudas siempre se restan solas, sin signo menos.',
+    'Grouped budgeting':'Presupuesto por grupos', 'Expenses organize into Housing, Utilities, Transportation, and more, so long lists stay easy to scan.':'Los gastos se ordenan en Vivienda, Servicios, Transporte y más, para que las listas largas sean fáciles de revisar.',
+    'Private & offline':'Privada y sin conexión', 'Everything stays on your device. No account, no server, no internet required after it loads.':'Todo se queda en tu dispositivo. Sin cuentas de usuario, sin servidores y sin internet una vez que se abre.',
+    'Set it up once. Check it off every week.':'Configúrala una vez. Marca cada semana.',
+    'No account to create, nothing to install — just open it and start.':'No hay que crear cuentas ni instalar nada: ábrela y empieza.',
+    'Your data stays on your device — nothing is uploaded, ever.':'Tus datos se quedan en tu dispositivo: nunca se sube nada.',
+  };
+  const norm = (t) => t.replace(/\s+/g, ' ').trim();
+  for(const el of document.querySelectorAll('body *')){
+    if(el.children.length || el.closest('script, style')) continue;
+    const es = ES[norm(el.textContent)];
+    if(es) el.textContent = es;
+  }
+  // features: icon div + h4 + p are siblings, all leaves, so they're covered above.
+  document.querySelectorAll('.mini-cal-hdr').forEach(h => { h.innerHTML = '<span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>'; });
+  document.querySelectorAll('a[href="guide.html"]').forEach(a => { a.href = 'guia.html'; });
+})();
+</script>
 <script>
 // A self-playing 4-step "tour" standing in for a product video — cycles
 // through mock screens of the actual app, driven entirely by CSS animations
