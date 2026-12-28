@@ -40,7 +40,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [windows-latest, macos-latest, ubuntu-22.04]
+        # The Mac build is pinned to macOS 15 (Apple-chip runner). The moving
+        # 'macos-latest' label kept getting no runner and was cancelled after
+        # 15 minutes without starting.
+        platform: [windows-latest, macos-15, ubuntu-22.04]
 
     runs-on: ${{ matrix.platform }}
 
