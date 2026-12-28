@@ -3,7 +3,15 @@
     "windows": {
       "signCommand": {
         "cmd": "artifact-signing-cli",
-        "args": ["-e", "https://eus.codesigning.azure.net", "-a", "ExpenseTrackerSign", "-c", "ExpenseTracker", "-d", "Expense Tracker", "%1"]
+        "args": [
+          "-e",
+          "https://eus.codesigning.azure.net",
+          "-a",
+          "ExpenseTrackerSign",
+          "-c",
+          "ExpenseTracker",
+          "%1"
+        ]
       }
     }
   }

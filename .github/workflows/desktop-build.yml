@@ -84,6 +84,33 @@ jobs:
         working-directory: desktop-app
         run: npm run build
 
+      # Signs a throwaway copy of a small program first, showing all of the
+      # signing tool's output, so any problem (credentials, permissions,
+      # missing prerequisites) is reported clearly before the long build.
+      - name: Test signing (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          foreach ($name in 'AZURE_TENANT_ID', 'AZURE_CLIENT_ID', 'AZURE_CLIENT_SECRET') {
+            $value = [Environment]::GetEnvironmentVariable($name)
+            if (-not $value) { throw "The GitHub secret $name is missing or empty." }
+            if ($value -ne $value.Trim()) { throw "The GitHub secret $name has a space or line break at the start or end. Re-enter it." }
+          }
+          artifact-signing-cli --help
+          $test = Join-Path $env:RUNNER_TEMP 'sign-test.exe'
+          Copy-Item (Get-Command artifact-signing-cli).Source $test
+          $conf = Get-Content desktop-app/src-tauri/tauri.signing.conf.json -Raw | ConvertFrom-Json
+          $signArgs = @($conf.bundle.windows.signCommand.args | ForEach-Object { if ($_ -eq '%1') { $test } else { $_ } })
+          & artifact-signing-cli @signArgs
+          if ($LASTEXITCODE -ne 0) { throw "The signing tool failed (exit code $LASTEXITCODE). See the messages above." }
+          $sig = Get-AuthenticodeSignature $test
+          Write-Host "Test file: $($sig.Status) - $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'Valid') { throw "The test file was not signed ($($sig.Status))." }
+
       - name: Build and sign the desktop app (Windows)
         if: matrix.platform == 'windows-latest'
         working-directory: desktop-app
