@@ -70,9 +70,41 @@ jobs:
         working-directory: desktop-app
         run: npm install
 
+      # Windows installers are signed with Microsoft Artifact Signing (account
+      # ExpenseTrackerSign, profile ExpenseTracker). Signed apps get past
+      # Windows Smart App Control; unsigned ones are blocked with no way
+      # around it. The three AZURE_* values are GitHub repository secrets
+      # (Settings > Secrets and variables > Actions), never stored in code.
+      - name: Install the Windows signing tool
+        if: matrix.platform == 'windows-latest'
+        run: cargo install artifact-signing-cli --locked
+
       - name: Build the desktop app
+        if: matrix.platform != 'windows-latest'
         working-directory: desktop-app
         run: npm run build
+
+      - name: Build and sign the desktop app (Windows)
+        if: matrix.platform == 'windows-latest'
+        working-directory: desktop-app
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: npm run build -- --config src-tauri/tauri.signing.conf.json
+
+      # Stop here rather than publish an unsigned Windows installer.
+      - name: Check the Windows installers are signed
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem desktop-app/src-tauri/target/release/bundle -Recurse -Include *.exe, *.msi
+          if (-not $files) { throw 'No Windows installers were built.' }
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature $f.FullName
+            Write-Host "$($f.Name): $($sig.Status) - $($sig.SignerCertificate.Subject)"
+            if ($sig.Status -ne 'Valid') { throw "$($f.Name) is not signed ($($sig.Status))." }
+          }
 
       - name: Upload installers
         uses: actions/upload-artifact@v4
